@@ -41,24 +41,32 @@ export type Prompt = Extract<Section, { heading: typeof PROMPTS_SECTION }>["item
 export const stories = (day: Day): Story[] =>
   day.sections.flatMap(s => (s.heading === PROMPTS_SECTION ? [] : s.items.map(item => ({ ...item, heading: s.heading }))))
 
-export type Post = { heading: Heading; url: string; handle: string; id: string; label: string }
-
-/** Every X post the day embeds, in order: each item's x.com post links, under its
- *  section. A post linked twice in a day shows once, where it first appears. */
-export const posts = (day: Day): Post[] => {
-  const seen = new Set<string>()
-  return day.sections.flatMap(s =>
-    s.items.flatMap((item: Story | Prompt) =>
-      item.links.flatMap(({ url }) => {
-        const m = url.match(X_POST)
-        if (!m || seen.has(m[2])) return []
-        seen.add(m[2])
-        const label = "headline" in item ? item.headline : `${item.author}'s prompt`
-        return [{ heading: s.heading, url, handle: m[1], id: m[2], label }]
-      }),
-    ),
-  )
+/** What List and Cards show for one item: the post it opens, who posted it, its
+ *  title and one-line gist, and any other links. Same shape for stories and prompts. */
+export type Entry = {
+  heading: Heading
+  kind: "story" | "prompt"
+  url: string
+  handle: string
+  title: string
+  gist?: string
+  extras: { label: string; url: string }[]
 }
+
+/** The day's items in order, each as an Entry. The item's first x.com post is what
+ *  it opens (the schema requires one); its other links follow the @handle, except
+ *  extra links to that same post. */
+export const entries = (day: Day): Entry[] =>
+  day.sections.flatMap(s =>
+    s.items.map((item: Story | Prompt) => {
+      const post = item.links.find(l => X_POST.test(l.url))!
+      const [, handle, id] = post.url.match(X_POST)!
+      const extras = item.links.filter(l => l !== post && l.url.match(X_POST)?.[2] !== id)
+      return "headline" in item
+        ? { heading: s.heading, kind: "story" as const, url: post.url, handle, title: item.headline, gist: item.hook, extras }
+        : { heading: s.heading, kind: "prompt" as const, url: post.url, handle, title: item.prompt, gist: item.why, extras }
+    }),
+  )
 
 /** Each section's band colour and the text colour that reads on it (from the World of AI design). */
 const SECTION_COLOURS: Record<Heading, [string, string]> = {
@@ -82,3 +90,8 @@ const format = (date: string, options: Intl.DateTimeFormatOptions) =>
 export const weekday = (date: string) => format(date, { weekday: "long" })
 export const fullDate = (date: string) => format(date, { day: "numeric", month: "long", year: "numeric" })
 export const shortDate = (date: string) => format(date, { weekday: "short", day: "numeric", month: "short" })
+export const dayMonth = (date: string) => format(date, { day: "numeric", month: "long" })
+
+/** Splits text on `backticks`, the one formatting daily text allows (see content/daily/AGENTS.md). */
+export const codeSpans = (text: string) =>
+  text.split(/`([^`]+)`/).map((part, i) => ({ code: i % 2 === 1, text: part }))
