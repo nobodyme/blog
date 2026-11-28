@@ -4,7 +4,7 @@
 // is a link to the X post. The page is the List view, as plain HTML; the Cards view
 // shows these same items as full-screen posters in their section's colour, paged
 // by the browser's own scroll snapping, so Cards costs no extra HTML.
-import { codeSpans, type Day, dayMonth, entries, fullDate, sectionStyle, stories, weekday } from "../lib/daily"
+import { codeSpans, type Day, dayMonth, entries, sectionStyle, weekday, weekdayShort } from "../lib/daily"
 import { url } from "../site.js"
 
 interface Props {
@@ -20,43 +20,34 @@ const sections = day.sections.map(section => ({
   heading: section.heading,
   items: items.filter(item => item.heading === section.heading),
 }))
-const olderStories = older ? stories(older) : []
 const dayUrl = (d: Day) => url(`daily/${d.date}/`)
 let n = 0
-// A round ‹ or › button to the day before or after, named with that day's date.
-// On the newest (or oldest) day it's a greyed, inert span instead.
-const chevron = (d: string) =>
-  `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
-const arrow = (dir: "prev" | "next") => {
+// The day before / after as a named weekday ("‹ Fri", "Sun ›"), either side of
+// the List / Cards switch. A day's name says what it does: round arrows read as
+// moving a card, and a full date competes with the day's own. Empty when there's
+// no such day.
+const dayLink = (dir: "prev" | "next") => {
   const target = dir === "prev" ? older : newer
-  const icon = chevron(dir === "prev" ? "M10 3.5 5.5 8l4.5 4.5" : "M6 3.5 10.5 8 6 12.5")
-  if (!target) return `<span class="daily-arrow" aria-hidden="true">${icon}</span>`
+  if (!target) return "<span></span>"
   const label = `${dir === "prev" ? "Previous" : "Next"} day, ${weekday(target.date)} ${dayMonth(target.date)}`
-  return `<a class="daily-arrow" href="${dayUrl(target)}" rel="${dir}" aria-label="${label}" title="${label}">${icon}</a>`
+  const text = dir === "prev" ? `‹ ${weekdayShort(target.date)}` : `${weekdayShort(target.date)} ›`
+  return `<a class="daily-daylink" href="${dayUrl(target)}" rel="${dir}" aria-label="${label}" title="${label}">${text}</a>`
 }
 ---
 
 <article class="daily" data-daily data-view="list">
-  <nav class="daily-nav" aria-label="View and days">
-    {/* In Cards the header is hidden, so the day arrows sit either side of the switch */}
-    <Fragment set:html={arrow("prev")} />
+  <nav class="daily-nav" aria-label="Days and view">
+    <Fragment set:html={dayLink("prev")} />
     <div class="daily-views" role="group" aria-label="View" hidden>
       <button type="button" data-view-set="list" aria-pressed="true">List</button>
       <button type="button" data-view-set="cards" aria-pressed="false">Cards</button>
     </div>
-    <Fragment set:html={arrow("next")} />
+    <Fragment set:html={dayLink("next")} />
   </nav>
 
   <header class="daily-head">
     <span class="daily-kicker">Daily · AI news</span>
-    <div class="daily-title">
-      <h1>{weekday(day.date)}</h1>
-      {/* Arrows beside the day they change, like a calendar's day header */}
-      <nav class="daily-arrows" aria-label="Days">
-        <Fragment set:html={arrow("prev")} />
-        <Fragment set:html={arrow("next")} />
-      </nav>
-    </div>
+    <h1>{weekday(day.date)}</h1>
     <p class="daily-date">{dayMonth(day.date)}</p>
   </header>
 
@@ -113,23 +104,6 @@ const arrow = (dir: "prev" | "next") => {
       ))
     }
   </div>
-
-  {
-    older && (
-      <a class="daily-prev" href={dayUrl(older)}>
-        <span class="daily-kicker">Previous day</span>
-        <b>
-          {weekday(older.date)} {fullDate(older.date).replace(/ \d{4}$/, "")}
-        </b>
-        <span class="daily-prev-hl">{olderStories[0].headline}</span>
-        <span class="daily-mini" aria-hidden="true">
-          {olderStories.map(item => (
-            <i style={sectionStyle(item.heading)} />
-          ))}
-        </span>
-      </a>
-    )
-  }
 
   {day.source && <p class="daily-source">Source: {day.source}</p>}
 </article>
@@ -241,61 +215,25 @@ const arrow = (dir: "prev" | "next") => {
     justify-self: end;
   }
 
-  /* The day arrows: round buttons, like a calendar's ‹ › */
-  .daily-arrow {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid var(--color-accent);
-    border-radius: 50%;
-    color: var(--color-heading);
-    transition:
-      background-color 0.15s ease,
-      transform 160ms var(--ease-out);
-  }
-
-  a.daily-arrow:hover {
+  /* The neighbouring days, by weekday, either side of the switch */
+  .daily-daylink {
+    display: inline-flex;
+    align-items: center;
+    /* Flush with the column edge, with a 44px-wide tap area */
+    min-width: 44px;
+    min-height: 40px;
+    color: var(--color-text-light);
+    font-weight: var(--fontWeight-semibold);
     text-decoration: none;
   }
 
-  @media (hover: hover) {
-    a.daily-arrow:hover {
-      background-color: var(--color-background-secondary);
-    }
+  .daily-daylink[rel="next"] {
+    justify-content: flex-end;
   }
 
-  a.daily-arrow:active {
-    transform: scale(0.94);
-  }
-
-  /* No day that way (the newest day has no next) */
-  span.daily-arrow {
-    color: var(--color-text-lighter);
-    opacity: 0.4;
-  }
-
-  .daily-arrows {
-    display: flex;
-    flex: none;
-    gap: var(--spacing-2);
-  }
-
-  /* In List the arrows sit beside the day; the nav row keeps their places hidden
-     so the List / Cards switch stays centred */
-  .daily-nav .daily-arrow {
-    visibility: hidden;
-  }
-
-  .daily[data-view="cards"] .daily-nav .daily-arrow {
-    visibility: visible;
-  }
-
-  .daily-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--spacing-3);
+  .daily-daylink:hover {
+    color: var(--color-heading);
+    text-decoration: none;
   }
 
   .daily-views {
@@ -514,58 +452,12 @@ const arrow = (dir: "prev" | "next") => {
     font-size: var(--fontSize-0);
   }
 
-  .daily-prev {
-    display: grid;
-    gap: var(--spacing-1);
-    margin-top: var(--spacing-3);
-    padding: var(--spacing-4);
-    border: 1px solid var(--color-accent);
-    border-radius: 14px;
-    color: var(--color-text);
-    text-decoration: none;
-    transition: transform 160ms var(--ease-out);
-  }
-
-  .daily-prev:hover {
-    background: var(--color-background-secondary);
-    text-decoration: none;
-  }
-
-  .daily-prev:active {
-    transform: scale(0.98);
-  }
-
-  .daily-prev b {
-    color: var(--color-heading);
-    font-size: var(--fontSize-2);
-  }
-
-  .daily-prev-hl {
-    color: var(--color-text-muted);
-    font-size: var(--fontSize-0);
-  }
-
-  .daily-mini {
-    display: flex;
-    gap: 2px;
-    height: 4px;
-    margin-top: var(--spacing-1);
-  }
-
-  .daily-mini i {
-    flex: 1;
-    border-radius: 3px;
-    background: var(--c);
-    background: var(--band);
-  }
-
   /* ---- Cards view: one poster per screen ----
      The feed fills the screen below the day nav (--feed-above is set by the
      script from the nav's real height; svh is the height with Safari's toolbars
      showing) and the browser pages it one poster at a time. */
   .daily[data-view="cards"] .daily-head,
   .daily[data-view="cards"] .daily-sec,
-  .daily[data-view="cards"] .daily-prev,
   .daily[data-view="cards"] .daily-source {
     display: none;
   }
@@ -688,8 +580,6 @@ const arrow = (dir: "prev" | "next") => {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    a.daily-arrow:active,
-    .daily-prev:active,
     .daily[data-view="list"] .daily-item:active {
       transform: none;
     }

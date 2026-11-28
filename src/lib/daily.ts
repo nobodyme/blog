@@ -88,7 +88,7 @@ export const sectionStyle = (heading: Heading) => {
 const format = (date: string, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", ...options }).format(new Date(`${date}T12:00:00Z`))
 export const weekday = (date: string) => format(date, { weekday: "long" })
-export const fullDate = (date: string) => format(date, { day: "numeric", month: "long", year: "numeric" })
+export const weekdayShort = (date: string) => format(date, { weekday: "short" })
 export const shortDate = (date: string) => format(date, { weekday: "short", day: "numeric", month: "short" })
 export const dayMonth = (date: string) => format(date, { day: "numeric", month: "long" })
 
