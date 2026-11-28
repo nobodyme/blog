@@ -23,38 +23,40 @@ const sections = day.sections.map(section => ({
 const olderStories = older ? stories(older) : []
 const dayUrl = (d: Day) => url(`daily/${d.date}/`)
 let n = 0
+// A round ‹ or › button to the day before or after, named with that day's date.
+// On the newest (or oldest) day it's a greyed, inert span instead.
+const chevron = (d: string) =>
+  `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
+const arrow = (dir: "prev" | "next") => {
+  const target = dir === "prev" ? older : newer
+  const icon = chevron(dir === "prev" ? "M10 3.5 5.5 8l4.5 4.5" : "M6 3.5 10.5 8 6 12.5")
+  if (!target) return `<span class="daily-arrow" aria-hidden="true">${icon}</span>`
+  const label = `${dir === "prev" ? "Previous" : "Next"} day, ${weekday(target.date)} ${dayMonth(target.date)}`
+  return `<a class="daily-arrow" href="${dayUrl(target)}" rel="${dir}" aria-label="${label}" title="${label}">${icon}</a>`
+}
 ---
 
 <article class="daily" data-daily data-view="list">
-  <nav class="daily-nav" aria-label="Days">
-    {/* Words, not dates: a second date next to the day's own reads as a heading */}
-    {
-      older ? (
-        <a href={dayUrl(older)} rel="prev" data-day="older" aria-label={`Previous day, ${weekday(older.date)} ${dayMonth(older.date)}`}>
-          ‹ Previous
-        </a>
-      ) : (
-        <span />
-      )
-    }
+  <nav class="daily-nav" aria-label="View and days">
+    {/* In Cards the header is hidden, so the day arrows sit either side of the switch */}
+    <Fragment set:html={arrow("prev")} />
     <div class="daily-views" role="group" aria-label="View" hidden>
       <button type="button" data-view-set="list" aria-pressed="true">List</button>
       <button type="button" data-view-set="cards" aria-pressed="false">Cards</button>
     </div>
-    {
-      newer ? (
-        <a href={dayUrl(newer)} rel="next" data-day="newer" aria-label={`Next day, ${weekday(newer.date)} ${dayMonth(newer.date)}`}>
-          Next ›
-        </a>
-      ) : (
-        <span />
-      )
-    }
+    <Fragment set:html={arrow("next")} />
   </nav>
 
   <header class="daily-head">
     <span class="daily-kicker">Daily · AI news</span>
-    <h1>{weekday(day.date)}</h1>
+    <div class="daily-title">
+      <h1>{weekday(day.date)}</h1>
+      {/* Arrows beside the day they change, like a calendar's day header */}
+      <nav class="daily-arrows" aria-label="Days">
+        <Fragment set:html={arrow("prev")} />
+        <Fragment set:html={arrow("next")} />
+      </nav>
+    </div>
     <p class="daily-date">{dayMonth(day.date)}</p>
   </header>
 
@@ -231,18 +233,69 @@ let n = 0
     scroll-margin-top: var(--spacing-4);
   }
 
+  .daily-nav > :first-child {
+    justify-self: start;
+  }
+
   .daily-nav > :last-child {
     justify-self: end;
   }
 
-  .daily-nav a {
-    color: var(--color-text-light);
-    text-decoration: none;
-    padding: var(--spacing-2) 0;
+  /* The day arrows: round buttons, like a calendar's ‹ › */
+  .daily-arrow {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+    color: var(--color-heading);
+    transition:
+      background-color 0.15s ease,
+      transform 160ms var(--ease-out);
   }
 
-  .daily-nav a:hover {
-    color: var(--color-heading);
+  a.daily-arrow:hover {
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    a.daily-arrow:hover {
+      background-color: var(--color-background-secondary);
+    }
+  }
+
+  a.daily-arrow:active {
+    transform: scale(0.94);
+  }
+
+  /* No day that way (the newest day has no next) */
+  span.daily-arrow {
+    color: var(--color-text-lighter);
+    opacity: 0.4;
+  }
+
+  .daily-arrows {
+    display: flex;
+    flex: none;
+    gap: var(--spacing-2);
+  }
+
+  /* In List the arrows sit beside the day; the nav row keeps their places hidden
+     so the List / Cards switch stays centred */
+  .daily-nav .daily-arrow {
+    visibility: hidden;
+  }
+
+  .daily[data-view="cards"] .daily-nav .daily-arrow {
+    visibility: visible;
+  }
+
+  .daily-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3);
   }
 
   .daily-views {
@@ -635,6 +688,7 @@ let n = 0
   }
 
   @media (prefers-reduced-motion: reduce) {
+    a.daily-arrow:active,
     .daily-prev:active,
     .daily[data-view="list"] .daily-item:active {
       transform: none;
