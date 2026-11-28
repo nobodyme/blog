@@ -15,7 +15,7 @@ This folder holds the daily AI news shown at `/daily/` on the blog. Each day bec
 
 A day is a list of `sections`, each a `heading` and its `items`, in the order they appear on the page.
 
-**The page shows only the X posts.** Under each section heading it embeds every x.com post linked from that section's items, in order. Nothing else you write is shown on the day's page: the `headline` is used for the page's description in search and link previews, the "Previous day" card and screen readers, and the other fields are notes kept with the post. So the job is picking the posts and putting each in the right section.
+**Every item shows the same four things**, in List and in Cards: its section, the `headline` (what the post is about), the `hook` as a one-line gist, and who posted it (the @handle from its x.com link). The whole item is a link to that post. The `body` isn't shown; keep it as notes. So write a headline that says what happened in one sentence, and a hook only when one line adds why it matters.
 
 ```json
 {
@@ -76,7 +76,7 @@ Use these headings, in this order, and leave out any section with nothing in it.
 
 A day needs at least one story outside `Prompts of the day`.
 
-Every item, stories and prompts alike, needs at least one x.com post link (`https://x.com/<user>/status/<id>`), or the build fails: that post is what the page shows. An item with two post links shows both. Links to other sites (a repo, a product page) are kept in the data but not shown.
+Every item, stories and prompts alike, needs at least one x.com post link (`https://x.com/<user>/status/<id>`), or the build fails: the first one is the post the item opens, and its @handle is shown. Any other links (another post, a repo, a product page) appear as small links after the handle, labelled with their `label`.
 
 ### Fields
 
@@ -84,18 +84,18 @@ A story (every section except `Prompts of the day`):
 
 | Field | Required | What it is |
 |---|---|---|
-| `headline` | yes | One sentence saying what happened. Not shown on the day's page; used for its description, the "Previous day" card and screen readers. |
-| `hook` | no | A short line on why it matters. Not shown. |
-| `body` | no | A few sentences of detail. Not shown. |
-| `links` | yes | Sources, each `{ "label", "url" }`, with at least one x.com post. Every x.com post link is embedded. |
+| `headline` | yes | One sentence saying what happened. The item's title; the first story's headline is also the page's description in search and link previews. |
+| `hook` | no | One short line on why it matters, shown as the gist (cut at two lines in the list). Leave it out when the headline says enough. |
+| `body` | no | A few sentences of detail, kept as notes. Not shown. |
+| `links` | yes | Sources, each `{ "label", "url" }`. The first x.com post is the one the item opens; the rest show after the @handle, so write labels like "Simon's post", not "link". |
 
-A prompt (in `Prompts of the day`): `author`, `prompt` and `links` (with the x.com post the prompt came from) are required; optionally `name`, `credit`, `likes` (a number), `setup` (when to use it) and `why`. As with stories, the page shows the embedded post.
+A prompt (in `Prompts of the day`): `author`, `prompt` and `links` (with the x.com post the prompt came from) are required; optionally `name`, `credit`, `likes` (a number), `setup` (when to use it) and `why`. The `prompt` is shown in quotes as the title and `why` as the gist; the other fields are kept as notes.
 
 Only these fields are allowed. Anything else, such as the old `tag` or `subitems`, fails the build: split a group of small stories into separate items instead.
 
 ### Writing rules
 
-- Plain text only, no Markdown or HTML. The text isn't shown on the day's page, but the headline appears in search and link previews.
+- Plain text only. No Markdown or HTML: `*bold*` and `<b>` show up literally. The one exception is backticks for code: `` `presentation=auto` `` renders as code.
 - Every `url` must start with `https://`.
 - Say what's a rumour or unconfirmed, and say when you haven't checked something yourself.
 - Keep like and bookmark counts in the text when they show why something matters (“2.5k likes, about 9.1k bookmarks”).
