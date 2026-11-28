@@ -919,6 +919,10 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
+    /* The text scrolls, so the browser reads touch-action from here, not from
+       the card. Without pan-y, Safari takes sideways swipes on the text as its
+       own pan and cancels the drag halfway (the card jumps back). */
+    touch-action: pan-y;
   }
 
   .daily[data-view="cards"] .daily-try .daily-text,
