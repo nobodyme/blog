@@ -580,10 +580,12 @@ a:focus {
   }
 }
 
+/* The content starts just 8px below the header: the header's own bottom padding
+   (48px, or 24px on phones) already separates it from the tabs. */
 .global-content-wrapper {
   margin: var(--spacing-0) auto;
   max-width: var(--maxWidth-wrapper);
-  padding: var(--spacing-10) var(--spacing-5);
+  padding: var(--spacing-2) var(--spacing-5) var(--spacing-10);
 }
 
 .post-list {
@@ -1135,12 +1137,6 @@ footer span {
 
   .site-nav-divider {
     margin-left: auto;
-  }
-
-  /* 32px from the tabs to the first heading instead of 64px: a gap sized for the
-     roomy desktop header looked loose under the compact one. */
-  .global-content-wrapper {
-    padding-top: var(--spacing-2);
   }
 
   .post-list-item {
