@@ -110,5 +110,12 @@
     "link": "https://nesbitt.io/2025/12/26/how-uv-got-so-fast.html",
     "reaction": "to-the-moon",
     "tags": ["python", "optimization", "performance", "uv", "tooling"]
+  },
+  {
+    "date": "2026-11-29T10:00:00.000Z",
+    "title": "How to be more ambitious: A tutorial for humans with models",
+    "link": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
+    "reaction": "love",
+    "tags": ["soft-skills", "motivation", "generative-ai"]
   }
 ]
