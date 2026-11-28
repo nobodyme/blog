@@ -15,6 +15,8 @@ This folder holds the daily AI news shown at `/daily/` on the blog. Each day bec
 
 A day is a list of `sections`, each a `heading` and its `items`, in the order they appear on the page.
 
+**The page shows only the X posts.** Under each section heading it embeds every x.com post linked from that section's items, in order. Nothing else you write is shown on the day's page: the `headline` is used for the page's description in search and link previews, the "Previous day" card and screen readers, and the other fields are notes kept with the post. So the job is picking the posts and putting each in the right section.
+
 ```json
 {
   "date": "2026-11-28",
@@ -38,15 +40,6 @@ A day is a list of `sections`, each a `heading` and its `items`, in the order th
           "headline": "Emil Kowalski posted `/interaction-details`.",
           "body": "It's a video that looks like a new skill or command for interface polish. ...",
           "links": [{ "label": "Emil Kowalski's post", "url": "https://x.com/emilkowalski/status/2126363152254443942" }]
-        }
-      ]
-    },
-    {
-      "heading": "Try this today",
-      "items": [
-        {
-          "headline": "Open https://unkernel.dev and see whether a coding agent really runs in a browser tab.",
-          "links": [{ "label": "unkernel.dev", "url": "https://unkernel.dev" }]
         }
       ]
     },
@@ -79,10 +72,11 @@ Use these headings, in this order, and leave out any section with nothing in it.
 | `Model launches` | New models, or rumours about them (say which). |
 | `Product launches` | New releases and features of tools and apps. |
 | `Business` | Companies, funding, the industry. |
-| `Try this today` | One concrete thing to try today. Write it as the `headline`; `links` are where it came from. |
 | `Prompts of the day` | Prompts worth copying, only from respected builders. Leave the section out on days with none. |
 
-A day needs at least one story, outside `Try this today` and `Prompts of the day`.
+A day needs at least one story outside `Prompts of the day`.
+
+Every item, stories and prompts alike, needs at least one x.com post link (`https://x.com/<user>/status/<id>`), or the build fails: that post is what the page shows. An item with two post links shows both. Links to other sites (a repo, a product page) are kept in the data but not shown.
 
 ### Fields
 
@@ -90,18 +84,18 @@ A story (every section except `Prompts of the day`):
 
 | Field | Required | What it is |
 |---|---|---|
-| `headline` | yes | One sentence saying what happened. |
-| `hook` | no | A short line that makes someone want to read it: a number, a question, a quote. Shown large in the story's colour band. |
-| `body` | no | A few sentences of detail. |
-| `links` | no | Sources, each `{ "label", "url" }`. The label reads after "Read more at", so write "Simon's post", not "link". |
+| `headline` | yes | One sentence saying what happened. Not shown on the day's page; used for its description, the "Previous day" card and screen readers. |
+| `hook` | no | A short line on why it matters. Not shown. |
+| `body` | no | A few sentences of detail. Not shown. |
+| `links` | yes | Sources, each `{ "label", "url" }`, with at least one x.com post. Every x.com post link is embedded. |
 
-A prompt (in `Prompts of the day`): `author` and `prompt` are required; optionally `name`, `credit`, `likes` (a number), `setup` (when to use it), `why` and `links`.
+A prompt (in `Prompts of the day`): `author`, `prompt` and `links` (with the x.com post the prompt came from) are required; optionally `name`, `credit`, `likes` (a number), `setup` (when to use it) and `why`. As with stories, the page shows the embedded post.
 
 Only these fields are allowed. Anything else, such as the old `tag` or `subitems`, fails the build: split a group of small stories into separate items instead.
 
 ### Writing rules
 
-- Plain text only. No Markdown or HTML: `*bold*` and `<b>` show up literally. The one exception is backticks for code: `` `presentation=auto` `` renders as code.
+- Plain text only, no Markdown or HTML. The text isn't shown on the day's page, but the headline appears in search and link previews.
 - Every `url` must start with `https://`.
 - Say what's a rumour or unconfirmed, and say when you haven't checked something yourself.
 - Keep like and bookmark counts in the text when they show why something matters (“2.5k likes, about 9.1k bookmarks”).

@@ -1,5 +1,5 @@
 import { getCollection } from "astro:content"
-import { DAILY_SECTIONS, PROMPTS_SECTION } from "../content.config"
+import { DAILY_SECTIONS, PROMPTS_SECTION, X_POST } from "../content.config"
 
 /** Every day of the daily AI news, newest first. */
 export async function getDays() {
@@ -22,8 +22,8 @@ export async function getDays() {
     const headings = sections.map(s => s.heading)
     const twice = headings.find((h, i) => headings.indexOf(h) !== i)
     if (twice) throw new Error(`content/daily: ${date} has the "${twice}" section twice`)
-    if (!sections.some(s => s.heading !== TRY && s.heading !== PROMPTS_SECTION)) {
-      throw new Error(`content/daily: ${date} has no stories, only "${TRY}" or "${PROMPTS_SECTION}"`)
+    if (!sections.some(s => s.heading !== PROMPTS_SECTION)) {
+      throw new Error(`content/daily: ${date} has no stories, only "${PROMPTS_SECTION}"`)
     }
   }
   return days.sort((a, b) => b.date.localeCompare(a.date))
@@ -37,16 +37,28 @@ export type Story = Extract<Section, { heading: Exclude<Heading, typeof PROMPTS_
 }
 export type Prompt = Extract<Section, { heading: typeof PROMPTS_SECTION }>["items"][number]
 
-export const TRY = "Try this today"
-
-/** The day's stories in order, each with its section heading. "Try this today" isn't one. */
+/** The day's stories in order, each with its section heading (prompts aren't stories). */
 export const stories = (day: Day): Story[] =>
-  day.sections.flatMap(s =>
-    s.heading === PROMPTS_SECTION || s.heading === TRY ? [] : s.items.map(item => ({ ...item, heading: s.heading })),
-  )
+  day.sections.flatMap(s => (s.heading === PROMPTS_SECTION ? [] : s.items.map(item => ({ ...item, heading: s.heading }))))
 
-export const prompts = (day: Day): Prompt[] =>
-  day.sections.flatMap(s => (s.heading === PROMPTS_SECTION ? s.items : []))
+export type Post = { heading: Heading; url: string; handle: string; id: string; label: string }
+
+/** Every X post the day embeds, in order: each item's x.com post links, under its
+ *  section. A post linked twice in a day shows once, where it first appears. */
+export const posts = (day: Day): Post[] => {
+  const seen = new Set<string>()
+  return day.sections.flatMap(s =>
+    s.items.flatMap((item: Story | Prompt) =>
+      item.links.flatMap(({ url }) => {
+        const m = url.match(X_POST)
+        if (!m || seen.has(m[2])) return []
+        seen.add(m[2])
+        const label = "headline" in item ? item.headline : `${item.author}'s prompt`
+        return [{ heading: s.heading, url, handle: m[1], id: m[2], label }]
+      }),
+    ),
+  )
+}
 
 /** Each section's band colour and the text colour that reads on it (from the World of AI design). */
 const SECTION_COLOURS: Record<Heading, [string, string]> = {
@@ -55,7 +67,6 @@ const SECTION_COLOURS: Record<Heading, [string, string]> = {
   "Model launches": ["#5D2E86", "#FFFFFF"],
   "Product launches": ["#F3C53A", "#231A00"],
   Business: ["#34475E", "#FFFFFF"],
-  "Try this today": ["#5A5F6B", "#FFFFFF"],
   "Prompts of the day": ["#5A5F6B", "#FFFFFF"],
 }
 
@@ -71,18 +82,3 @@ const format = (date: string, options: Intl.DateTimeFormatOptions) =>
 export const weekday = (date: string) => format(date, { weekday: "long" })
 export const fullDate = (date: string) => format(date, { day: "numeric", month: "long", year: "numeric" })
 export const shortDate = (date: string) => format(date, { weekday: "short", day: "numeric", month: "short" })
-
-export const readMinutes = (day: Day) => {
-  const text = day.sections
-    .flatMap(s =>
-      s.heading === PROMPTS_SECTION
-        ? s.items.flatMap(p => [p.setup, p.prompt, p.why])
-        : s.items.flatMap(item => [item.headline, item.hook, item.body]),
-    )
-    .join(" ")
-  return Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 220))
-}
-
-/** Splits text on `backticks`, the one formatting daily text allows (see content/daily/AGENTS.md). */
-export const codeSpans = (text: string) =>
-  text.split(/`([^`]+)`/).map((part, i) => ({ code: i % 2 === 1, text: part }))
