@@ -4,7 +4,7 @@
 // is a link to the X post. The page is the List view, as plain HTML; the Cards view
 // shows these same items as full-screen posters in their section's colour, paged
 // by the browser's own scroll snapping, so Cards costs no extra HTML.
-import { codeSpans, type Day, dayMonth, entries, fullDate, sectionStyle, stories, weekday } from "../lib/daily"
+import { codeSpans, type Day, dayMonth, entries, sectionStyle, weekday } from "../lib/daily"
 import { url } from "../site.js"
 
 interface Props {
@@ -20,7 +20,6 @@ const sections = day.sections.map(section => ({
   heading: section.heading,
   items: items.filter(item => item.heading === section.heading),
 }))
-const olderStories = older ? stories(older) : []
 const dayUrl = (d: Day) => url(`daily/${d.date}/`)
 let n = 0
 // A round ‹ or › button to the day before or after, named with that day's date.
@@ -113,23 +112,6 @@ const arrow = (dir: "prev" | "next") => {
       ))
     }
   </div>
-
-  {
-    older && (
-      <a class="daily-prev" href={dayUrl(older)}>
-        <span class="daily-kicker">Previous day</span>
-        <b>
-          {weekday(older.date)} {fullDate(older.date).replace(/ \d{4}$/, "")}
-        </b>
-        <span class="daily-prev-hl">{olderStories[0].headline}</span>
-        <span class="daily-mini" aria-hidden="true">
-          {olderStories.map(item => (
-            <i style={sectionStyle(item.heading)} />
-          ))}
-        </span>
-      </a>
-    )
-  }
 
   {day.source && <p class="daily-source">Source: {day.source}</p>}
 </article>
@@ -514,58 +496,12 @@ const arrow = (dir: "prev" | "next") => {
     font-size: var(--fontSize-0);
   }
 
-  .daily-prev {
-    display: grid;
-    gap: var(--spacing-1);
-    margin-top: var(--spacing-3);
-    padding: var(--spacing-4);
-    border: 1px solid var(--color-accent);
-    border-radius: 14px;
-    color: var(--color-text);
-    text-decoration: none;
-    transition: transform 160ms var(--ease-out);
-  }
-
-  .daily-prev:hover {
-    background: var(--color-background-secondary);
-    text-decoration: none;
-  }
-
-  .daily-prev:active {
-    transform: scale(0.98);
-  }
-
-  .daily-prev b {
-    color: var(--color-heading);
-    font-size: var(--fontSize-2);
-  }
-
-  .daily-prev-hl {
-    color: var(--color-text-muted);
-    font-size: var(--fontSize-0);
-  }
-
-  .daily-mini {
-    display: flex;
-    gap: 2px;
-    height: 4px;
-    margin-top: var(--spacing-1);
-  }
-
-  .daily-mini i {
-    flex: 1;
-    border-radius: 3px;
-    background: var(--c);
-    background: var(--band);
-  }
-
   /* ---- Cards view: one poster per screen ----
      The feed fills the screen below the day nav (--feed-above is set by the
      script from the nav's real height; svh is the height with Safari's toolbars
      showing) and the browser pages it one poster at a time. */
   .daily[data-view="cards"] .daily-head,
   .daily[data-view="cards"] .daily-sec,
-  .daily[data-view="cards"] .daily-prev,
   .daily[data-view="cards"] .daily-source {
     display: none;
   }
@@ -689,7 +625,6 @@ const arrow = (dir: "prev" | "next") => {
 
   @media (prefers-reduced-motion: reduce) {
     a.daily-arrow:active,
-    .daily-prev:active,
     .daily[data-view="list"] .daily-item:active {
       transform: none;
     }
