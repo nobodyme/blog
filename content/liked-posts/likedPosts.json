@@ -117,5 +117,12 @@
     "link": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
     "reaction": "love",
     "tags": ["soft-skills", "motivation", "generative-ai"]
+  },
+  {
+    "date": "2026-11-29T10:00:00.000Z",
+    "title": "How Software Engineering is Changing - an Essay Challenge",
+    "link": "https://joshuawarren.com/blog/how-software-engineering-is-changing/",
+    "reaction": "love",
+    "tags": ["generative-ai", "software-engineering", "agents"]
   }
 ]
