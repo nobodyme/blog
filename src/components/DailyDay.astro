@@ -4,7 +4,7 @@
 // is a link to the X post. The page is the List view, as plain HTML; the Cards view
 // shows these same items as full-screen posters in their section's colour, paged
 // by the browser's own scroll snapping, so Cards costs no extra HTML.
-import { codeSpans, type Day, dayMonth, entries, sectionStyle, weekday } from "../lib/daily"
+import { codeSpans, type Day, dayMonth, entries, sectionStyle, weekday, weekdayShort } from "../lib/daily"
 import { url } from "../site.js"
 
 interface Props {
@@ -33,17 +33,26 @@ const arrow = (dir: "prev" | "next") => {
   const label = `${dir === "prev" ? "Previous" : "Next"} day, ${weekday(target.date)} ${dayMonth(target.date)}`
   return `<a class="daily-arrow" href="${dayUrl(target)}" rel="${dir}" aria-label="${label}" title="${label}">${icon}</a>`
 }
+// In Cards, the day before / after as a named weekday ("‹ Fri", "Sun ›"): round
+// arrows above a card would read as moving the card. Empty when there's no such day.
+const dayLink = (dir: "prev" | "next") => {
+  const target = dir === "prev" ? older : newer
+  if (!target) return "<span></span>"
+  const label = `${dir === "prev" ? "Previous" : "Next"} day, ${weekday(target.date)} ${dayMonth(target.date)}`
+  const text = dir === "prev" ? `‹ ${weekdayShort(target.date)}` : `${weekdayShort(target.date)} ›`
+  return `<a class="daily-daylink" href="${dayUrl(target)}" rel="${dir}" aria-label="${label}" title="${label}">${text}</a>`
+}
 ---
 
 <article class="daily" data-daily data-view="list">
   <nav class="daily-nav" aria-label="View and days">
-    {/* In Cards the header is hidden, so the day arrows sit either side of the switch */}
-    <Fragment set:html={arrow("prev")} />
+    {/* In Cards the header is hidden, so the neighbouring days sit either side of the switch */}
+    <Fragment set:html={dayLink("prev")} />
     <div class="daily-views" role="group" aria-label="View" hidden>
       <button type="button" data-view-set="list" aria-pressed="true">List</button>
       <button type="button" data-view-set="cards" aria-pressed="false">Cards</button>
     </div>
-    <Fragment set:html={arrow("next")} />
+    <Fragment set:html={dayLink("next")} />
   </nav>
 
   <header class="daily-head">
@@ -263,13 +272,26 @@ const arrow = (dir: "prev" | "next") => {
     gap: var(--spacing-2);
   }
 
-  /* In List the arrows sit beside the day; the nav row keeps their places hidden
-     so the List / Cards switch stays centred */
-  .daily-nav .daily-arrow {
+  /* Cards' links to the neighbouring days, by weekday. In List the arrows sit
+     beside the day instead; these keep their places hidden there, so the
+     List / Cards switch stays centred */
+  .daily-daylink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 var(--spacing-1);
+    color: var(--color-text-light);
+    font-weight: var(--fontWeight-semibold);
+    text-decoration: none;
     visibility: hidden;
   }
 
-  .daily[data-view="cards"] .daily-nav .daily-arrow {
+  .daily-daylink:hover {
+    color: var(--color-heading);
+    text-decoration: none;
+  }
+
+  .daily[data-view="cards"] .daily-daylink {
     visibility: visible;
   }
 
