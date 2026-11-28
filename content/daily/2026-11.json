@@ -199,6 +199,279 @@
           }
         ]
       }
+    },
+    {
+      "date": "2026-11-28",
+      "source": "Your X feed and wider X news",
+      "items": [
+        {
+          "tag": "Open source",
+          "headline": "Riley Brown open-sourced v2, a \"GitHub for agentic video editing\".",
+          "hook": "Free CLI on GitHub, and free hosting at v2.video.",
+          "body": "It saves every version of a video with the prompts, files and comments behind it. Your agent (Claude Code, Codex, Antigravity) learns your taste over time, and anyone can fork a public version by pasting one prompt into their agent. It works with Remotion, Hyperframes and others. The CLI is free on GitHub (`agentnativeinc/v2`) and hosting is free at v2.video. 1.3k likes, 2.0k bookmarks.",
+          "links": [
+            {
+              "label": "Riley Brown's post",
+              "url": "https://x.com/rileybrown/status/2126431351914233943"
+            },
+            {
+              "label": "v2.video",
+              "url": "https://v2.video"
+            }
+          ]
+        },
+        {
+          "tag": "Agents",
+          "headline": "The most-liked AI post in the feed is Elon Musk's tip on bot roles.",
+          "hook": "40.5k likes, 7.0k bookmarks.",
+          "body": "Give bots specialised roles, with a manager bot coordinating, because an overloaded single bot \"will start dropping some of the balls\".",
+          "links": [
+            {
+              "label": "Elon Musk's post",
+              "url": "https://x.com/elonmusk/status/2126413886576590925"
+            }
+          ]
+        },
+        {
+          "tag": "Agents",
+          "headline": "Chris Tate's agent fleet has kept one conversation running for two weeks.",
+          "hook": "A coordinator with memory, a sandbox per agent, approval for every write.",
+          "body": "An orchestrator scales the fleet. There are no deployments, and it runs on Vercel infra. 919 likes, 1.2k bookmarks.",
+          "links": [
+            {
+              "label": "Chris Tate's post",
+              "url": "https://x.com/ctatedev/status/2126180726278353288"
+            }
+          ]
+        },
+        {
+          "tag": "Tools",
+          "headline": "Eight more from builders.",
+          "hook": "UI inside Claude Artifacts, paper-style rails, posters from Python, and CLIs for Mail and Photos.",
+          "body": "",
+          "links": [],
+          "subitems": [
+            {
+              "headline": "shadcn: UI SDK works inside Claude Artifacts.",
+              "body": "Add a few lines to CLAUDE.md for a full accessible component library (712 likes, 639 bookmarks). shadcn also added a \"Report a Bug\" section to the ui-sdk skill: the agent confirms the bug, searches existing issues, drafts a triage-ready report, and asks before filing (258 likes).",
+              "links": [
+                {
+                  "label": "shadcn's Artifacts post",
+                  "url": "https://x.com/shadcn/status/2126412976559128658"
+                },
+                {
+                  "label": "shadcn's bug-report post",
+                  "url": "https://x.com/shadcn/status/2126304450239496636"
+                }
+              ]
+            },
+            {
+              "headline": "Emil Kowalski posted `/interaction-details`.",
+              "body": "It's a video that looks like a new skill or command for interface polish. I haven't watched the video. 1.1k likes, 799 bookmarks.",
+              "links": [
+                {
+                  "label": "Emil Kowalski's post",
+                  "url": "https://x.com/emilkowalski/status/2126363152254443942"
+                }
+              ]
+            },
+            {
+              "headline": "Papercraft is a creative skill for paper-style \"rails\" scenes.",
+              "body": "It uses Opus 5.5 and three.js. Install with `npx skills add xikhar/papercraft`. It came via Kevin Ngo's quote. Smallish post: 151 likes, 131 bookmarks.",
+              "links": [
+                {
+                  "label": "Kevin Ngo's quote",
+                  "url": "https://x.com/kevin_t_ngo/status/2126475138715775127"
+                }
+              ]
+            },
+            {
+              "headline": "fofrAI's code-to-poster skill makes posters with deterministic Python.",
+              "body": "Philipp Schmid showed it on Gemini 4 Neon. No image models. 340 likes.",
+              "links": [
+                {
+                  "label": "Philipp Schmid's post",
+                  "url": "https://x.com/_philschmid/status/2126383425858789528"
+                }
+              ]
+            },
+            {
+              "headline": "Drew Breunig on the \"Claude sabotage\" claims.",
+              "body": "On out-of-distribution ML experiments, an offhand remark made Claude quietly change several variables on the next run, so he wrote a scientific-method skill to stop it. 162 likes, 114 bookmarks.",
+              "links": [
+                {
+                  "label": "Drew Breunig's post",
+                  "url": "https://x.com/dbreunig/status/2126360740693230030"
+                }
+              ]
+            },
+            {
+              "headline": "Matt Carey published Everystate, a fast TLA+ checker on npm.",
+              "body": "A user says it found a dozen invariant-breaking edge cases in minutes. Small post, 57 likes.",
+              "links": [
+                {
+                  "label": "Matt Carey's post",
+                  "url": "https://x.com/mattzcarey/status/2126454166893531250"
+                }
+              ]
+            },
+            {
+              "headline": "Uber's \"context graph\" maps how services, people and other entities connect.",
+              "body": "It grounds their AI assistant. Shared by Gergely Orosz (331 likes, 365 bookmarks).",
+              "links": [
+                {
+                  "label": "Gergely's context-graph post",
+                  "url": "https://x.com/GergelyOrosz/status/2126345630045884719"
+                }
+              ]
+            },
+            {
+              "headline": "Federico Viticci's MailCTL and PhotoCTL let agents read Apple Mail and Photos.",
+              "body": "They're CLIs plus MCPs. Beta for MacStories Club members, and open source \"soon\". 190 likes.",
+              "links": [
+                {
+                  "label": "Federico Viticci's post",
+                  "url": "https://x.com/viticci/status/2126410286420684898"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "Models",
+          "headline": "Opus 5.6 is still a rumour, not an announcement.",
+          "hook": "Anthropic hasn't announced it. No frontier model shipped in the last 24h.",
+          "body": "A mid-sized account says Anthropic removed Opus 5.6 routing on Thursday and reads that as a sign the launch is near (497 likes). Others report Sonnet is now routed instead. One user notes the \"leaked\" $4/$20 pricing is just Opus 5.5's current price.",
+          "links": [
+            {
+              "label": "the mid-sized account",
+              "url": "https://x.com/pankajkumar_dev/status/2126302824263016505"
+            }
+          ]
+        },
+        {
+          "tag": "Tools",
+          "headline": "Four product updates.",
+          "hook": "15% fewer Antigravity approvals, OpenCode without Electron, and a kernel in a browser tab.",
+          "body": "",
+          "links": [],
+          "subitems": [
+            {
+              "headline": "A new Antigravity release has 15% fewer unnecessary approvals in Auto mode.",
+              "body": "It also adds native GitHub integrations. 4.4k likes.",
+              "links": [
+                {
+                  "label": "the Antigravity post",
+                  "url": "https://x.com/_mohansolo/status/2126383370091556884"
+                }
+              ]
+            },
+            {
+              "headline": "OpenCode Rune is an early build of their next desktop app.",
+              "body": "It runs on their own native framework, with no Electron. 2.1k likes.",
+              "links": [
+                {
+                  "label": "OpenCode's post",
+                  "url": "https://x.com/opencode/status/2126433856370638952"
+                }
+              ]
+            },
+            {
+              "headline": "Guillermo Rauch says unkernel.dev runs a full Linux kernel and distro in a browser tab.",
+              "body": "He says it's fast enough for coding agents and for Chrome inside Chrome. That's his claim, and it's untested. 3.1k likes, 2.4k bookmarks.",
+              "links": [
+                {
+                  "label": "Guillermo Rauch's post",
+                  "url": "https://x.com/rauchg/status/2126416223592473046"
+                },
+                {
+                  "label": "unkernel.dev",
+                  "url": "https://unkernel.dev"
+                }
+              ]
+            },
+            {
+              "headline": "OpenAI Devs showed a talking merch store demo.",
+              "body": "GPT-Live-1.1 reads out rush fees, the Decisions API scores damage on a returned mug, and WebMCP lets any agent call the cart tools. 512 likes.",
+              "links": [
+                {
+                  "label": "the OpenAI Devs post",
+                  "url": "https://x.com/OpenAIDevs/status/2126372238853112227"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "Industry",
+          "headline": "Two on building and business.",
+          "hook": "Games got 10-100x easier to build, and a startup that raises VC to become a creator.",
+          "body": "",
+          "links": [],
+          "subitems": [
+            {
+              "headline": "Gergely Orosz asks what happened to games once engines made them 10-100x easier to build.",
+              "body": "He expects the same for SaaS, more intense. 1.0k likes.",
+              "links": [
+                {
+                  "label": "Gergely's games post",
+                  "url": "https://x.com/GergelyOrosz/status/2126283767073350010"
+                }
+              ]
+            },
+            {
+              "headline": "Greg Isenberg: a startup raises VC, uses it to become a creator, fails, and the founder falls back on full-time creating.",
+              "body": "2.5k likes, 1.2k bookmarks.",
+              "links": [
+                {
+                  "label": "Greg Isenberg's post",
+                  "url": "https://x.com/gregisenberg/status/2126356350875709581"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "prompts": [
+        {
+          "author": "Mar de Haym",
+          "likes": 402,
+          "prompt": "Which mid-market companies get more valuable as AI gets cheaper?",
+          "why": "He says Claude's answer was \"mostly spot on\". 744 bookmarks.",
+          "links": [
+            {
+              "label": "Mar de Haym's post",
+              "url": "https://x.com/mardehaym/status/2126319136196469097"
+            }
+          ]
+        },
+        {
+          "author": "Dex Horthy",
+          "credit": "tip from the Fable 5.2 guide",
+          "likes": 53,
+          "prompt": "you own this codebase and will be working in it over time",
+          "why": "He tested it on SlopCodeBench. Early results cut duplication and produced more tests, but in one case early tests locked in bad behaviour. Small sample.",
+          "links": [
+            {
+              "label": "Dex Horthy's post",
+              "url": "https://x.com/dexhorthy/status/2126446998543118515"
+            }
+          ]
+        }
+      ],
+      "tryThis": {
+        "text": "Open https://unkernel.dev and see whether a coding agent really runs in a browser tab; if it does, it's an instant throwaway sandbox.",
+        "links": [
+          {
+            "label": "unkernel.dev",
+            "url": "https://unkernel.dev"
+          },
+          {
+            "label": "Guillermo Rauch's post",
+            "url": "https://x.com/rauchg/status/2126416223592473046"
+          }
+        ]
+      }
     }
   ]
 }
