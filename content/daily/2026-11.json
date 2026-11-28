@@ -3,38 +3,37 @@
     {
       "date": "2026-11-27",
       "source": "Your X feed and wider X news",
-      "items": [
+      "sections": [
         {
-          "tag": "Agents",
-          "headline": "Mar de Haym laid out the six layers of a working agentic system.",
-          "hook": "Start agents from events, not a chat box.",
-          "body": "It's a production blueprint. Keep run state in Postgres so a run can resume. Put the guarantees in unit-tested tools, not the prompt. Give each domain its own scoped context. Test against a golden set with a human approval gate. Send every model call through one LLM gateway. It's very bookmarkable: 2.5k likes and about 9.1k bookmarks.",
-          "links": [
+          "heading": "Top story",
+          "items": [
             {
-              "label": "Mar de Haym's post",
-              "url": "https://x.com/mardehaym/status/2125913331915784509"
+              "headline": "Mar de Haym laid out the six layers of a working agentic system.",
+              "hook": "Start agents from events, not a chat box.",
+              "body": "It's a production blueprint. Keep run state in Postgres so a run can resume. Put the guarantees in unit-tested tools, not the prompt. Give each domain its own scoped context. Test against a golden set with a human approval gate. Send every model call through one LLM gateway. It's very bookmarkable: 2.5k likes and about 9.1k bookmarks.",
+              "links": [
+                {
+                  "label": "Mar de Haym's post",
+                  "url": "https://x.com/mardehaym/status/2125913331915784509"
+                }
+              ]
             }
           ]
         },
         {
-          "tag": "Open source",
-          "headline": "Deedy Das built Chatarunga, an open-source Rust chess engine.",
-          "hook": "An Elo he puts at 3533, for about $50 of compute.",
-          "body": "He used Fable, Neon and Astra plus Modal (204 likes). The useful part is his lessons: always define a minimum viable run first, use Rust's compiler and tests as guardrails, keep a single paper.pdf as the ground truth for experiments, and act as the agents' scheduler.",
-          "links": [
+          "heading": "Builders",
+          "items": [
             {
-              "label": "Deedy's post",
-              "url": "https://x.com/deedydas/status/2126140365208224057"
-            }
-          ]
-        },
-        {
-          "tag": "Tools",
-          "headline": "Five more from builders.",
-          "hook": "UI built for agents, a prototype as a spec, a $15 smog fix, a 3D pipeline and 354 launch videos.",
-          "body": "",
-          "links": [],
-          "subitems": [
+              "headline": "Deedy Das built Chatarunga, an open-source Rust chess engine.",
+              "hook": "An Elo he puts at 3533, for about $50 of compute.",
+              "body": "He used Fable, Neon and Astra plus Modal (204 likes). The useful part is his lessons: always define a minimum viable run first, use Rust's compiler and tests as guardrails, keep a single paper.pdf as the ground truth for experiments, and act as the agents' scheduler.",
+              "links": [
+                {
+                  "label": "Deedy's post",
+                  "url": "https://x.com/deedydas/status/2126140365208224057"
+                }
+              ]
+            },
             {
               "headline": "shadcn posted a video on shadcn/ui, Base UI and why they're building UI SDK.",
               "body": "1.8k likes, 1.4k bookmarks. A quick tip from the same day: in UI SDK, `presentation=auto` makes any popup a popover on desktop and a sheet on mobile (1.3k likes).",
@@ -88,32 +87,32 @@
           ]
         },
         {
-          "tag": "Models",
-          "headline": "\"Opus Next\" is a rumour, not an announcement.",
-          "hook": "A launch-style video drew 600k views. Anthropic hasn't announced anything.",
-          "body": "shneural posted an Anthropic-style launch video he says came from \"Opus Next (5.6/6)\" (7.3k likes, about 4k bookmarks, 600k views; posted late 25 Nov UTC), and Simon Willison quoted it with \"Yeah this is pretty great\" (1.9k likes). Small accounts claim Opus 5.6 and Sonnet 5.6 have been showing up in Claude Code since 24 Nov. Anthropic still hasn't announced either model, and one user points out that many \"Opus 5.6 early access\" comparisons are just labelled that way. It's a sign a launch may be close, not a model you can officially use yet.",
-          "links": [
+          "heading": "Model launches",
+          "items": [
             {
-              "label": "shneural's video",
-              "url": "https://x.com/shneural/status/2125816458911600681"
-            },
-            {
-              "label": "Simon's quote",
-              "url": "https://x.com/simonw/status/2125816458911600681"
-            },
-            {
-              "label": "the pushback",
-              "url": "https://x.com/shmopixbzn/status/2125888815466242219"
+              "headline": "\"Opus Next\" is a rumour, not an announcement.",
+              "hook": "A launch-style video drew 600k views. Anthropic hasn't announced anything.",
+              "body": "shneural posted an Anthropic-style launch video he says came from \"Opus Next (5.6/6)\" (7.3k likes, about 4k bookmarks, 600k views; posted late 25 Nov UTC), and Simon Willison quoted it with \"Yeah this is pretty great\" (1.9k likes). Small accounts claim Opus 5.6 and Sonnet 5.6 have been showing up in Claude Code since 24 Nov. Anthropic still hasn't announced either model, and one user points out that many \"Opus 5.6 early access\" comparisons are just labelled that way. It's a sign a launch may be close, not a model you can officially use yet.",
+              "links": [
+                {
+                  "label": "shneural's video",
+                  "url": "https://x.com/shneural/status/2125816458911600681"
+                },
+                {
+                  "label": "Simon's quote",
+                  "url": "https://x.com/simonw/status/2125816458911600681"
+                },
+                {
+                  "label": "the pushback",
+                  "url": "https://x.com/shmopixbzn/status/2125888815466242219"
+                }
+              ]
             }
           ]
         },
         {
-          "tag": "Tools",
-          "headline": "Six product updates.",
-          "hook": "Rex in the App Store, local agents, meeting notes, a fast local model and a usage reset.",
-          "body": "",
-          "links": [],
-          "subitems": [
+          "heading": "Product launches",
+          "items": [
             {
               "headline": "Rex is in the App Store.",
               "body": "You still need a Rex Server running on another device, which may hint that a public release is close (2.3k likes).",
@@ -177,80 +176,86 @@
           ]
         },
         {
-          "tag": "Industry",
-          "headline": "A paint maker founded in 1946 replaced its agencies with a \"software factory\".",
-          "hook": "One developer built it, and the business loves it.",
-          "body": "Gergely Orosz wrote about it. The factory was built by Joshua Warren (548 likes, 633 bookmarks).",
-          "links": [
+          "heading": "Business",
+          "items": [
             {
-              "label": "Gergely's post",
-              "url": "https://x.com/GergelyOrosz/status/2125846489662369851"
+              "headline": "A paint maker founded in 1946 replaced its agencies with a \"software factory\".",
+              "hook": "One developer built it, and the business loves it.",
+              "body": "Gergely Orosz wrote about it. The factory was built by Joshua Warren (548 likes, 633 bookmarks).",
+              "links": [
+                {
+                  "label": "Gergely's post",
+                  "url": "https://x.com/GergelyOrosz/status/2125846489662369851"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Try this today",
+          "items": [
+            {
+              "headline": "Use Deedy's verification habit on your next long agent run. Ask the agent to define the minimum viable run and what it expects to see before starting, and keep one running results doc as the ground truth it has to update.",
+              "links": [
+                {
+                  "label": "Deedy's post",
+                  "url": "https://x.com/deedydas/status/2126140365208224057"
+                }
+              ]
             }
           ]
         }
-      ],
-      "prompts": [],
-      "tryThis": {
-        "text": "Use Deedy's verification habit on your next long agent run. Ask the agent to define the minimum viable run and what it expects to see before starting, and keep one running results doc as the ground truth it has to update.",
-        "links": [
-          {
-            "label": "Deedy's post",
-            "url": "https://x.com/deedydas/status/2126140365208224057"
-          }
-        ]
-      }
+      ]
     },
     {
       "date": "2026-11-28",
       "source": "Your X feed and wider X news",
-      "items": [
+      "sections": [
         {
-          "tag": "Open source",
-          "headline": "Riley Brown open-sourced v2, a \"GitHub for agentic video editing\".",
-          "hook": "Free CLI on GitHub, and free hosting at v2.video.",
-          "body": "It saves every version of a video with the prompts, files and comments behind it. Your agent (Claude Code, Codex, Antigravity) learns your taste over time, and anyone can fork a public version by pasting one prompt into their agent. It works with Remotion, Hyperframes and others. The CLI is free on GitHub (`agentnativeinc/v2`) and hosting is free at v2.video. 1.3k likes, 2.0k bookmarks.",
-          "links": [
+          "heading": "Top story",
+          "items": [
             {
-              "label": "Riley Brown's post",
-              "url": "https://x.com/rileybrown/status/2126431351914233943"
+              "headline": "Riley Brown open-sourced v2, a \"GitHub for agentic video editing\".",
+              "hook": "Free CLI on GitHub, and free hosting at v2.video.",
+              "body": "It saves every version of a video with the prompts, files and comments behind it. Your agent (Claude Code, Codex, Antigravity) learns your taste over time, and anyone can fork a public version by pasting one prompt into their agent. It works with Remotion, Hyperframes and others. The CLI is free on GitHub (`agentnativeinc/v2`) and hosting is free at v2.video. 1.3k likes, 2.0k bookmarks.",
+              "links": [
+                {
+                  "label": "Riley Brown's post",
+                  "url": "https://x.com/rileybrown/status/2126431351914233943"
+                },
+                {
+                  "label": "v2.video",
+                  "url": "https://v2.video"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Elon Musk: give bots specialised roles, with a manager bot coordinating.",
+              "hook": "An overloaded single bot \"will start dropping some of the balls\".",
+              "body": "The most-liked AI post in the window: 40.5k likes, 7.0k bookmarks.",
+              "links": [
+                {
+                  "label": "Elon Musk's post",
+                  "url": "https://x.com/elonmusk/status/2126413886576590925"
+                }
+              ]
             },
             {
-              "label": "v2.video",
-              "url": "https://v2.video"
-            }
-          ]
-        },
-        {
-          "tag": "Agents",
-          "headline": "The most-liked AI post in the feed is Elon Musk's tip on bot roles.",
-          "hook": "40.5k likes, 7.0k bookmarks.",
-          "body": "Give bots specialised roles, with a manager bot coordinating, because an overloaded single bot \"will start dropping some of the balls\".",
-          "links": [
-            {
-              "label": "Elon Musk's post",
-              "url": "https://x.com/elonmusk/status/2126413886576590925"
-            }
-          ]
-        },
-        {
-          "tag": "Agents",
-          "headline": "Chris Tate's agent fleet has kept one conversation running for two weeks.",
-          "hook": "A coordinator with memory, a sandbox per agent, approval for every write.",
-          "body": "An orchestrator scales the fleet. There are no deployments, and it runs on Vercel infra. 919 likes, 1.2k bookmarks.",
-          "links": [
-            {
-              "label": "Chris Tate's post",
-              "url": "https://x.com/ctatedev/status/2126180726278353288"
-            }
-          ]
-        },
-        {
-          "tag": "Tools",
-          "headline": "Eight more from builders.",
-          "hook": "UI inside Claude Artifacts, paper-style rails, posters from Python, and CLIs for Mail and Photos.",
-          "body": "",
-          "links": [],
-          "subitems": [
+              "headline": "Chris Tate's agent fleet has kept one conversation running for two weeks.",
+              "hook": "A coordinator with memory, a sandbox per agent, approval for every write.",
+              "body": "An orchestrator scales the fleet. There are no deployments, and it runs on Vercel infra. 919 likes, 1.2k bookmarks.",
+              "links": [
+                {
+                  "label": "Chris Tate's post",
+                  "url": "https://x.com/ctatedev/status/2126180726278353288"
+                }
+              ]
+            },
             {
               "headline": "shadcn: UI SDK works inside Claude Artifacts.",
               "body": "Add a few lines to CLAUDE.md for a full accessible component library (712 likes, 639 bookmarks). shadcn also added a \"Report a Bug\" section to the ui-sdk skill: the agent confirms the bug, searches existing issues, drafts a triage-ready report, and asks before filing (258 likes).",
@@ -338,24 +343,24 @@
           ]
         },
         {
-          "tag": "Models",
-          "headline": "Opus 5.6 is still a rumour, not an announcement.",
-          "hook": "Anthropic hasn't announced it. No frontier model shipped in the last 24h.",
-          "body": "A mid-sized account says Anthropic removed Opus 5.6 routing on Thursday and reads that as a sign the launch is near (497 likes). Others report Sonnet is now routed instead. One user notes the \"leaked\" $4/$20 pricing is just Opus 5.5's current price.",
-          "links": [
+          "heading": "Model launches",
+          "items": [
             {
-              "label": "the mid-sized account",
-              "url": "https://x.com/pankajkumar_dev/status/2126302824263016505"
+              "headline": "Opus 5.6 is still a rumour, not an announcement.",
+              "hook": "Anthropic hasn't announced it. No frontier model shipped in the last 24h.",
+              "body": "A mid-sized account says Anthropic removed Opus 5.6 routing on Thursday and reads that as a sign the launch is near (497 likes). Others report Sonnet is now routed instead. One user notes the \"leaked\" $4/$20 pricing is just Opus 5.5's current price.",
+              "links": [
+                {
+                  "label": "the mid-sized account",
+                  "url": "https://x.com/pankajkumar_dev/status/2126302824263016505"
+                }
+              ]
             }
           ]
         },
         {
-          "tag": "Tools",
-          "headline": "Four product updates.",
-          "hook": "15% fewer Antigravity approvals, OpenCode without Electron, and a kernel in a browser tab.",
-          "body": "",
-          "links": [],
-          "subitems": [
+          "heading": "Product launches",
+          "items": [
             {
               "headline": "A new Antigravity release has 15% fewer unnecessary approvals in Auto mode.",
               "body": "It also adds native GitHub integrations. 4.4k likes.",
@@ -403,12 +408,8 @@
           ]
         },
         {
-          "tag": "Industry",
-          "headline": "Two on building and business.",
-          "hook": "Games got 10-100x easier to build, and a startup that raises VC to become a creator.",
-          "body": "",
-          "links": [],
-          "subitems": [
+          "heading": "Business",
+          "items": [
             {
               "headline": "Gergely Orosz asks what happened to games once engines made them 10-100x easier to build.",
               "body": "He expects the same for SaaS, more intense. 1.0k likes.",
@@ -430,48 +431,56 @@
               ]
             }
           ]
-        }
-      ],
-      "prompts": [
+        },
         {
-          "author": "Mar de Haym",
-          "likes": 402,
-          "prompt": "Which mid-market companies get more valuable as AI gets cheaper?",
-          "why": "He says Claude's answer was \"mostly spot on\". 744 bookmarks.",
-          "links": [
+          "heading": "Try this today",
+          "items": [
             {
-              "label": "Mar de Haym's post",
-              "url": "https://x.com/mardehaym/status/2126319136196469097"
+              "headline": "Open https://unkernel.dev and see whether a coding agent really runs in a browser tab; if it does, it's an instant throwaway sandbox.",
+              "links": [
+                {
+                  "label": "unkernel.dev",
+                  "url": "https://unkernel.dev"
+                },
+                {
+                  "label": "Guillermo Rauch's post",
+                  "url": "https://x.com/rauchg/status/2126416223592473046"
+                }
+              ]
             }
           ]
         },
         {
-          "author": "Dex Horthy",
-          "credit": "tip from the Fable 5.2 guide",
-          "likes": 53,
-          "prompt": "you own this codebase and will be working in it over time",
-          "why": "He tested it on SlopCodeBench. Early results cut duplication and produced more tests, but in one case early tests locked in bad behaviour. Small sample.",
-          "links": [
+          "heading": "Prompts of the day",
+          "items": [
             {
-              "label": "Dex Horthy's post",
-              "url": "https://x.com/dexhorthy/status/2126446998543118515"
+              "author": "Mar de Haym",
+              "likes": 402,
+              "prompt": "Which mid-market companies get more valuable as AI gets cheaper?",
+              "why": "He says Claude's answer was \"mostly spot on\". 744 bookmarks.",
+              "links": [
+                {
+                  "label": "Mar de Haym's post",
+                  "url": "https://x.com/mardehaym/status/2126319136196469097"
+                }
+              ]
+            },
+            {
+              "author": "Dex Horthy",
+              "credit": "tip from the Fable 5.2 guide",
+              "likes": 53,
+              "prompt": "you own this codebase and will be working in it over time",
+              "why": "He tested it on SlopCodeBench. Early results cut duplication and produced more tests, but in one case early tests locked in bad behaviour. Small sample.",
+              "links": [
+                {
+                  "label": "Dex Horthy's post",
+                  "url": "https://x.com/dexhorthy/status/2126446998543118515"
+                }
+              ]
             }
           ]
         }
-      ],
-      "tryThis": {
-        "text": "Open https://unkernel.dev and see whether a coding agent really runs in a browser tab; if it does, it's an instant throwaway sandbox.",
-        "links": [
-          {
-            "label": "unkernel.dev",
-            "url": "https://unkernel.dev"
-          },
-          {
-            "label": "Guillermo Rauch's post",
-            "url": "https://x.com/rauchg/status/2126416223592473046"
-          }
-        ]
-      }
+      ]
     }
   ]
 }
