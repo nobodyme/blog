@@ -4,7 +4,7 @@
 // is a link to the X post. The page is the List view, as plain HTML; the Cards view
 // shows these same items as full-screen posters in their section's colour, paged
 // by the browser's own scroll snapping, so Cards costs no extra HTML.
-import { codeSpans, type Day, dayMonth, entries, fullDate, sectionStyle, shortDate, stories, weekday } from "../lib/daily"
+import { codeSpans, type Day, dayMonth, entries, fullDate, sectionStyle, stories, weekday } from "../lib/daily"
 import { url } from "../site.js"
 
 interface Props {
@@ -27,15 +27,33 @@ let n = 0
 
 <article class="daily" data-daily data-view="list">
   <nav class="daily-nav" aria-label="Days">
-    {older ? <a href={dayUrl(older)} rel="prev" data-day="older">‹ {shortDate(older.date)}</a> : <span />}
+    {/* Words, not dates: a second date next to the day's own reads as a heading */}
+    {
+      older ? (
+        <a href={dayUrl(older)} rel="prev" data-day="older" aria-label={`Previous day, ${weekday(older.date)} ${dayMonth(older.date)}`}>
+          ‹ Previous
+        </a>
+      ) : (
+        <span />
+      )
+    }
     <div class="daily-views" role="group" aria-label="View" hidden>
       <button type="button" data-view-set="list" aria-pressed="true">List</button>
       <button type="button" data-view-set="cards" aria-pressed="false">Cards</button>
     </div>
-    {newer ? <a href={dayUrl(newer)} rel="next" data-day="newer">{shortDate(newer.date)} ›</a> : <span />}
+    {
+      newer ? (
+        <a href={dayUrl(newer)} rel="next" data-day="newer" aria-label={`Next day, ${weekday(newer.date)} ${dayMonth(newer.date)}`}>
+          Next ›
+        </a>
+      ) : (
+        <span />
+      )
+    }
   </nav>
 
   <header class="daily-head">
+    <span class="daily-kicker">Daily · AI news</span>
     <h1>{weekday(day.date)}</h1>
     <p class="daily-date">{dayMonth(day.date)}</p>
   </header>
@@ -257,7 +275,12 @@ let n = 0
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
   }
 
-  /* Just the day and the date: the section headers carry the counts */
+  /* The page's name, the day and the date: the section headers carry the counts */
+  .daily-head {
+    display: grid;
+    gap: var(--spacing-1);
+  }
+
   .daily-head h1 {
     margin: 0;
     font-size: clamp(2.2rem, 9vw, 3rem);
