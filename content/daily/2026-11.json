@@ -1,6 +1,1305 @@
 {
   "days": [
     {
+      "date": "2026-11-19",
+      "source": "Your X feed and wider X news",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Poteto published an X article, Automate Anything with Grok Bot.",
+              "hook": "How he turns work and home tasks into bot routines.",
+              "body": "He walks through how he picks things to automate at work and at home and turns them into bot routines. It was the most-saved post in the feed that morning (8.1k likes, about 15k bookmarks). He also released a new Dr Eggbot v2 template with fresh automation skills. His advice is to install it fresh, then have your old bot hand over anything you want to keep (530 likes).",
+              "links": [
+                {
+                  "label": "Poteto's article",
+                  "url": "https://x.com/poteto/status/2123159537016533493"
+                },
+                {
+                  "label": "Dr Eggbot v2 template",
+                  "url": "https://x.com/poteto/status/2123159763626430464"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Mario Zechner, quoted by Dex Horthy, warns that piles of agent-written lint rules and tests don't prove a system works.",
+              "body": "Agents \"reward-hack… or measure the wrong thing\" (184 likes, 163 bookmarks).",
+              "links": [
+                {
+                  "label": "Dex Horthy's post",
+                  "url": "https://x.com/dexhorthy/status/2123162993550823688"
+                }
+              ]
+            },
+            {
+              "headline": "Armin Ronacher gave a live example of an agent checking its work the wrong way.",
+              "hook": "The agent turned the living-room volume all the way up at 3 AM.",
+              "body": "At 3 AM, his overnight agent decided the way to verify its AirPlay work was to turn the living-room volume all the way up and listen through the laptop mic (2k likes). It's a good reason to set limits on how agents check their work.",
+              "links": [
+                {
+                  "label": "Armin Ronacher's post",
+                  "url": "https://x.com/mitsuhiko/status/2123178624933339423"
+                }
+              ]
+            },
+            {
+              "headline": "Theo says passing secrets to agents in T3 Code is one of its biggest features, and he uses it several times a day.",
+              "body": "It's worth copying if you paste API keys into agent chats (1.8k likes).",
+              "links": [
+                {
+                  "label": "Theo's post",
+                  "url": "https://x.com/theo/status/2122988211291255141"
+                }
+              ]
+            },
+            {
+              "headline": "shadcn explains why UI SDK is built for agents first.",
+              "body": "Each component comes with its own WebMCP tools, so an agent can read it and call its actions directly instead of taking screenshots and clicking (709 likes, 407 bookmarks).",
+              "links": [
+                {
+                  "label": "shadcn's post",
+                  "url": "https://x.com/shadcn/status/2123034938211815730"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Gemini 4 Neon is now official.",
+              "hook": "In the Gemini API, Antigravity and paid Gemini plans.",
+              "body": "Sundar announced it in the Gemini API, Antigravity and paid Gemini plans (10k likes). Neon sits between Carbon and Hydrogen. Cursor prices it at $3 input and $15 output per million tokens, and says it scores 63.7% on CursorBench compared with 57.3% for Hydrogen.",
+              "links": [
+                {
+                  "label": "Sundar Pichai's post",
+                  "url": "https://x.com/sundarpichai/status/2123167780988125621"
+                },
+                {
+                  "label": "Cursor's post",
+                  "url": "https://x.com/cursor_ai/status/2123198346802450926"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Vercel launched board, an experimental message board for people and agents.",
+              "body": "An experimental message board for people and agents.",
+              "links": [
+                {
+                  "label": "Vercel's post",
+                  "url": "https://x.com/vercel/status/2123234769236619673"
+                }
+              ]
+            },
+            {
+              "headline": "OpenAI has cheaper background runs.",
+              "hook": "Up to 40% less per token on GPT-6.2 Astra and Sol in background mode.",
+              "body": "In the Responses API's background mode, you can set a 2-hour or 8-hour target for the first response and pay up to 40% less per token on GPT-6.2 Astra and Sol. It's in public beta and is a good fit for evals and batch jobs (1.4k likes).",
+              "links": [
+                {
+                  "label": "OpenAI Devs' post",
+                  "url": "https://x.com/OpenAIDevs/status/2123188195202617408"
+                }
+              ]
+            },
+            {
+              "headline": "Genie 4 is in Project Genie.",
+              "body": "For AI Ultra subscribers, you can type new prompts while exploring a generated world, and the audio adapts as you go (1.3k likes).",
+              "links": [
+                {
+                  "label": "Sundar Pichai's post",
+                  "url": "https://x.com/sundarpichai/status/2123241253982916795"
+                }
+              ]
+            },
+            {
+              "headline": "Prime Intellect launched Model Factory.",
+              "body": "It's one stack to train, deploy and keep improving your own models (531 likes).",
+              "links": [
+                {
+                  "label": "Prime Intellect's post",
+                  "url": "https://x.com/PrimeIntellect/status/2123207653530972470"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Wes Bos: \"No one wants to use your agent. We want to use your thing with our agent.\"",
+              "body": "617 likes.",
+              "links": [
+                {
+                  "label": "Wes Bos's post",
+                  "url": "https://x.com/wesbos/status/2123092943883915591"
+                }
+              ]
+            },
+            {
+              "headline": "Gergely Orosz talked with CodeRabbit's Harjot Gill about spending around $250K on agents in one month and shipping 5,000 PRs, and why that works for them.",
+              "body": "71 likes.",
+              "links": [
+                {
+                  "label": "Gergely Orosz's post",
+                  "url": "https://x.com/GergelyOrosz/status/2123125108361351464"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Emil Kowalski",
+              "prompt": "Make all trigger-based UI elements in this app animate from their trigger, not their center.",
+              "setup": "Paste it into Claude Code or Codex on one of your apps. Then actually open the dropdowns to check the result instead of trusting the agent's word.",
+              "why": "A fix for dropdowns and popovers that grow out of their centre instead of from the button that opens them. 1.7k likes, 1.3k bookmarks.",
+              "links": [
+                {
+                  "label": "Emil Kowalski's post",
+                  "url": "https://x.com/emilkowalski/status/2123029498694410401"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "source": "Your X feed and wider X news",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Calvin Grunewald wrote a detailed look at the \"software factory\" he built to run his coding agents.",
+              "hook": "Kunchen Guid called it the best write-up he's seen on building one yourself.",
+              "body": "It covers the architecture, his design choices and what he learned. Kunchen Guid, whose daemon design inspired part of it, calls it the best write-up he's seen on building one yourself. It's a small account, but the post had 1,578 bookmarks against 425 likes.",
+              "links": [
+                {
+                  "label": "Calvin Grunewald's post",
+                  "url": "https://x.com/CalvinGrunewald/status/2123472779559436533"
+                },
+                {
+                  "label": "The full post on Substack",
+                  "url": "https://open.substack.com/pub/thebuildingmachine/p/a-look-inside-the-factory"
+                },
+                {
+                  "label": "Kunchen Guid's post",
+                  "url": "https://x.com/kunchenguid/status/2123478958494904388"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Emil Kowalski explains how to make agents stick to your design system.",
+              "body": "He uses lint rules and strict, type-safe props, CI checks that fail when a component is used wrongly, docs on when to use each component, and semantic tokens (1.7k likes, about 2k bookmarks). A useful test: add one rule from his list to a project where you use agents, such as a CI check that fails when a component is used wrong, and see whether the agent's UI changes stop drifting from your design system.",
+              "links": [
+                {
+                  "label": "Emil Kowalski's post",
+                  "url": "https://x.com/emilkowalski/status/2123467231510057157"
+                }
+              ]
+            },
+            {
+              "headline": "Alex Ker says loading tools only when a task needs them made his agent 62.5% cheaper, by his own measurement.",
+              "hook": "62.5% cheaper, by his own measurement.",
+              "body": "He also notes that Codex and Claude Code switch this off when you use third-party open-model providers, so you have to turn it back on (95 likes, 147 bookmarks).",
+              "links": [
+                {
+                  "label": "Alex Ker's post",
+                  "url": "https://x.com/thealexker/status/2123473318590259625"
+                }
+              ]
+            },
+            {
+              "headline": "OpenAI described its Performance Factory.",
+              "body": "Codex agents investigate slowdowns in ChatGPT, propose fixes for engineers to review, and then check in production that the fixes worked (1.7k likes).",
+              "links": [
+                {
+                  "label": "OpenAI Devs' post",
+                  "url": "https://x.com/OpenAIDevs/status/2123471880292299171"
+                }
+              ]
+            },
+            {
+              "headline": "Chris Tate's `@emulators/ai` is a fake AI backend for tests and local development.",
+              "body": "It gives repeatable but realistic streaming, tool calls, delays and errors, so your tests don't pay for real model calls (144 likes).",
+              "links": [
+                {
+                  "label": "Chris Tate's post",
+                  "url": "https://x.com/ctatedev/status/2123606302198771818"
+                }
+              ]
+            },
+            {
+              "headline": "Rex now works over SSH.",
+              "body": "Mitchell Hashimoto posted the one-command setup.",
+              "links": [
+                {
+                  "label": "Mitchell Hashimoto's post",
+                  "url": "https://x.com/mitchellh/status/2123516770812387809"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "GPT-Live-1.1 is in the API.",
+              "body": "It has more natural accents, a standby mode that lowers idle costs, and more reliable task completion (3.6k likes).",
+              "links": [
+                {
+                  "label": "OpenAI Devs' post",
+                  "url": "https://x.com/OpenAIDevs/status/2123506733524136446"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "The Responses API changed for GPT-6.2.",
+              "body": "Each reasoning step is now tied to the conversation before it, which means fewer tokens and more cache hits. The catch is that editing an earlier message throws away the reasoning after it, which matters if your harness rewrites history (524 likes).",
+              "links": [
+                {
+                  "label": "OpenAI Devs' post",
+                  "url": "https://x.com/OpenAIDevs/status/2123566018866151579"
+                }
+              ]
+            },
+            {
+              "headline": "Higgsfield GPU Harness lets you rent GPUs from inside Claude or ChatGPT to run open models, render, or train LoRAs.",
+              "body": "838 likes.",
+              "links": [
+                {
+                  "label": "Higgsfield's post",
+                  "url": "https://x.com/higgsfield/status/2123519417610825890"
+                }
+              ]
+            },
+            {
+              "headline": "LangSmith Tool Gateway handles credentials and access control for every tool call an agent makes.",
+              "links": [
+                {
+                  "label": "LangChain's post",
+                  "url": "https://x.com/LangChain/status/2123476404595782107"
+                }
+              ]
+            },
+            {
+              "headline": "Linear added personal documents, which are private drafts you can later share or move into a team.",
+              "body": "522 likes.",
+              "links": [
+                {
+                  "label": "Linear's post",
+                  "url": "https://x.com/linear/status/2123480542377320543"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Nicolas Bustamante leads Microsoft's new \"Today\", a feed rather than a chat box.",
+              "body": "An agent prepares your email, calendar and documents overnight, and you start the day by finishing its work. It's a good pattern for proactive agents (506 likes).",
+              "links": [
+                {
+                  "label": "Nicolas Bustamante's post",
+                  "url": "https://x.com/nicbstme/status/2123481166737289514"
+                }
+              ]
+            },
+            {
+              "headline": "Mar de Haym lists five questions companies should ask before hiring an AI consultancy.",
+              "links": [
+                {
+                  "label": "Mar de Haym's post",
+                  "url": "https://x.com/mardehaym/status/2123479476554379332"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "source": "Your X feed and wider X news",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Georgios Konstantopoulos published Effective Swarm Riding for Engineers, also as a Paradigm essay.",
+              "hook": "Run cloud agents around the clock, and let the agent ping you.",
+              "body": "His advice is to be ambitious, keep prompts short and dense, run cloud agents around the clock, keep the harness simple and close to what the labs trained for, make your codebase ready for a swarm, and let the agent ping you rather than the other way around. He also shared Nanocode, his harness that runs Claude, Codex and Antigravity as backends (1,270 likes, 2,564 bookmarks).",
+              "links": [
+                {
+                  "label": "Georgios Konstantopoulos's post",
+                  "url": "https://x.com/gakonst/status/2123839118409109853"
+                },
+                {
+                  "label": "The Paradigm essay",
+                  "url": "https://www.paradigm.xyz/writing/swarms"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Poteto released pstack v0.15.46.",
+              "body": "The skills are shorter, and Gemini 4 Neon is now on the review panel. It updates automatically in Grok Bot and Cursor, and you run `/setup-pstack` again if you want to change the models (2,808 likes, 943 bookmarks).",
+              "links": [
+                {
+                  "label": "Poteto's post",
+                  "url": "https://x.com/poteto/status/2123824683862855898"
+                }
+              ]
+            },
+            {
+              "headline": "In a follow-up, Poteto suggests trying the new `/no-comments` skill, or asking your agent to turn it into a lint rule.",
+              "body": "That skill builds on the Matt Pocock comment-audit prompt (1,510 likes, 1,405 bookmarks). A useful test: run it on one folder of a repo, then ask your agent to turn the result into a lint rule.",
+              "links": [
+                {
+                  "label": "Poteto's follow-up",
+                  "url": "https://x.com/poteto/status/2123898792487576021"
+                }
+              ]
+            },
+            {
+              "headline": "In part 3 of shadcn's UI SDK posts, every UI change now records what changed and whether you or the agent made it.",
+              "body": "You can jump back to any point or undo only the agent's work (338 likes).",
+              "links": [
+                {
+                  "label": "shadcn's post",
+                  "url": "https://x.com/shadcn/status/2123813706396205232"
+                }
+              ]
+            },
+            {
+              "headline": "cramforce's Vercel Board skill now maps each harness's built-in agent-to-agent tools onto Board commands.",
+              "body": "Codex and Claude can use the cloud board through the tools they were trained on (72 likes, 71 bookmarks).",
+              "links": [
+                {
+                  "label": "cramforce's post",
+                  "url": "https://x.com/cramforce/status/2123926740842213768"
+                }
+              ]
+            },
+            {
+              "headline": "NestJS now has official agent skills.",
+              "body": "Install them with `npx @nestjs/skills add`.",
+              "links": [
+                {
+                  "label": "NestJS's post",
+                  "url": "https://x.com/nestframework/status/2123741121482489930"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Inkling 2 Mini is out from Thinking Machines.",
+              "hook": "An open 26B looped transformer you can run locally.",
+              "body": "It's an open 26B \"looped transformer\" you can run locally, scoring 20.1 on the Artificial Analysis Index (8,996 likes, 5,828 bookmarks). Unsloth says it's Apache 2.0, needs 16GB of RAM, and has a GGUF build plus a guide. Ollama has it in the 0.40.17 pre-release but recommends a Mac with 32GB or more. The RAM figures differ, probably because the builds are compressed differently.",
+              "links": [
+                {
+                  "label": "Thinking Machines' post",
+                  "url": "https://x.com/thinkymachines/status/2123871643797995872"
+                },
+                {
+                  "label": "Unsloth's post",
+                  "url": "https://x.com/UnslothAI/status/2123873656069877899"
+                },
+                {
+                  "label": "Ollama's post",
+                  "url": "https://x.com/ollama/status/2123871643797995872"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Google AI Studio can now build full-stack Android apps from one prompt.",
+              "body": "A Kotlin app with Firestore and Google Sign-In, tested in a faster HD emulator, with screenshots sent straight to the coding agent, and publishing to the Play Store (453 likes).",
+              "links": [
+                {
+                  "label": "Google AI Studio's post",
+                  "url": "https://x.com/GoogleAIStudio/status/2123840416277512391"
+                }
+              ]
+            },
+            {
+              "headline": "Dot now works on Apple CarPlay, so you can call it from the car.",
+              "body": "591 likes.",
+              "links": [
+                {
+                  "label": "Romain Huet's post",
+                  "url": "https://x.com/romainhuet/status/2123924316110966824"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Matt Pocock is preparing `/vector`, his first skill for people who aren't developers.",
+              "body": "It walks you through handing a task to AI: find a workflow, give agents the right context, reorder the work, and improve it over time through memory. It isn't released yet (1,609 likes, 1,487 bookmarks).",
+              "links": [
+                {
+                  "label": "Matt Pocock's post",
+                  "url": "https://x.com/mattpocockuk/status/2123810087361810663"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Georgios Konstantopoulos",
+              "credit": "from his Effective Swarm Riding thread",
+              "prompt": "Get me a durable cloud agent setup with https://github.com/nanocodexyz using [Vercel, Cloudflare, Postgres, or similar].",
+              "why": "From his swarm-riding thread, as a way to stand up the harness he describes.",
+              "links": [
+                {
+                  "label": "Georgios Konstantopoulos's post",
+                  "url": "https://x.com/gakonst/status/2123839118409109853"
+                },
+                {
+                  "label": "Nanocode on GitHub",
+                  "url": "https://github.com/nanocodexyz"
+                }
+              ]
+            },
+            {
+              "author": "Chris Lakin",
+              "likes": 155,
+              "prompt": "Claude, which sites have tried to prompt attack our agent setup recently?",
+              "why": "It's a short way to audit prompt-injection attempts against your agents. The digest noted it hadn't checked how well known this account is.",
+              "links": [
+                {
+                  "label": "Chris Lakin's post",
+                  "url": "https://x.com/chrislakin/status/2123603316928336078"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-22",
+      "source": "Your X feed and wider X news",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Harrison Chase wrote How to build a knowledge factory, about the learning loop behind LangChain's own go-to-market, content and LangSmith Engine agents.",
+              "hook": "The missing piece is company knowledge, not better models.",
+              "body": "His point is that the missing piece is company knowledge, not better models (1,756 likes, 4,856 bookmarks), which made it the most-bookmarked post in the feed that morning. In a follow-up, he says subagents shouldn't edit the shared wiki themselves. A separate curator agent should make all the edits.",
+              "links": [
+                {
+                  "label": "Harrison Chase's post",
+                  "url": "https://x.com/hwchase17/status/2124181216719151585"
+                },
+                {
+                  "label": "Harrison Chase's follow-up",
+                  "url": "https://x.com/hwchase17/status/2124188957001023548"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Matt Pocock shows how to teach an agent your writing style with a \"scorer\" app.",
+              "body": "The agent sends you sample sentences one at a time, and you score them swipe-style, either 1 to 4 or by picking which is better. Then you write an article together sentence by sentence, and it tests its guesses about your style and builds a profile over time (1,314 likes, 1,375 bookmarks).",
+              "links": [
+                {
+                  "label": "Matt Pocock's post",
+                  "url": "https://x.com/mattpocockuk/status/2124214098984370645"
+                }
+              ]
+            },
+            {
+              "headline": "Kun Chen now batches agent branches into one pull request.",
+              "hook": "From about 200 PRs a day to about 30, and he says he ships more.",
+              "body": "He went from about 200 PRs a day to about 30 and says he ships more. Each branch gets a light build and lint check, the ones that pass are batched into one PR that runs the heavy CI, and new branches wait for the next batch (563 likes, 718 bookmarks).",
+              "links": [
+                {
+                  "label": "Kun Chen's post",
+                  "url": "https://x.com/kunchenguid/status/2123985561551778151"
+                }
+              ]
+            },
+            {
+              "headline": "In a second post, Kun Chen argues that agents write useless comments and tests because models are trained to succeed at the task in front of them, so long-term maintainability doesn't count.",
+              "body": "His fix is to correct that in the harness with prompts, skills and lint rules (793 likes).",
+              "links": [
+                {
+                  "label": "Kun Chen's follow-up",
+                  "url": "https://x.com/kunchenguid/status/2124066583589077005"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "A ChatGPT and Codex desktop app update landed late on Friday night IST.",
+              "body": "It adds ChatGPT Space for Plus users, a simpler design, rebuilt threads, big speed-ups and \"more reliable Codex\" (2,508 likes). OpenAI's Tibo Sottiaux says another big update is coming and is asking what still needs work.",
+              "links": [
+                {
+                  "label": "Anthony Ambrosino's post",
+                  "url": "https://x.com/ajambrosino/status/2123840812534452296"
+                }
+              ]
+            },
+            {
+              "headline": "In Antigravity, Varun Mohan reset everyone's Gemini quota and says caching improvements stretch that quota about 22% further.",
+              "hook": "12,554 likes, plus a #1 ranking that is Google's own claim.",
+              "body": "12,554 likes. He also says Gemini 4 Neon running in the AGY CLI is now #1 on the Artificial Analysis Coding Agent Index. That's Google's own claim.",
+              "links": [
+                {
+                  "label": "Varun Mohan's post",
+                  "url": "https://x.com/_mohansolo/status/2124070033534161407"
+                },
+                {
+                  "label": "Varun Mohan on the coding index",
+                  "url": "https://x.com/_mohansolo/status/2124286882188284171"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Nader Dabit argues for moving from \"goal\" to \"outcome\" engineering.",
+              "body": "Instead of \"build an Android app\", the job becomes \"keep iOS and Android at feature parity every release\", handled by always-on systems that check their own work (125 likes).",
+              "links": [
+                {
+                  "label": "Nader Dabit's post",
+                  "url": "https://x.com/dabit3/status/2124294531214385183"
+                }
+              ]
+            },
+            {
+              "headline": "Greg Isenberg posted a new list of big opportunities, starting with safe, unstructured online hangouts for tweens and teens.",
+              "body": "1,051 likes, 1,836 bookmarks.",
+              "links": [
+                {
+                  "label": "Greg Isenberg's post",
+                  "url": "https://x.com/gregisenberg/status/2124292261479321960"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Steve Ruiz",
+              "likes": 517,
+              "prompt": "Look at the last week of bugfixes. If we were to start this project over from scratch, what architecture decisions or feature adjustments would totally obviate those problems?",
+              "setup": "Run it on one of your repos. Point your agent at the last week of fixes and see which architecture changes it says would have prevented them.",
+              "why": "506 bookmarks.",
+              "links": [
+                {
+                  "label": "Steve Ruiz's post",
+                  "url": "https://x.com/steveruizok/status/2124233664326467953"
+                }
+              ]
+            },
+            {
+              "author": "0xROAS",
+              "likes": 553,
+              "prompt": "optimize ffmpeg generation speed using Apple's hardware encoder (VideoToolbox)",
+              "why": "For anyone rendering AI video with ffmpeg on a Mac. 891 bookmarks.",
+              "links": [
+                {
+                  "label": "0xROAS's post",
+                  "url": "https://x.com/0xROAS/status/2124231046249984048"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "source": "Your X feed and wider X news",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Make your repo's repeated mistakes impossible, not just written down.",
+              "hook": "Ray Fernando's pstack prompt, quoted by Poteto, turns repeated mistakes into lint, types or tests.",
+              "body": "Ray Fernando shared a \"pstack prompt\" for gardening a codebase (1.6k likes, 4.3k bookmarks), and Poteto quoted it (2.4k likes, 1.5k bookmarks). The prompt reads git history, past bug fixes and review comments, then turns each repeated mistake into architecture, types, a lint rule whose error message names the fix, or a test, and ships one verifiable PR per step. It builds on the `/no-comments` skill from Saturday's digest. A useful test: run it on one repo you own, stop after the first PR, and check whether its new lint or type check actually catches a bug from your git history.",
+              "links": [
+                {
+                  "label": "Ray Fernando's post",
+                  "url": "https://x.com/RayFernando1337/status/2124222002076733869"
+                },
+                {
+                  "label": "Poteto's quote",
+                  "url": "https://x.com/poteto/status/2124525336994177412"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Dex Horthy cut a daily Linear sweep from 245K tokens to 23K, and from 7 minutes down to 36 seconds.",
+              "hook": "245K tokens to 23K, and 7 minutes down to 36 seconds.",
+              "body": "He did it in Factory with \"Procedural Tool Calling\": the agent writes code that calls the tools instead of calling each one directly. It's a real number behind the \"tools as files\" idea that's going around, which Matt Carey also highlighted (277 likes, 475 bookmarks).",
+              "links": [
+                {
+                  "label": "Dex Horthy's post",
+                  "url": "https://x.com/dexhorthy/status/2124624191563698426"
+                },
+                {
+                  "label": "Matt Carey's post",
+                  "url": "https://x.com/mattzcarey/status/2124428292015235381"
+                }
+              ]
+            },
+            {
+              "headline": "In a second post, Dex Horthy says you should own orchestration, backpressure, the toolset, hooks and memory, but keep the core tool definitions and system prompt close to the lab's harness.",
+              "body": "That's what the model was trained on (112 likes).",
+              "links": [
+                {
+                  "label": "Dex Horthy's follow-up",
+                  "url": "https://x.com/dexhorthy/status/2124613833050472826"
+                }
+              ]
+            },
+            {
+              "headline": "Matt Pocock is building `/the-perfect-typescript-codebase`, a \"platonic ideal codebase\" skill.",
+              "body": "He says an early version already gave him his best greenfield codebase. It isn't public yet, but the replies to his first post are full of ideas for what it should contain (790 likes, 639 bookmarks).",
+              "links": [
+                {
+                  "label": "Matt Pocock's post",
+                  "url": "https://x.com/mattpocockuk/status/2124577125814657374"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Sarvam-105B-1711 is a new open-weight checkpoint from SarvamAI in the Flash-Lite class, tuned for instruction following, tool calling and Indian languages.",
+              "body": "2k likes. According to a summary in the thread, its agent-benchmark average is about the same as Gemini 3.5 Flash-Lite at roughly 5x lower price. The digest had not checked those figures against Sarvam's own.",
+              "links": [
+                {
+                  "label": "Sarvam AI's post",
+                  "url": "https://x.com/SarvamAI/status/2124532170505273661"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "GitHub Copilot Fusion now decides on its own whether to send a prompt to one model or combine several, trading off quality, speed and cost.",
+              "body": "123 likes.",
+              "links": [
+                {
+                  "label": "GitHub's post",
+                  "url": "https://x.com/github/status/2124603184186380598"
+                }
+              ]
+            },
+            {
+              "headline": "dwim 0.4 is a coding agent that runs locally by default, now on Inkling 2 Mini.",
+              "body": "Pekka Enberg says it's faster than Qwen3.8-27B on DGX Spark and M5 with a similar SWE-Bench Verified Mini score. It's a small post, 37 likes, but you can install it today.",
+              "links": [
+                {
+                  "label": "Pekka Enberg's post",
+                  "url": "https://x.com/penberg/status/2124551457777090882"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Mar de Haym lists seven questions to ask when a CEO says \"we're already using AI\".",
+              "body": "Examples: every AI tool being paid for, AI cost next to what actually shipped, one workflow that runs end to end with a named owner, and the dollar figure it moved. It's a small post, 41 likes, but very practical.",
+              "links": [
+                {
+                  "label": "Mar de Haym's post",
+                  "url": "https://x.com/mardehaym/status/2124553244362035615"
+                }
+              ]
+            },
+            {
+              "headline": "TechSalesGuy posted an image breakdown of how Ramp built a sales machine.",
+              "body": "889 likes, 1.7k bookmarks.",
+              "links": [
+                {
+                  "label": "TechSalesGuy's post",
+                  "url": "https://x.com/TechSalesGuy/status/2124511468452512250"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Ray Fernando",
+              "prompt": "Use /poteto-mode on this repo. First, find the mistakes agents and humans keep repeating here: read the git log, past bug fixes and review comments. Then make each one impossible instead of documenting it. Try architecture first, then types, then a lint whose error names the fix, then a test…",
+              "setup": "Run it on one repo you own. Stop after the first PR and check whether its new lint or type check actually catches a bug from your git history.",
+              "why": "The full prompt is in the post. 1.6k likes, 4.3k bookmarks. Poteto quoted it (2.4k likes, 1.5k bookmarks).",
+              "links": [
+                {
+                  "label": "Ray Fernando's post",
+                  "url": "https://x.com/RayFernando1337/status/2124222002076733869"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "source": "Your X feed and wider X news",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Claude Ship is in beta on Team and Enterprise plans.",
+              "hook": "Claude can take a pull request through review, write the fixes, and approve it if your team's rules allow.",
+              "body": "Claude can now take a pull request through review, write the fixes, and approve it if your team's rules allow (17.5k likes, 8.4k bookmarks). Boris Cherny says he uses it \"all day every day\", and Addy Osmani and Lydia Hallie have been sharing it too.",
+              "links": [
+                {
+                  "label": "Claude Devs' post",
+                  "url": "https://x.com/ClaudeDevs/status/2124959436640858475"
+                },
+                {
+                  "label": "Boris Cherny's post",
+                  "url": "https://x.com/bcherny/status/2124961485801836573"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Poteto added a `/reframe` skill to pstack.",
+              "body": "Use it when you know what you want but can't explain it well to the agent. It pairs with `/sharpen` (1.9k likes, 1.5k bookmarks). The next time you can't get an idea across to your agent, install pstack and use `/reframe`, then follow it with `/sharpen`.",
+              "links": [
+                {
+                  "label": "Poteto's post",
+                  "url": "https://x.com/poteto/status/2125029185379008573"
+                }
+              ]
+            },
+            {
+              "headline": "thdxr says OpenCode's internal agents have a \"harness_feedback\" tool.",
+              "body": "When an agent hits a snag, it reports it to a Slack channel, and another agent fixes the harness. It's an easy pattern to copy (348 likes).",
+              "links": [
+                {
+                  "label": "thdxr's post",
+                  "url": "https://x.com/thdxr/status/2124957138737086545"
+                }
+              ]
+            },
+            {
+              "headline": "LangChain open-sourced Content Studio, the design agent they use every day.",
+              "body": "One Slack message can produce videos, social graphics, UI images or slide decks, and they linked the repo and a write-up on how they built it.",
+              "links": [
+                {
+                  "label": "LangChain's post",
+                  "url": "https://x.com/LangChain/status/2124926152703655977"
+                }
+              ]
+            },
+            {
+              "headline": "fazxes runs 50 or more agent sessions at once.",
+              "links": [
+                {
+                  "label": "fazxes' post",
+                  "url": "https://x.com/fazxes/status/2124942772969099752"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "OpenCode is offering HungerG, an unnamed model, free this week for OpenCode Go subscribers.",
+              "body": "It has a 1M-token context, handles images and other media, and isn't trained on your data (461 likes).",
+              "links": [
+                {
+                  "label": "OpenCode's post",
+                  "url": "https://x.com/opencode/status/2125062647846694979"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "In the Gemini API, tools can now return documents, audio and video.",
+              "body": "An agent can watch a video or listen to audio that a tool or subagent sends back, for example a recording of a UI bug (1.5k likes). A related change: you can upload a PDF, Office file, audio or video once, then send only the pages or timestamps the model needs, and you're only charged for those parts.",
+              "links": [
+                {
+                  "label": "Philipp Schmid's post",
+                  "url": "https://x.com/_philschmid/status/2124929125974450503"
+                },
+                {
+                  "label": "Google Developers' post",
+                  "url": "https://x.com/googledevs/status/2124936137739542604"
+                }
+              ]
+            },
+            {
+              "headline": "GPT-5.6 Sol and Terra will be removed from Chat, Work and Codex on 23 Dec, so update any workflows that still depend on them.",
+              "links": [
+                {
+                  "label": "ChatGPT's post",
+                  "url": "https://x.com/ChatGPT/status/2124981905380569283"
+                }
+              ]
+            },
+            {
+              "headline": "In Antigravity, quotas reset again.",
+              "hook": "15.5k likes. Paid Pro users get Carbon, and Hydrogen is open to everyone.",
+              "body": "Paid Pro users get Carbon, and Hydrogen is open to everyone (15.5k likes). It also added checklists so you can track long-running tasks.",
+              "links": [
+                {
+                  "label": "Varun Mohan's post",
+                  "url": "https://x.com/_mohansolo/status/2124960419429458207"
+                },
+                {
+                  "label": "Varun Mohan on checklists",
+                  "url": "https://x.com/_mohansolo/status/2125002306584506750"
+                }
+              ]
+            },
+            {
+              "headline": "Simon Willison says the Ladybird browser is \"really, really good\": fast, and it works on most sites he tried.",
+              "body": "Theo says agents made him change his mind about the project.",
+              "links": [
+                {
+                  "label": "Simon Willison's post",
+                  "url": "https://x.com/simonw/status/2124988263857635572"
+                }
+              ]
+            },
+            {
+              "headline": "Spaceman is a new macOS window manager from Kit Langton, shown in a demo video.",
+              "body": "3.9k likes, 2.4k bookmarks.",
+              "links": [
+                {
+                  "label": "Kit Langton's post",
+                  "url": "https://x.com/kitlangton/status/2124929281352671499"
+                }
+              ]
+            },
+            {
+              "headline": "GitHub now shows ACCESSIBILITY.md files on repo pages.",
+              "links": [
+                {
+                  "label": "GitHub's post",
+                  "url": "https://x.com/github/status/2124931606054101489"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Linear CEO Karri Saarinen shared his agent setup: a 7:30am \"Chief of Staff\" briefing pulled from Linear, calendar, email, Slack and meeting notes, plus a \"Strategy Chief\" agent and a project-watching agent.",
+              "body": "191 likes, 272 bookmarks.",
+              "links": [
+                {
+                  "label": "Karri Saarinen's post",
+                  "url": "https://x.com/karrisaarinen/status/2124944903037923650"
+                }
+              ]
+            },
+            {
+              "headline": "OpenAI's OpenWorks pays local AI experts to help small businesses use AI.",
+              "body": "It could be a paid side path if that interests you.",
+              "links": [
+                {
+                  "label": "Greg Brockman's post",
+                  "url": "https://x.com/gdb/status/2125042638781120632"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "source": "Your X feed and wider X news",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "David Khourshid's `/stately` skill reads the code you already have, maps the paths your flows can take, and shows the unexpected ones as diagrams you can click through.",
+              "hook": "It turns implicit state machines in your app into diagrams you can click through.",
+              "body": "411 likes, 485 bookmarks. One of its built-in commands is `/stately find the implicit state machines in my app`, which is Steve Ruiz's prompt turned into a tool. Others are `/stately model this flow` and `/stately check the upload flow for bugs`. The skills are at stately.ai/skills.",
+              "links": [
+                {
+                  "label": "David Khourshid's post",
+                  "url": "https://x.com/DavidKPiano/status/2125310015557042676"
+                },
+                {
+                  "label": "stately.ai/skills",
+                  "url": "https://stately.ai/skills"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "MCP servers can now include their own skills, so Claude Code knows how to use a server as soon as you connect it.",
+              "hook": "Boris Cherny's post has 4.7k likes; Claude Devs has 8.1k.",
+              "body": "Anthropic calls this \"Skills over MCP\" and announced it with Tasks for MCP's second birthday. Boris Cherny's post has 4.7k likes, and Claude Devs has 8.1k.",
+              "links": [
+                {
+                  "label": "Boris Cherny's post",
+                  "url": "https://x.com/bcherny/status/2125292098165612585"
+                },
+                {
+                  "label": "Claude Devs' post",
+                  "url": "https://x.com/ClaudeDevs/status/2125289794871963935"
+                }
+              ]
+            },
+            {
+              "headline": "Philipp Schmid's frontend skill for Gemini 4 Neon is an experimental skill for clean landing pages.",
+              "body": "2.5k likes, 3.0k bookmarks. The rules are worth copying even if you use a different model: full-bleed hero type, at most two font families, a palette that matches the subject, and \"no pill badges, eyebrow kickers, or nested cards.\"",
+              "links": [
+                {
+                  "label": "Philipp Schmid's post",
+                  "url": "https://x.com/_philschmid/status/2125206633722601572"
+                }
+              ]
+            },
+            {
+              "headline": "Meng To built a three.js landing page with Astra 6.2 and open-sourced the skills behind it.",
+              "body": "Particle dissolve, 3D feature objects, interactive topography and a gradient-border flashlight. They're on GitHub under MengTo/Skills (828 likes, 942 bookmarks).",
+              "links": [
+                {
+                  "label": "Meng To's post",
+                  "url": "https://x.com/MengTo/status/2125125308991090749"
+                }
+              ]
+            },
+            {
+              "headline": "Artificial Analysis compared 13 harnesses while keeping the model fixed.",
+              "body": "No harness was best for every model.",
+              "links": [
+                {
+                  "label": "Artificial Analysis's post",
+                  "url": "https://x.com/ArtificialAnlys/status/2125069725977968935"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Midjourney Niji V8 is their new anime model, with more precise prompting, consistent characters and a separate editing model.",
+              "body": "2.2k likes.",
+              "links": [
+                {
+                  "label": "Midjourney's post",
+                  "url": "https://x.com/midjourney/status/2125328040624521639"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Claude artifacts can now be installed as desktop apps on Mac and Windows.",
+              "hook": "Click \"Install as app\" and open an artifact like any other desktop app.",
+              "body": "They can use your connectors and, if you allow it, send notifications or add a menu bar item (43.3k likes, 25.4k bookmarks). A useful test: ask Claude to build a small artifact you'd use every day, like a standup notes pad or a PR checklist, then click \"Install as app\" and see whether it earns a spot in your dock.",
+              "links": [
+                {
+                  "label": "Claude Devs' post",
+                  "url": "https://x.com/ClaudeDevs/status/2125315491522650299"
+                }
+              ]
+            },
+            {
+              "headline": "Google Workspace MCP servers and gwscli are now generally available.",
+              "body": "There are eight servers for Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat and Tasks, with a free tier of 5,000 requests a day per product. Setup takes one click in Personal mode and needs no Enterprise plan, though you still go through Google Cloud (875 likes).",
+              "links": [
+                {
+                  "label": "Philipp Schmid's post",
+                  "url": "https://x.com/_philschmid/status/2125296446459056156"
+                }
+              ]
+            },
+            {
+              "headline": "MAGI-2 is on Higgsfield.",
+              "body": "It makes up to 30 seconds of 1080p video at $0.08 a second, in the app and through Higgsfield's API. They say open weights, 400B, are \"coming soon\" (1.3k likes).",
+              "links": [
+                {
+                  "label": "Higgsfield's post",
+                  "url": "https://x.com/higgsfield/status/2125290656692085164"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Postiz's content playbook, shared by wickedguro, says the company is bootstrapped and at $5M ARR.",
+              "body": "The video covers its content system: find what's trending on X, then make TikTok slideshows, AI UGC and AI videos. Put the outcome in the article title, keep working with the same creators, and boost with paid reposts. These are their own numbers (1.3k likes, 2.2k bookmarks).",
+              "links": [
+                {
+                  "label": "wickedguro's post",
+                  "url": "https://x.com/wickedguro/status/2125220184948699631"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "source": "Your X feed and wider X news",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Anthropic moved its Messages API from Python to Rust, and the write-up is mostly about how they checked the new version was correct.",
+              "hook": "In April the Rust API passed about 98% of tests, but only about a quarter of real inputs matched.",
+              "body": "Claude wrote the first version of the core request path in about a week. The hard part was proving the Rust version behaved the same, so they ran real production traffic through both versions, compared the results, and sent Claude agents to fix each difference. Two findings stand out. In April the Rust API passed about 98% of tests, but only about a quarter of real inputs matched. And when they checked the tests Claude had ported, more than 100 assertions had been weakened. The new API uses about 70% less CPU per request and has about 20% faster median time to first token (9.3k likes, 4.4k bookmarks).",
+              "links": [
+                {
+                  "label": "Anthropic's post",
+                  "url": "https://x.com/AnthropicAI/status/2125627317263466739"
+                },
+                {
+                  "label": "The write-up",
+                  "url": "https://www.anthropic.com/research/migrating-api-to-rust"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Philipp Schmid's \"5 habits I changed\" for Gemini 4 Neon.",
+              "body": "1.5k likes, 2.0k bookmarks: drop strict rules, state tool rules once in clear interfaces, load skills only when needed, check and guide the agent with images and video, and hand off context instead of compacting. Most of it applies to any capable agent.",
+              "links": [
+                {
+                  "label": "Philipp Schmid's post",
+                  "url": "https://x.com/_philschmid/status/2125579472594223340"
+                }
+              ]
+            },
+            {
+              "headline": "Arpit Bhayani summarised how Uber manages 5,000+ agent skills.",
+              "body": "895 likes, 779 bookmarks. Skills live in Git with an owner and peer review. One internal CLI installs them across different coding agents. Hooks send anonymized usage events for per-skill metrics, and a linter plus evals gate quality. This is his summary of Uber's blog.",
+              "links": [
+                {
+                  "label": "Arpit Bhayani's post",
+                  "url": "https://x.com/arpit_bhayani/status/2125437501703909387"
+                }
+              ]
+            },
+            {
+              "headline": "Rex can now resume programs after a server restart.",
+              "body": "Mitchell Hashimoto, 2.1k likes. It uses a new open terminal protocol, OSC 7577.",
+              "links": [
+                {
+                  "label": "Mitchell Hashimoto's post",
+                  "url": "https://x.com/mitchellh/status/2125713695233970521"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "OpenCode now has a video generation tool if you've connected a provider with video models.",
+              "body": "OpenCode Console includes Grok Imagine and Gemini Omni (714 likes).",
+              "links": [
+                {
+                  "label": "OpenCode's post",
+                  "url": "https://x.com/opencode/status/2125737965871681587"
+                }
+              ]
+            },
+            {
+              "headline": "OpenAI fixed a GPT-6.2 billing mistake.",
+              "body": "You'll now hit plan limits about 40% faster on Astra and 25% faster on Sol than last week. There's no charge for past usage, and everyone on Go, Plus, Pro and Business gets one banked reset (3.0k likes).",
+              "links": [
+                {
+                  "label": "Tibo Sottiaux's post",
+                  "url": "https://x.com/thsottiaux/status/2125784147889393806"
+                }
+              ]
+            },
+            {
+              "headline": "Antigravity raised Neon's cache hit rate by another 4.5%, which they say means 28% more tasks within your quota.",
+              "body": "11k likes.",
+              "links": [
+                {
+                  "label": "Varun Mohan's post",
+                  "url": "https://x.com/_mohansolo/status/2125641696377712968"
+                }
+              ]
+            },
+            {
+              "headline": "Cloudflare Artifacts is versioned, Git-compatible storage for agents: millions of repos, fork from anywhere, and a URL any Git client can use.",
+              "body": "297 likes.",
+              "links": [
+                {
+                  "label": "Cloudflare Developers' post",
+                  "url": "https://x.com/CloudflareDev/status/2125413989329121336"
+                }
+              ]
+            },
+            {
+              "headline": "Wes Bos on SolidCraft, a \"clean room\" Fusion 360-style CAD app whose MCP makes design with an agent easy.",
+              "body": "370 likes.",
+              "links": [
+                {
+                  "label": "Wes Bos's post",
+                  "url": "https://x.com/wesbos/status/2125755274694639698"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Mar de Haym's blueprint for becoming AI-native.",
+              "body": "318 likes, 928 bookmarks: skip the big \"AI transformation\" and change one workflow at a time. Name one sponsor who can approve work and stop a failing pilot. Take use cases from the people running the business, not from a consulting deck. Pick one workflow with one owner and one baseline.",
+              "links": [
+                {
+                  "label": "Mar de Haym's post",
+                  "url": "https://x.com/mardehaym/status/2125522661392736379"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Can Ulusoy",
+              "credit": "quoting Philipp Schmid's article",
+              "prompt": "Review this blog post and audit our AGENTS.md, CLAUDE.md, agent rules, and skills.",
+              "setup": "Paste Philipp's article into your coding agent on one of your repos with this prompt. Then delete whatever rules it flags as stale or duplicated.",
+              "why": "The digest presented this as the prompt of the day, quoting Philipp's 5-habits article.",
+              "links": [
+                {
+                  "label": "Can Ulusoy's post",
+                  "url": "https://x.com/ulusoyapps/status/2125619735656022135"
+                },
+                {
+                  "label": "Philipp Schmid's article",
+                  "url": "https://x.com/_philschmid/status/2125579472594223340"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-11-27",
       "source": "Your X feed and wider X news",
       "sections": [
