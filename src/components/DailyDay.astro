@@ -4,7 +4,18 @@
 // same elements one at a time, so Cards costs no extra HTML or requests.
 import DailyLinks from "./DailyLinks.astro"
 import DailyText from "./DailyText.astro"
-import { type Day, fullDate, readMinutes, shortDate, tagStyle, weekday } from "../lib/daily"
+import {
+  type Day,
+  fullDate,
+  prompts as getPrompts,
+  readMinutes,
+  sectionStyle,
+  shortDate,
+  stories as getStories,
+  TRY,
+  weekday,
+} from "../lib/daily"
+import { PROMPTS_SECTION } from "../content.config"
 import { url } from "../site.js"
 
 interface Props {
@@ -15,9 +26,23 @@ interface Props {
 
 const { day, older, newer } = Astro.props
 const pad = (n: number) => String(n).padStart(2, "0")
-const stories = day.items.length
-const prompts = day.prompts.length
-const cards = stories + prompts + (day.tryThis ? 1 : 0)
+// Everything in the order the day lists its sections. Stories are numbered across
+// sections (01 of 15) and take their section's colour; prompts and "Try this today"
+// keep their own cards.
+const items = getStories(day)
+const stories = items.length
+const prompts = getPrompts(day).length
+const olderStories = older ? getStories(older) : []
+let storyN = 0
+let promptN = 0
+const blocks = day.sections.flatMap(section =>
+  section.heading === PROMPTS_SECTION
+    ? section.items.map(prompt => ({ kind: "prompt" as const, prompt, n: ++promptN }))
+    : section.heading === TRY
+      ? section.items.map(item => ({ kind: "try" as const, item }))
+      : section.items.map(item => ({ kind: "story" as const, item: { ...item, heading: section.heading }, n: ++storyN })),
+)
+const cards = blocks.length
 const dayUrl = (d: Day) => url(`daily/${d.date}/`)
 ---
 
@@ -54,8 +79,8 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
     </p>
     <div class="daily-spectrum">
       {
-        day.items.map((item, i) => (
-          <a href={`#story-${i + 1}`} style={tagStyle(item.tag)} aria-label={`Story ${i + 1}, ${item.tag}`} />
+        items.map((item, i) => (
+          <a href={`#story-${i + 1}`} style={sectionStyle(item.heading)} aria-label={`Story ${i + 1}, ${item.heading}`} />
         ))
       }
     </div>
@@ -71,97 +96,70 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
   </div>
 
   {
-    day.items.map((item, i) => (
-      <section class="daily-story" id={`story-${i + 1}`} style={tagStyle(item.tag)} data-card>
-        <div class="daily-band">
-          <div class="daily-band-top">
-            <span>{item.tag}</span>
-            <span>
-              {pad(i + 1)}
-              <span class="daily-of"> of {pad(stories)}</span>
-            </span>
+    blocks.map(block =>
+      block.kind === "story" ? (
+        <section class="daily-story" id={`story-${block.n}`} style={sectionStyle(block.item.heading)} data-card>
+          <div class="daily-band">
+            <div class="daily-band-top">
+              <span>{block.item.heading}</span>
+              <span>
+                {pad(block.n)}
+                <span class="daily-of"> of {pad(stories)}</span>
+              </span>
+            </div>
+            <span class="daily-numeral" aria-hidden="true">{pad(block.n)}</span>
+            {block.item.hook && <p class="daily-hook">{block.item.hook}</p>}
           </div>
-          <span class="daily-numeral" aria-hidden="true">{pad(i + 1)}</span>
-          {item.hook && <p class="daily-hook">{item.hook}</p>}
-        </div>
-        <div class="daily-text">
-          <h2>
-            <DailyText text={item.headline} />
-          </h2>
-          {item.body && (
-            <p class="daily-body">
-              <DailyText text={item.body} />
-            </p>
-          )}
-          {item.subitems.length > 0 && (
-            <ol class="daily-subs">
-              {item.subitems.map((sub, j) => (
-                <li>
-                  <span class="daily-sub-n" aria-hidden="true">{j + 1}</span>
-                  <div>
-                    <h3>
-                      <DailyText text={sub.headline} />
-                    </h3>
-                    {sub.body && (
-                      <p>
-                        <DailyText text={sub.body} />
-                      </p>
-                    )}
-                    <DailyLinks links={sub.links} />
-                  </div>
-                </li>
-              ))}
-            </ol>
-          )}
-          <DailyLinks links={item.links} />
-        </div>
-      </section>
-    ))
-  }
-
-  {
-    prompts > 0 ? (
-      day.prompts.map((p, j) => (
+          <div class="daily-text">
+            <h2>
+              <DailyText text={block.item.headline} />
+            </h2>
+            {block.item.body && (
+              <p class="daily-body">
+                <DailyText text={block.item.body} />
+              </p>
+            )}
+            <DailyLinks links={block.item.links} />
+          </div>
+        </section>
+      ) : block.kind === "prompt" ? (
         <figure class="daily-prompt" data-card>
           <div class="daily-text">
-            <span class="daily-kicker">
-              Prompt {prompts > 1 ? `${j + 1} of ${prompts}` : "of the day"}
-            </span>
+            <span class="daily-kicker">Prompt {prompts > 1 ? `${block.n} of ${prompts}` : "of the day"}</span>
             <p class="daily-prompt-line">
-              {p.setup && <>{p.setup} </>}
-              <mark>{p.prompt}</mark>
+              {block.prompt.setup && <>{block.prompt.setup} </>}
+              <mark>{block.prompt.prompt}</mark>
             </p>
             <figcaption>
               <span>
-                <b>{p.author}</b>
-                {p.credit && <> · {p.credit}</>}
-                {p.likes !== undefined && <> · {p.likes.toLocaleString("en-US")} likes</>}
+                <b>{block.prompt.author}</b>
+                {block.prompt.credit && <> · {block.prompt.credit}</>}
+                {block.prompt.likes !== undefined && <> · {block.prompt.likes.toLocaleString("en-US")} likes</>}
               </span>
-              <button type="button" class="daily-copy" data-copy={p.prompt} hidden>
+              <button type="button" class="daily-copy" data-copy={block.prompt.prompt} hidden>
                 Copy
               </button>
             </figcaption>
-            {p.why && <p class="daily-body">{p.why}</p>}
-            <DailyLinks links={p.links} />
+            {block.prompt.why && <p class="daily-body">{block.prompt.why}</p>}
+            <DailyLinks links={block.prompt.links} />
           </div>
         </figure>
-      ))
-    ) : (
-      <p class="daily-none">No prompts today: nothing from a respected builder made the cut.</p>
-    )
-  }
-
-  {
-    day.tryThis && (
-      <section class="daily-try" data-card>
-        <div class="daily-text">
-          <span class="daily-kicker">Try this today</span>
-          <p class="daily-body">
-            <DailyText text={day.tryThis.text} />
-          </p>
-          <DailyLinks links={day.tryThis.links} lead="From" />
-        </div>
-      </section>
+      ) : (
+        <section class="daily-try" data-card>
+          <div class="daily-text">
+            <span class="daily-kicker">{TRY}</span>
+            <p class="daily-body">
+              <DailyText text={block.item.headline} />
+            </p>
+            {block.item.body && (
+              <p class="daily-body">
+                <DailyText text={block.item.body} />
+              </p>
+            )}
+            <DailyLinks links={block.item.links} lead="From" />
+          </div>
+        </section>
+      ),
     )
   }
 
@@ -172,10 +170,10 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
         <b>
           {weekday(older.date)} {fullDate(older.date).replace(/ \d{4}$/, "")}
         </b>
-        <span class="daily-prev-hl">{older.items[0].headline}</span>
+        <span class="daily-prev-hl">{olderStories[0].headline}</span>
         <span class="daily-mini" aria-hidden="true">
-          {older.items.map(item => (
-            <i style={tagStyle(item.tag)} />
+          {olderStories.map(item => (
+            <i style={sectionStyle(item.heading)} />
           ))}
         </span>
       </a>
@@ -629,48 +627,6 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
     margin-top: var(--spacing-1);
   }
 
-  .daily-subs {
-    list-style: none;
-    margin: var(--spacing-3) 0 0;
-    padding: 0;
-  }
-
-  .daily-subs li {
-    display: grid;
-    grid-template-columns: 22px minmax(0, 1fr);
-    gap: var(--spacing-3);
-    margin: 0;
-    padding: var(--spacing-3) 0 var(--spacing-2);
-    border-top: 1px solid var(--color-accent);
-  }
-
-  .daily-sub-n {
-    display: grid;
-    place-items: center;
-    width: 20px;
-    height: 20px;
-    margin-top: 2px;
-    border-radius: 50%;
-    background: var(--c);
-    background: var(--band);
-    color: var(--ci);
-    font-family: var(--font-heading);
-    font-size: 0.7rem;
-    font-weight: var(--fontWeight-semibold);
-  }
-
-  .daily-subs h3 {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.4;
-  }
-
-  .daily-subs p {
-    margin: var(--spacing-1) 0 0;
-    color: var(--color-text-light);
-    line-height: 1.55;
-  }
-
   .daily-cite {
     margin: var(--spacing-2) 0 0;
     color: var(--color-text-lighter);
@@ -722,7 +678,6 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
     display: none;
   }
 
-  .daily-none,
   .daily-source {
     margin: 0;
     color: var(--color-text-lighter);
@@ -781,7 +736,6 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
   }
 
   .daily[data-view="cards"] .daily-head,
-  .daily[data-view="cards"] .daily-none,
   .daily[data-view="cards"] .daily-prev,
   .daily[data-view="cards"] .daily-source,
   .daily[data-view="cards"] [data-card]:not(.is-current, .is-behind) {

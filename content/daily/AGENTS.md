@@ -13,58 +13,91 @@ This folder holds the daily AI news shown at `/daily/` on the blog. Each day bec
 
 ## A day
 
+A day is a list of `sections`, each a `heading` and its `items`, in the order they appear on the page.
+
 ```json
 {
-  "date": "2026-11-27",
+  "date": "2026-11-28",
   "source": "Your X feed and wider X news",
-  "items": [
+  "sections": [
     {
-      "tag": "Agents",
-      "headline": "Mar de Haym laid out the six layers of a working agentic system.",
-      "hook": "Start agents from events, not a chat box.",
-      "body": "It's a production blueprint. Keep run state in Postgres so a run can resume. ...",
-      "links": [{ "label": "Mar de Haym's post", "url": "https://x.com/mardehaym/status/2125913331915784509" }]
+      "heading": "Top story",
+      "items": [
+        {
+          "headline": "Riley Brown open-sourced v2, a \"GitHub for agentic video editing\".",
+          "hook": "Free CLI on GitHub, and free hosting at v2.video.",
+          "body": "It saves every version of a video with the prompts, files and comments behind it. ...",
+          "links": [{ "label": "Riley Brown's post", "url": "https://x.com/rileybrown/status/2126431351914233943" }]
+        }
+      ]
     },
     {
-      "tag": "Tools",
-      "headline": "Five more from builders.",
-      "hook": "UI built for agents, a prototype as a spec, a $15 smog fix ...",
-      "body": "",
-      "links": [],
-      "subitems": [
+      "heading": "Builders",
+      "items": [
         {
-          "headline": "shadcn posted a video on shadcn/ui, Base UI and why they're building UI SDK.",
-          "body": "In UI SDK, `presentation=auto` makes any popup a popover on desktop and a sheet on mobile.",
-          "links": [{ "label": "shadcn's video", "url": "https://x.com/shadcn/status/2126032449582813307" }]
+          "headline": "Emil Kowalski posted `/interaction-details`.",
+          "body": "It's a video that looks like a new skill or command for interface polish. ...",
+          "links": [{ "label": "Emil Kowalski's post", "url": "https://x.com/emilkowalski/status/2126363152254443942" }]
+        }
+      ]
+    },
+    {
+      "heading": "Try this today",
+      "items": [
+        {
+          "headline": "Open https://unkernel.dev and see whether a coding agent really runs in a browser tab.",
+          "links": [{ "label": "unkernel.dev", "url": "https://unkernel.dev" }]
+        }
+      ]
+    },
+    {
+      "heading": "Prompts of the day",
+      "items": [
+        {
+          "author": "Mar de Haym",
+          "likes": 402,
+          "prompt": "Which mid-market companies get more valuable as AI gets cheaper?",
+          "why": "He says Claude's answer was \"mostly spot on\". 744 bookmarks.",
+          "links": [{ "label": "Mar de Haym's post", "url": "https://x.com/mardehaym/status/2126319136196469097" }]
         }
       ]
     }
-  ],
-  "prompts": [],
-  "tryThis": {
-    "text": "Ask the agent to define the minimum viable run before starting ...",
-    "links": [{ "label": "Deedy's post", "url": "https://x.com/deedydas/status/2126140365208224057" }]
-  }
+  ]
 }
 ```
 
-`2026-11.json` has a complete real day to copy from.
+`2026-11.json` has two complete real days to copy from.
+
+### Sections
+
+Use these headings, in this order, and leave out any section with nothing in it. Each heading at most once per day. Any other heading fails the build.
+
+| Heading | What goes in it |
+|---|---|
+| `Top story` | The one story that matters most today. |
+| `Builders` | What people built or shared: projects, skills, techniques. |
+| `Model launches` | New models, or rumours about them (say which). |
+| `Product launches` | New releases and features of tools and apps. |
+| `Business` | Companies, funding, the industry. |
+| `Try this today` | One concrete thing to try today. Write it as the `headline`; `links` are where it came from. |
+| `Prompts of the day` | Prompts worth copying, only from respected builders. Leave the section out on days with none. |
+
+A day needs at least one story, outside `Try this today` and `Prompts of the day`.
 
 ### Fields
 
+A story (every section except `Prompts of the day`):
+
 | Field | Required | What it is |
 |---|---|---|
-| `date` | yes | `YYYY-MM-DD`. |
-| `source` | no | Where the news came from, shown at the bottom of the page. |
-| `items` | yes, at least 1 | The stories, most important first. The first one is the top story. |
-| `items[].tag` | yes | Exactly one of: `Models`, `Research`, `Agents`, `Tools`, `Safety`, `Policy`, `Industry`, `Deals`, `Security`, `Open source`, `Hardware`, `Reads`. Each has its own colour, so any other value fails the build. |
-| `items[].headline` | yes | One sentence saying what happened. |
-| `items[].hook` | no | A short line that makes someone want to read it: a number, a question, a quote. Shown large in the story's colour band. |
-| `items[].body` | no | A few sentences of detail. Use `""` when the story is a group of `subitems`. |
-| `items[].links` | no | Sources, each `{ "label", "url" }`. The label reads after "Read more at", so write "Simon's post", not "link". |
-| `items[].subitems` | no | For a story that groups several small ones (“Five more from builders”). Each has `headline`, `body` and `links`. |
-| `prompts` | no | Prompts worth copying, only from respected builders. Leave it `[]` on days with none; the page says so. Each prompt has `author` and `prompt`, and optionally `name`, `credit`, `likes` (a number), `setup` (when to use it), `why` and `links`. |
-| `tryThis` | no | One concrete thing to try today, with `text` and optional `links`. |
+| `headline` | yes | One sentence saying what happened. |
+| `hook` | no | A short line that makes someone want to read it: a number, a question, a quote. Shown large in the story's colour band. |
+| `body` | no | A few sentences of detail. |
+| `links` | no | Sources, each `{ "label", "url" }`. The label reads after "Read more at", so write "Simon's post", not "link". |
+
+A prompt (in `Prompts of the day`): `author` and `prompt` are required; optionally `name`, `credit`, `likes` (a number), `setup` (when to use it), `why` and `links`.
+
+Only these fields are allowed. Anything else, such as the old `tag` or `subitems`, fails the build: split a group of small stories into separate items instead.
 
 ### Writing rules
 

@@ -55,67 +55,60 @@ const likedPosts = defineCollection({
 // The daily AI news: one JSON file per month (content/daily/2026-11.json), each
 // holding that month's days. content/daily/AGENTS.md is the contract for whoever
 // writes them; src/lib/daily.ts checks what a schema can't (dates match the file,
-// no day twice).
-export const DAILY_TAGS = [
-  "Models",
-  "Research",
-  "Agents",
-  "Tools",
-  "Safety",
-  "Policy",
-  "Industry",
-  "Deals",
-  "Security",
-  "Open source",
-  "Hardware",
-  "Reads",
+// no day twice, no section twice).
+//
+// A day is a list of sections, each a heading from DAILY_SECTIONS and its items.
+// "Prompts of the day" holds prompts; every other section holds stories.
+export const STORY_SECTIONS = [
+  "Top story",
+  "Builders",
+  "Model launches",
+  "Product launches",
+  "Business",
+  "Try this today",
 ] as const
+export const PROMPTS_SECTION = "Prompts of the day"
+export const DAILY_SECTIONS = [...STORY_SECTIONS, PROMPTS_SECTION] as const
 
 const link = z.object({
   label: z.string().min(1),
   url: z.string().regex(/^https:\/\//, "Daily links must be https URLs"),
 })
 
-const dailyDay = z.object({
+// Strict, so a field from the old format (tag, subitems) fails the build instead of vanishing
+const story = z.strictObject({
+  headline: z.string().min(1),
+  hook: z.string().optional(),
+  body: z.string().default(""),
+  links: z.array(link).default([]),
+})
+
+const prompt = z.strictObject({
+  author: z.string().min(1),
+  name: z.string().optional(),
+  credit: z.string().optional(),
+  likes: z.number().int().nonnegative().optional(),
+  setup: z.string().optional(),
+  prompt: z.string().min(1),
+  why: z.string().optional(),
+  links: z.array(link).default([]),
+})
+
+const section = z.discriminatedUnion("heading", [
+  z.strictObject({
+    heading: z.enum(STORY_SECTIONS),
+    items: z.array(story).min(1),
+  }),
+  z.strictObject({
+    heading: z.literal(PROMPTS_SECTION),
+    items: z.array(prompt).min(1),
+  }),
+])
+
+const dailyDay = z.strictObject({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "date must be YYYY-MM-DD"),
   source: z.string().optional(),
-  items: z
-    .array(
-      z.object({
-        tag: z.enum(DAILY_TAGS),
-        headline: z.string().min(1),
-        hook: z.string().optional(),
-        body: z.string().default(""),
-        links: z.array(link).default([]),
-        subitems: z
-          .array(
-            z.object({
-              headline: z.string().min(1),
-              body: z.string().default(""),
-              links: z.array(link).default([]),
-            }),
-          )
-          .default([]),
-      }),
-    )
-    .min(1),
-  prompts: z
-    .array(
-      z.object({
-        author: z.string().min(1),
-        name: z.string().optional(),
-        credit: z.string().optional(),
-        likes: z.number().int().nonnegative().optional(),
-        setup: z.string().optional(),
-        prompt: z.string().min(1),
-        why: z.string().optional(),
-        links: z.array(link).default([]),
-      }),
-    )
-    .default([]),
-  tryThis: z
-    .object({ text: z.string().min(1), links: z.array(link).default([]) })
-    .optional(),
+  sections: z.array(section).min(1),
 })
 
 const daily = defineCollection({

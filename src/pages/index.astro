@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content"
 import Layout from "../layouts/Layout.astro"
-import { getDays, shortDate } from "../lib/daily"
+import { getDays, shortDate, stories } from "../lib/daily"
 import { excerpt, formatDate } from "../lib/text.js"
 import { site, url } from "../site.js"
 
@@ -35,7 +35,7 @@ const jsonLd = {
         <a class="daily-bar" href={url("daily/")}>
           <span class="daily-bar-dot" aria-hidden="true"></span>
           <span class="daily-bar-text">
-            <b>Daily · {shortDate(latestDay.date)}</b> · {latestDay.items.length} stories in AI
+            <b>Daily · {shortDate(latestDay.date)}</b> · {stories(latestDay).length} stories in AI
           </span>
           <span class="daily-bar-go">Read →</span>
         </a>

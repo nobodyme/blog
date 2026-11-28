@@ -1,4 +1,5 @@
 import { getCollection } from "astro:content"
+import { DAILY_SECTIONS, PROMPTS_SECTION } from "../content.config"
 
 /** Every day of the daily AI news, newest first. */
 export async function getDays() {
@@ -15,34 +16,52 @@ export async function getDays() {
     })
   })
   const seen = new Set<string>()
-  for (const { date } of days) {
+  for (const { date, sections } of days) {
     if (seen.has(date)) throw new Error(`content/daily: ${date} appears twice`)
     seen.add(date)
+    const headings = sections.map(s => s.heading)
+    const twice = headings.find((h, i) => headings.indexOf(h) !== i)
+    if (twice) throw new Error(`content/daily: ${date} has the "${twice}" section twice`)
+    if (!sections.some(s => s.heading !== TRY && s.heading !== PROMPTS_SECTION)) {
+      throw new Error(`content/daily: ${date} has no stories, only "${TRY}" or "${PROMPTS_SECTION}"`)
+    }
   }
   return days.sort((a, b) => b.date.localeCompare(a.date))
 }
 
 export type Day = Awaited<ReturnType<typeof getDays>>[number]
+type Section = Day["sections"][number]
+export type Heading = (typeof DAILY_SECTIONS)[number]
+export type Story = Extract<Section, { heading: Exclude<Heading, typeof PROMPTS_SECTION> }>["items"][number] & {
+  heading: Heading
+}
+export type Prompt = Extract<Section, { heading: typeof PROMPTS_SECTION }>["items"][number]
 
-/** Each tag's band colour and the text colour that reads on it (from the World of AI design). */
-const TAG_COLOURS: Record<string, [string, string]> = {
-  Models: ["#2C47D8", "#FFFFFF"],
-  Research: ["#0F7A70", "#FFFFFF"],
-  Agents: ["#F06A24", "#1E0D03"],
-  Tools: ["#F3C53A", "#231A00"],
-  Safety: ["#93D4B4", "#082A1B"],
-  Policy: ["#5D2E86", "#FFFFFF"],
-  Industry: ["#34475E", "#FFFFFF"],
-  Deals: ["#1F8A4C", "#FFFFFF"],
-  Security: ["#CF2B3E", "#FFFFFF"],
-  "Open source": ["#62B9EC", "#03233A"],
-  Hardware: ["#9C6430", "#FFFFFF"],
-  Reads: ["#F1A3BE", "#3A0B1E"],
+export const TRY = "Try this today"
+
+/** The day's stories in order, each with its section heading. "Try this today" isn't one. */
+export const stories = (day: Day): Story[] =>
+  day.sections.flatMap(s =>
+    s.heading === PROMPTS_SECTION || s.heading === TRY ? [] : s.items.map(item => ({ ...item, heading: s.heading })),
+  )
+
+export const prompts = (day: Day): Prompt[] =>
+  day.sections.flatMap(s => (s.heading === PROMPTS_SECTION ? s.items : []))
+
+/** Each section's band colour and the text colour that reads on it (from the World of AI design). */
+const SECTION_COLOURS: Record<Heading, [string, string]> = {
+  "Top story": ["#2C47D8", "#FFFFFF"],
+  Builders: ["#F06A24", "#1E0D03"],
+  "Model launches": ["#5D2E86", "#FFFFFF"],
+  "Product launches": ["#F3C53A", "#231A00"],
+  Business: ["#34475E", "#FFFFFF"],
+  "Try this today": ["#5A5F6B", "#FFFFFF"],
+  "Prompts of the day": ["#5A5F6B", "#FFFFFF"],
 }
 
-/** Inline style setting a tag's colours as --c (band) and --ci (text on the band). */
-export const tagStyle = (tag: string) => {
-  const [c, ci] = TAG_COLOURS[tag] ?? ["#5A5F6B", "#FFFFFF"]
+/** Inline style setting a section's colours as --c (band) and --ci (text on the band). */
+export const sectionStyle = (heading: Heading) => {
+  const [c, ci] = SECTION_COLOURS[heading]
   return `--c:${c};--ci:${ci}`
 }
 
@@ -54,11 +73,13 @@ export const fullDate = (date: string) => format(date, { day: "numeric", month: 
 export const shortDate = (date: string) => format(date, { weekday: "short", day: "numeric", month: "short" })
 
 export const readMinutes = (day: Day) => {
-  const text = [
-    ...day.items.flatMap(item => [item.headline, item.body, ...item.subitems.flatMap(s => [s.headline, s.body])]),
-    ...day.prompts.flatMap(p => [p.setup, p.prompt, p.why]),
-    day.tryThis?.text,
-  ].join(" ")
+  const text = day.sections
+    .flatMap(s =>
+      s.heading === PROMPTS_SECTION
+        ? s.items.flatMap(p => [p.setup, p.prompt, p.why])
+        : s.items.flatMap(item => [item.headline, item.hook, item.body]),
+    )
+    .join(" ")
   return Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 220))
 }
 
