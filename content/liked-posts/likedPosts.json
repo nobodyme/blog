@@ -124,5 +124,12 @@
     "link": "https://joshuawarren.com/blog/how-software-engineering-is-changing/",
     "reaction": "love",
     "tags": ["generative-ai", "software-engineering", "agents"]
+  },
+  {
+    "date": "2026-11-29T10:00:00.000Z",
+    "title": "How We Built Our Knowledge Base",
+    "link": "https://www.cerebras.ai/blog/how-we-built-our-knowledge-base",
+    "reaction": "to-the-moon",
+    "tags": ["RAG", "search", "generative-ai", "infrastructure"]
   }
 ]
