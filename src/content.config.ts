@@ -58,29 +58,40 @@ const likedPosts = defineCollection({
 // no day twice, no section twice).
 //
 // A day is a list of sections, each a heading from DAILY_SECTIONS and its items.
-// "Prompts of the day" holds prompts; every other section holds stories.
+// "Prompts of the day" holds prompts; every other section holds stories. The page
+// shows each item as its embedded X post(s), so every item needs one.
 export const STORY_SECTIONS = [
   "Top story",
   "Builders",
   "Model launches",
   "Product launches",
   "Business",
-  "Try this today",
 ] as const
 export const PROMPTS_SECTION = "Prompts of the day"
 export const DAILY_SECTIONS = [...STORY_SECTIONS, PROMPTS_SECTION] as const
+
+/** An X post URL; the first group is the handle, the second the post's id. */
+export const X_POST =
+  /^https:\/\/(?:x|twitter)\.com\/([A-Za-z0-9_]+)\/status\/(\d+)/
 
 const link = z.object({
   label: z.string().min(1),
   url: z.string().regex(/^https:\/\//, "Daily links must be https URLs"),
 })
 
+const links = z
+  .array(link)
+  .refine(
+    ls => ls.some(l => X_POST.test(l.url)),
+    "Each item needs at least one x.com post link (https://x.com/<user>/status/<id>): the page embeds it",
+  )
+
 // Strict, so a field from the old format (tag, subitems) fails the build instead of vanishing
 const story = z.strictObject({
   headline: z.string().min(1),
   hook: z.string().optional(),
   body: z.string().default(""),
-  links: z.array(link).default([]),
+  links,
 })
 
 const prompt = z.strictObject({
@@ -91,7 +102,7 @@ const prompt = z.strictObject({
   setup: z.string().optional(),
   prompt: z.string().min(1),
   why: z.string().optional(),
-  links: z.array(link).default([]),
+  links,
 })
 
 const section = z.discriminatedUnion("heading", [

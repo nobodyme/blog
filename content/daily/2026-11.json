@@ -190,20 +190,6 @@
               ]
             }
           ]
-        },
-        {
-          "heading": "Try this today",
-          "items": [
-            {
-              "headline": "Use Deedy's verification habit on your next long agent run. Ask the agent to define the minimum viable run and what it expects to see before starting, and keep one running results doc as the ground truth it has to update.",
-              "links": [
-                {
-                  "label": "Deedy's post",
-                  "url": "https://x.com/deedydas/status/2126140365208224057"
-                }
-              ]
-            }
-          ]
         }
       ]
     },
@@ -427,24 +413,6 @@
                 {
                   "label": "Greg Isenberg's post",
                   "url": "https://x.com/gregisenberg/status/2126356350875709581"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "heading": "Try this today",
-          "items": [
-            {
-              "headline": "Open https://unkernel.dev and see whether a coding agent really runs in a browser tab; if it does, it's an instant throwaway sandbox.",
-              "links": [
-                {
-                  "label": "unkernel.dev",
-                  "url": "https://unkernel.dev"
-                },
-                {
-                  "label": "Guillermo Rauch's post",
-                  "url": "https://x.com/rauchg/status/2126416223592473046"
                 }
               ]
             }

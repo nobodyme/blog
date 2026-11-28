@@ -1,21 +1,9 @@
 ---
-// One day of the daily AI news. The page is the List view, as plain HTML; the
-// script at the bottom adds the Cards view (one story per card) by showing these
-// same elements one at a time, so Cards costs no extra HTML or requests.
-import DailyLinks from "./DailyLinks.astro"
-import DailyText from "./DailyText.astro"
-import {
-  type Day,
-  fullDate,
-  prompts as getPrompts,
-  readMinutes,
-  sectionStyle,
-  shortDate,
-  stories as getStories,
-  TRY,
-  weekday,
-} from "../lib/daily"
-import { PROMPTS_SECTION } from "../content.config"
+// One day of the daily AI news: the day's X posts, grouped under their section
+// headings. The page is the List view, as plain HTML; the script at the bottom adds
+// the Cards view (one post per card) by showing these same elements one at a time,
+// and swaps each placeholder for the embedded post as it nears the screen.
+import { type Day, fullDate, posts as getPosts, sectionStyle, shortDate, stories as getStories, weekday } from "../lib/daily"
 import { url } from "../site.js"
 
 interface Props {
@@ -26,46 +14,26 @@ interface Props {
 
 const { day, older, newer } = Astro.props
 const pad = (n: number) => String(n).padStart(2, "0")
-// Everything in the order the day lists its sections. Stories are numbered across
-// sections (01 of 15) and take their section's colour; prompts and "Try this today"
-// keep their own cards.
-const items = getStories(day)
-const stories = items.length
-const prompts = getPrompts(day).length
+const posts = getPosts(day)
 const olderStories = older ? getStories(older) : []
-let storyN = 0
-let promptN = 0
-const blocks = day.sections.flatMap(section =>
-  section.heading === PROMPTS_SECTION
-    ? section.items.map(prompt => ({ kind: "prompt" as const, prompt, n: ++promptN }))
-    : section.heading === TRY
-      ? section.items.map(item => ({ kind: "try" as const, item }))
-      : section.items.map(item => ({ kind: "story" as const, item: { ...item, heading: section.heading }, n: ++storyN })),
-)
-const cards = blocks.length
 const dayUrl = (d: Day) => url(`daily/${d.date}/`)
+// Posts numbered across the day (03 of 21), each knowing whether it opens its section
+const blocks = posts.map((post, i) => ({
+  ...post,
+  n: i + 1,
+  first: i === 0 || posts[i - 1].heading !== post.heading,
+  count: posts.filter(p => p.heading === post.heading).length,
+}))
 ---
 
 <article class="daily" data-daily data-view="list">
   <nav class="daily-nav" aria-label="Days">
-    {
-      older ? (
-        <a href={dayUrl(older)} rel="prev" data-day="older">‹ {shortDate(older.date)}</a>
-      ) : (
-        <span class="daily-off">‹ Earlier</span>
-      )
-    }
+    {older ? <a href={dayUrl(older)} rel="prev" data-day="older">‹ {shortDate(older.date)}</a> : <span />}
     <div class="daily-views" role="group" aria-label="View" hidden>
       <button type="button" data-view-set="list" aria-pressed="true">List</button>
       <button type="button" data-view-set="cards" aria-pressed="false">Cards</button>
     </div>
-    {
-      newer ? (
-        <a href={dayUrl(newer)} rel="next" data-day="newer">{shortDate(newer.date)} ›</a>
-      ) : (
-        <span class="daily-off">Later ›</span>
-      )
-    }
+    {newer ? <a href={dayUrl(newer)} rel="next" data-day="newer">{shortDate(newer.date)} ›</a> : <span />}
   </nav>
 
   <header class="daily-head">
@@ -73,94 +41,65 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
     <h1>{weekday(day.date)}</h1>
     <p class="daily-date">{fullDate(day.date)}</p>
     <p class="daily-stats">
-      <span><b>{stories}</b> {stories === 1 ? "story" : "stories"}</span>
-      {prompts > 0 && <span><b>{prompts}</b> {prompts === 1 ? "prompt" : "prompts"}</span>}
-      <span>{readMinutes(day)} min read</span>
+      <span><b>{posts.length}</b> {posts.length === 1 ? "post" : "posts"} from X</span>
     </p>
-    <div class="daily-spectrum">
-      {
-        items.map((item, i) => (
-          <a href={`#story-${i + 1}`} style={sectionStyle(item.heading)} aria-label={`Story ${i + 1}, ${item.heading}`} />
-        ))
-      }
-    </div>
   </header>
 
   <div class="daily-cardbar">
     <div class="daily-cardbar-row">
       <span>{weekday(day.date)} · {shortDate(day.date).replace(/^\w+ /, "")}</span>
-      <span class="daily-count" aria-live="polite">01 / {pad(cards)}</span>
+      <span class="daily-count" aria-live="polite">01 / {pad(posts.length)}</span>
     </div>
     <span class="daily-progress" aria-hidden="true"></span>
     <span class="daily-hint">← → or drag the card</span>
   </div>
 
   {
-    blocks.map(block =>
-      block.kind === "story" ? (
-        <section class="daily-story" id={`story-${block.n}`} style={sectionStyle(block.item.heading)} data-card>
+    blocks.map(post => (
+      <>
+        {post.first && (
+          <h2 class="daily-sec" style={sectionStyle(post.heading)}>
+            <span class="daily-sec-dot" aria-hidden="true" />
+            {post.heading}
+            <span class="daily-sec-count">{post.count}</span>
+          </h2>
+        )}
+        <figure
+          class="daily-post"
+          id={`post-${post.n}`}
+          style={sectionStyle(post.heading)}
+          data-card
+          data-post={post.id}
+          aria-label={`${post.heading}: ${post.label}`}
+        >
           <div class="daily-band">
-            <div class="daily-band-top">
-              <span>{block.item.heading}</span>
-              <span>
-                {pad(block.n)}
-                <span class="daily-of"> of {pad(stories)}</span>
-              </span>
+            <span>{post.heading}</span>
+            <span>
+              {pad(post.n)} of {pad(posts.length)}
+            </span>
+            <a href={post.url} target="_blank" rel="noopener noreferrer">
+              Open on X
+            </a>
+          </div>
+          <div class="daily-text">
+            <div class="daily-post-stub">
+              <div class="daily-post-head">
+                <span class="daily-post-av" aria-hidden="true">{post.handle.replace(/^_+/, "")[0].toUpperCase()}</span>
+                <span class="daily-post-who">
+                  <b>@{post.handle}</b>
+                  <span>on X</span>
+                </span>
+                <a href={post.url} target="_blank" rel="noopener noreferrer">
+                  Open on X
+                </a>
+              </div>
+              <span class="daily-post-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             </div>
-            <span class="daily-numeral" aria-hidden="true">{pad(block.n)}</span>
-            {block.item.hook && <p class="daily-hook">{block.item.hook}</p>}
-          </div>
-          <div class="daily-text">
-            <h2>
-              <DailyText text={block.item.headline} />
-            </h2>
-            {block.item.body && (
-              <p class="daily-body">
-                <DailyText text={block.item.body} />
-              </p>
-            )}
-            <DailyLinks links={block.item.links} />
-          </div>
-        </section>
-      ) : block.kind === "prompt" ? (
-        <figure class="daily-prompt" data-card>
-          <div class="daily-text">
-            <span class="daily-kicker">Prompt {prompts > 1 ? `${block.n} of ${prompts}` : "of the day"}</span>
-            <p class="daily-prompt-line">
-              {block.prompt.setup && <>{block.prompt.setup} </>}
-              <mark>{block.prompt.prompt}</mark>
-            </p>
-            <figcaption>
-              <span>
-                <b>{block.prompt.author}</b>
-                {block.prompt.credit && <> · {block.prompt.credit}</>}
-                {block.prompt.likes !== undefined && <> · {block.prompt.likes.toLocaleString("en-US")} likes</>}
-              </span>
-              <button type="button" class="daily-copy" data-copy={block.prompt.prompt} hidden>
-                Copy
-              </button>
-            </figcaption>
-            {block.prompt.why && <p class="daily-body">{block.prompt.why}</p>}
-            <DailyLinks links={block.prompt.links} />
+            <div class="daily-post-embed"></div>
           </div>
         </figure>
-      ) : (
-        <section class="daily-try" data-card>
-          <div class="daily-text">
-            <span class="daily-kicker">{TRY}</span>
-            <p class="daily-body">
-              <DailyText text={block.item.headline} />
-            </p>
-            {block.item.body && (
-              <p class="daily-body">
-                <DailyText text={block.item.body} />
-              </p>
-            )}
-            <DailyLinks links={block.item.links} lead="From" />
-          </div>
-        </section>
-      ),
-    )
+      </>
+    ))
   }
 
   {
@@ -184,7 +123,7 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
 </article>
 
 <script>
-  // The Cards view: one story per card, stacked in the same grid cell. Drag the
+  // The Cards view: one post per card, stacked in the same grid cell. Drag the
   // card (finger or mouse) and it follows; let go past a threshold and it flies
   // off, showing the next card behind it. Left or up is the next card, right or
   // down the previous one, and the arrow keys do the same. It shows the List's
@@ -279,7 +218,7 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
         } catch {}
       }
       if (view !== "cards") return
-      // Start at the story in the URL (#story-3), if there is one.
+      // Start at the post in the URL (#post-3), if there is one.
       const fromHash = cards.findIndex(card => `#${card.id}` === location.hash)
       show(fromHash >= 0 ? fromHash : current)
       // iOS Safari scrolls too far if asked before the page has finished loading.
@@ -314,7 +253,7 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
 
     // Dragging. The card follows the pointer once it has moved 8px, along the
     // axis it moved most. Sideways drags work anywhere on the card; up and down
-    // drags on the colour band (the text scrolls instead, see the touch handler).
+    // drags on the colour band (the post scrolls instead, see the touch handler).
     type Drag = { id: number; x: number; y: number; t: number; axis?: "x" | "y"; band: boolean; card: HTMLElement }
     let drag: Drag | null = null
     let dragged = false
@@ -413,31 +352,63 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
       { passive: true },
     )
 
-    // Copy buttons on prompts.
-    root.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach(button => {
-      button.hidden = false
-      button.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(button.dataset.copy ?? "")
-          button.textContent = "Copied"
-          setTimeout(() => (button.textContent = "Copy"), 1600)
-        } catch {
-          getSelection()?.selectAllChildren(button.closest("figure")!.querySelector("mark")!)
+    // Embedded posts. Each figure shows a light placeholder (the handle and a link)
+    // until it comes within 400px of the screen. Then X's script loads, once,
+    // and swaps the placeholder for the post. Cards hide every card but the
+    // current one, so there a post loads when its card comes up. If X's script is
+    // blocked or a post is gone, the placeholder and its link stay.
+    type Twttr = {
+      ready: (cb: (t: Twttr) => void) => void
+      widgets: { createTweet: (id: string, el: HTMLElement, options: object) => Promise<HTMLElement | undefined> }
+    }
+    let twttr: Promise<Twttr> | undefined
+    const loadX = () =>
+      (twttr ??= new Promise((resolve, reject) => {
+        const script = document.createElement("script")
+        script.src = "https://platform.twitter.com/widgets.js"
+        script.async = true
+        script.onload = () => (window as unknown as { twttr: Twttr }).twttr.ready(resolve)
+        script.onerror = reject
+        document.head.append(script)
+      }))
+    const theme = () =>
+      document.documentElement.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+
+    const embed = async (figure: HTMLElement) => {
+      try {
+        const x = await loadX()
+        const slot = figure.querySelector<HTMLElement>(".daily-post-embed")!
+        // dnt: X doesn't use the visit to personalise; conversation: no parent post
+        const post = await x.widgets.createTweet(figure.dataset.post!, slot, { theme: theme(), dnt: true, conversation: "none" })
+        figure.classList.add(post ? "is-embedded" : "is-failed")
+      } catch {
+        figure.classList.add("is-failed")
+      }
+    }
+
+    const near = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          near.unobserve(entry.target)
+          embed(entry.target as HTMLElement)
         }
-      })
-    })
+      },
+      { rootMargin: "400px 0px" },
+    )
+    root.querySelectorAll<HTMLElement>("[data-post]").forEach(figure => near.observe(figure))
   }
 </script>
 
 <style is:global>
-  /* Daily. Colours come from the blog's tokens, except each story's tag colour:
+  /* Daily. Colours come from the blog's tokens, except each section's colour:
      --c is the band, --ci the text on it, mixed with black in dark mode (--daily-fm). */
   .daily {
     display: grid;
     gap: var(--spacing-5);
   }
 
-  /* Worked out on each element that sets a tag colour, so it uses that colour */
+  /* Worked out on each element that sets a section colour, so it uses that colour */
   [style*="--c:"] {
     --band: color-mix(in oklab, var(--c) var(--daily-fm), #000);
   }
@@ -451,14 +422,20 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
     text-transform: uppercase;
   }
 
+  /* Older day, the List / Cards switch, newer day. The middle stays centred when
+     a side is empty (no "Later" on the newest day, no "Earlier" on the oldest). */
   .daily-nav {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
     gap: var(--spacing-3);
     font-family: var(--font-heading);
     font-size: var(--fontSize-0);
     font-weight: var(--fontWeight-medium);
+  }
+
+  .daily-nav > :last-child {
+    justify-self: end;
   }
 
   .daily-nav a {
@@ -469,11 +446,6 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
 
   .daily-nav a:hover {
     color: var(--color-heading);
-  }
-
-  .daily-off {
-    color: var(--color-text-lighter);
-    opacity: 0.6;
   }
 
   .daily-views {
@@ -525,9 +497,6 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
   }
 
   .daily-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-1) var(--spacing-4);
     margin: var(--spacing-1) 0 0;
     color: var(--color-text-lighter);
     font-size: var(--fontSize-0);
@@ -537,14 +506,6 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
     color: var(--color-heading);
   }
 
-  .daily-spectrum {
-    display: flex;
-    gap: 3px;
-    height: 6px;
-    margin-top: var(--spacing-2);
-  }
-
-  .daily-spectrum a,
   .daily-mini i,
   .daily-progress i {
     flex: 1;
@@ -553,129 +514,143 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
     background: var(--band);
   }
 
-  .daily-story,
-  .daily-prompt,
-  .daily-try {
+  /* Section heading: its colour as a dot, the name, and how many posts */
+  .daily-sec {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    margin: var(--spacing-5) 0 0;
+    padding-bottom: var(--spacing-2);
+    border-bottom: 1px solid var(--color-accent);
+    color: var(--color-text-lighter);
+    font-size: 0.72rem;
+    font-weight: var(--fontWeight-semibold);
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .daily-sec-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c);
+    background: var(--band);
+  }
+
+  .daily-sec-count {
+    margin-left: auto;
+    font-weight: var(--fontWeight-medium);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .daily-post {
     margin: 0;
-    border: 1px solid var(--color-accent);
-    border-radius: 14px;
-    overflow: hidden;
     scroll-margin-top: var(--spacing-4);
   }
 
-  .daily-try,
-  .daily-prompt {
-    background: var(--color-background-secondary);
-    border-color: transparent;
-  }
-
+  /* The band only shows on a card */
   .daily-band {
-    position: relative;
-    display: grid;
-    gap: var(--spacing-2);
-    padding: var(--spacing-3) var(--spacing-5) var(--spacing-4);
-    background: var(--c);
-    background: var(--band);
-    color: var(--ci);
-    overflow: hidden;
-    isolation: isolate;
-  }
-
-  .daily-band-top {
-    display: flex;
-    justify-content: space-between;
-    font-family: var(--font-heading);
-    font-size: 0.72rem;
-    font-weight: var(--fontWeight-semibold);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    opacity: 0.9;
-  }
-
-  .daily-of,
-  .daily-numeral {
     display: none;
   }
 
-  .daily-hook {
-    margin: 0;
+  /* Placeholder until X's post replaces it. It holds about a post's height, so
+     the page doesn't jump when posts arrive and only the posts near the screen
+     count as near. If X can't show the post, it shrinks to the handle and link. */
+  .daily-post-stub {
+    display: grid;
+    align-content: start;
+    gap: var(--spacing-4);
+    max-width: 550px;
+    min-height: 220px;
+    padding: var(--spacing-3) var(--spacing-4);
+    border: 1px solid var(--color-accent);
+    border-radius: 12px;
     font-family: var(--font-heading);
-    font-size: 1.07rem;
-    font-weight: var(--fontWeight-semibold);
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    text-wrap: balance;
   }
 
-  .daily-text {
-    padding: var(--spacing-4) var(--spacing-5) var(--spacing-5);
-  }
-
-  .daily-text h2 {
-    margin: 0;
-    font-size: 1.15rem;
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-  }
-
-  .daily-body {
-    margin: var(--spacing-2) 0 0;
-    line-height: var(--lineHeight-relaxed);
-  }
-
-  .daily-text .daily-kicker + .daily-body {
-    margin-top: var(--spacing-1);
-  }
-
-  .daily-cite {
-    margin: var(--spacing-2) 0 0;
-    color: var(--color-text-lighter);
-    font-size: var(--fontSize-0);
-  }
-
-  .daily-prompt-line {
-    margin: var(--spacing-2) 0 0;
-    font-family: var(--font-heading);
-    font-size: 1.15rem;
-    line-height: 1.4;
-  }
-
-  .daily-prompt-line mark {
-    padding: 0.05em 0.15em;
-    border-radius: 0.2em;
-    background: var(--blue-50);
-    color: var(--color-heading);
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-  }
-
-  .daily-prompt figcaption {
+  .daily-post-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: var(--spacing-3);
-    margin-top: var(--spacing-3);
+    min-width: 0;
+  }
+
+  .daily-post-lines {
+    display: grid;
+    gap: var(--spacing-2);
+  }
+
+  .daily-post-lines i {
+    height: 10px;
+    border-radius: 5px;
+    background: var(--color-background-secondary);
+  }
+
+  .daily-post-lines i:last-child {
+    width: 55%;
+  }
+
+  .daily-post.is-failed .daily-post-stub {
+    min-height: 0;
+  }
+
+  .daily-post.is-failed .daily-post-lines {
+    display: none;
+  }
+
+  .daily-post-av {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-background-secondary);
+    color: var(--color-text-light);
+    font-weight: var(--fontWeight-bold);
+  }
+
+  .daily-post-who {
+    display: grid;
+    min-width: 0;
+    line-height: 1.3;
+  }
+
+  .daily-post-who b {
+    overflow: hidden;
+    color: var(--color-heading);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .daily-post-who span {
     color: var(--color-text-lighter);
     font-size: var(--fontSize-0);
   }
 
-  .daily-prompt figcaption b {
-    color: var(--color-heading);
+  .daily-post-head a {
+    margin-left: auto;
+    flex: none;
+    font-size: var(--fontSize-0);
+    font-weight: var(--fontWeight-semibold);
   }
 
-  .daily-copy {
-    min-height: 36px;
-    padding: 0 var(--spacing-4);
-    border: 1px solid var(--color-accent);
-    border-radius: 99px;
-    background: var(--color-background);
-    color: var(--color-heading);
-    font: inherit;
-    cursor: pointer;
-  }
-
-  .daily-copy[hidden] {
+  .daily-post.is-embedded .daily-post-stub {
     display: none;
+  }
+
+  /* X's wrapper adds 10px above and below; the page's gap spaces posts instead */
+  .daily-post-embed > .twitter-tweet {
+    margin-block: 0 !important;
+  }
+
+  /* X's post page doesn't declare a dark colour scheme. When ours is dark, the
+     browser paints a white backdrop behind the mismatched iframe, which shows in
+     its rounded corners. Matching its scheme keeps the iframe transparent. */
+  .daily-post-embed iframe {
+    color-scheme: light;
   }
 
   .daily-source {
@@ -687,6 +662,7 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
   .daily-prev {
     display: grid;
     gap: var(--spacing-1);
+    margin-top: var(--spacing-5);
     padding: var(--spacing-4);
     border: 1px solid var(--color-accent);
     border-radius: 14px;
@@ -736,6 +712,7 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
   }
 
   .daily[data-view="cards"] .daily-head,
+  .daily[data-view="cards"] .daily-sec,
   .daily[data-view="cards"] .daily-prev,
   .daily[data-view="cards"] .daily-source,
   .daily[data-view="cards"] [data-card]:not(.is-current, .is-behind) {
@@ -789,11 +766,6 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
     opacity: 0.25;
   }
 
-  /* Prompt and "Try this" cards have no tag colour */
-  .daily-progress i:not([style*="--c:"]) {
-    background: var(--color-text-lighter);
-  }
-
   .daily-progress i.done {
     opacity: 0.55;
   }
@@ -808,16 +780,14 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
     display: flex;
     flex-direction: column;
     height: var(--card-h);
+    border: 1px solid var(--color-accent);
+    border-radius: 14px;
+    overflow: hidden;
     background-color: var(--color-background);
-    /* Sideways drags come to the script; up and down still scroll the text */
+    /* Sideways drags come to the script; up and down still scroll the post */
     touch-action: pan-y;
     user-select: none;
     -webkit-user-select: none;
-  }
-
-  .daily[data-view="cards"] .daily-try,
-  .daily[data-view="cards"] .daily-prompt {
-    background-color: var(--color-background-secondary);
   }
 
   .daily[data-view="cards"] .is-current {
@@ -835,37 +805,32 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
     transform: scale(0.95);
   }
 
+  /* The card's band: section, position, and a link to the post on X */
   .daily[data-view="cards"] .daily-band {
     flex: none;
-    min-height: 34%;
-    align-content: space-between;
-    padding: var(--spacing-4) var(--spacing-5) var(--spacing-5);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    padding: var(--spacing-3) var(--spacing-5);
+    background: var(--c);
+    background: var(--band);
+    color: var(--ci);
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: var(--fontWeight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     /* On the band, up and down drags turn the card too, instead of scrolling */
     touch-action: none;
   }
 
-  .daily[data-view="cards"] .daily-of {
-    display: inline;
-  }
-
-  .daily[data-view="cards"] .daily-numeral {
-    display: block;
-    position: absolute;
-    z-index: -1;
-    right: -0.03em;
-    bottom: -0.19em;
-    color: color-mix(in oklab, currentColor 15%, transparent);
-    font-family: var(--font-heading);
-    font-size: clamp(120px, 24svh, 190px);
-    font-weight: var(--fontWeight-bold);
-    line-height: 0.8;
-    letter-spacing: -0.075em;
-  }
-
-  .daily[data-view="cards"] .daily-hook {
-    max-width: 90%;
-    font-size: 1.3rem;
-    line-height: 1.2;
+  .daily[data-view="cards"] .daily-band a {
+    margin-left: auto;
+    color: inherit;
+    letter-spacing: 0.02em;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-transform: none;
   }
 
   .daily[data-view="cards"] .daily-text {
@@ -873,22 +838,22 @@ const dayUrl = (d: Day) => url(`daily/${d.date}/`)
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    /* The text scrolls, so the browser reads touch-action from here, not from
-       the card. Without pan-y, Safari takes sideways swipes on the text as its
-       own pan and cancels the drag halfway (the card jumps back). */
+    padding: var(--spacing-4) var(--spacing-5) var(--spacing-5);
+    /* The post scrolls, so the browser reads touch-action from here, not from
+       the card. Without pan-y, Safari takes sideways swipes on it as its own pan
+       and cancels the drag halfway (the card jumps back). */
     touch-action: pan-y;
   }
 
-  .daily[data-view="cards"] .daily-try .daily-text,
-  .daily[data-view="cards"] .daily-prompt .daily-text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+  /* X's post is an iframe, which would swallow the swipes that turn the card.
+     On a card it's a picture of the post; the band's link opens it on X. */
+  .daily[data-view="cards"] .daily-post-embed iframe {
+    pointer-events: none;
   }
 
   @media (max-width: 700px) {
-    .daily-band,
-    .daily-text {
+    .daily[data-view="cards"] .daily-band,
+    .daily[data-view="cards"] .daily-text {
       padding-inline: var(--spacing-4);
     }
   }
