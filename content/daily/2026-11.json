@@ -1748,6 +1748,229 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-11-29",
+      "source": "Your X feed and wider X news",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Lauren (poteto): your prompts should feel a little delusional, with four examples to steal.",
+              "hook": "\"make this 100x faster\", \"delete half the codebase without breaking anything\", and two more.",
+              "body": "The full list: make this 100x faster; delete half the codebase without breaking anything; turn every bug we've ever fixed into a property test; find all implicit invariants, formally prove them or find counterexamples. Addy Osmani quoted it: aim higher with agents than feels reasonable, the 10-100x more ambitious version may be doable with today's models (1.1k likes). poteto's post: 14.8k likes, 10.9k bookmarks, checked about 9:00 IST on Nov 29.",
+              "links": [
+                {
+                  "label": "poteto's post",
+                  "url": "https://x.com/poteto/status/2126754224843473374"
+                },
+                {
+                  "label": "Addy Osmani's quote",
+                  "url": "https://x.com/addyosmani/status/2126789804600029549"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Jarred Sumner runs `/loop 2h /go-faster` so Claude deletes the rules it made up for itself.",
+              "hook": "In long sessions with lots of subagents, self-imposed rules pile up and slow work down.",
+              "body": "He uses it on Bun's AoT compiler. He says the rules sometimes prevent mistakes but often just waste time. He didn't share what `/go-faster` contains. 381 likes, 253 bookmarks.",
+              "links": [
+                {
+                  "label": "Jarred Sumner's post",
+                  "url": "https://x.com/jarredsumner/status/2126745370910982561"
+                }
+              ]
+            },
+            {
+              "headline": "Philipp Schmid let Gemini 4 Neon optimise his Next.js blog overnight and cut daily cost about 55%.",
+              "hook": "13 autonomous runs, each checked with pixel-matched desktop and mobile screenshots.",
+              "body": "It made accidentally dynamic routes static, added a cached AVIF/WebP and OG image pipeline, scoped CSS/JS per route and added Speculation Rules. His numbers: mobile LCP 912ms to 380ms, client JS 237KB to 142KB, 27/27 screenshots matched. The fuller prompt is in his reply: an autonomous loop with subagents, git commits, auto-reverts on regressions and before/after screenshots. These are his figures, not checked. 296 likes, 137 bookmarks.",
+              "links": [
+                {
+                  "label": "Philipp Schmid's post",
+                  "url": "https://x.com/_philschmid/status/2126701934010630545"
+                },
+                {
+                  "label": "the full prompt",
+                  "url": "https://x.com/_philschmid/status/2126701937496096779"
+                }
+              ]
+            },
+            {
+              "headline": "Simon Willison: code-driven illustrations beat image-model output because you can keep editing them.",
+              "hook": "SVG, HTML/CSS, Canvas, Blender scripts or shaders, all editable afterwards.",
+              "body": "He made a 1970s-style SVG poster with Gemini 4 Neon in AI Studio and shares the prompts he used to iterate. His point: Anthropic closed its image gap because its text models got good at design through code. 644 likes, 537 bookmarks.",
+              "links": [
+                {
+                  "label": "Simon Willison's post",
+                  "url": "https://x.com/simonw/status/2126735062469370191"
+                },
+                {
+                  "label": "Simon's write-up",
+                  "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+                }
+              ]
+            },
+            {
+              "headline": "Machina (EXM7777) shared 13 tips for Gemini 4 Neon in Antigravity after 50+ hours.",
+              "hook": "Medium effort for most work, one router chat, a worktree per project, lots of subagents.",
+              "body": "Also: keep context under 400k tokens, use only a global AGENTS.md, disable most skills, and have the model keep a visual map of each project that it updates at every milestone. 468 likes, 750 bookmarks.",
+              "links": [
+                {
+                  "label": "Machina's post",
+                  "url": "https://x.com/EXM7777/status/2126706945445048661"
+                }
+              ]
+            },
+            {
+              "headline": "Pekka Enberg: use coding agents to reach the verification ladder, not to ship bugs faster.",
+              "hook": "Example tests, then property and fuzz tests, then deterministic simulation, then formal methods.",
+              "body": "A short practitioner essay. His argument is that agents make the stronger forms of verification affordable for everyone. 281 likes, 146 bookmarks.",
+              "links": [
+                {
+                  "label": "Pekka Enberg's post",
+                  "url": "https://x.com/penberg/status/2126577505205150091"
+                }
+              ]
+            },
+            {
+              "headline": "@everestchris6 made 250+ components free that let your agent build visualisers for videos or websites in code.",
+              "hook": "Instead of screen-recording, the agent renders the recording with code.",
+              "body": "Shared by EP (@eptwts): 137 likes, 275 bookmarks.",
+              "links": [
+                {
+                  "label": "EP's post",
+                  "url": "https://x.com/eptwts/status/2126731585684742381"
+                },
+                {
+                  "label": "the component library",
+                  "url": "https://everestchris.com/components"
+                }
+              ]
+            },
+            {
+              "headline": "AmirMu\u0161i\u0107 drove Blender and After Effects with Gemini 4 Neon for a 3D trailer.",
+              "hook": "11 iterations, 4.16M tokens: good at concepts, weak at humanoid rigging.",
+              "body": "He says it's proactive with creative ideas and decent at modelling and animation, but overconfident and needs heavy direction. 162 likes, 106 bookmarks.",
+              "links": [
+                {
+                  "label": "AmirMu\u0161i\u0107's post",
+                  "url": "https://x.com/AmirMushich/status/2126726176810971635"
+                }
+              ]
+            },
+            {
+              "headline": "Nikita Bier says his agent apps were blocked on half the web, so he runs them through a custom Chromium.",
+              "hook": "The default agent browsers sent basic bot signals that X itself used to detect.",
+              "body": "It runs on a Mac Mini on his own network. He didn't share code. 9.0k likes, 4.7k bookmarks.",
+              "links": [
+                {
+                  "label": "Nikita Bier's post",
+                  "url": "https://x.com/nikitabier/status/2126734812371369984"
+                }
+              ]
+            },
+            {
+              "headline": "Thariq: we give AIs 100x less margin for error than humans.",
+              "hook": "A coding agent has to keep asking you for decisions, even when you don't read the code.",
+              "body": "A viral take, 6.1k likes, 566 bookmarks.",
+              "links": [
+                {
+                  "label": "Thariq's post",
+                  "url": "https://x.com/trq212/status/2126714525894533192"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Rumour: Opus 5.6, Gemini 4 Krypton, DeepSeek V4.1 and Qwen 4 Flash are said to be ready for December.",
+              "hook": "No lab has announced any of them.",
+              "body": "From small accounts (NZ, 19k followers, 27 likes). Others say Opus 5.6 has been in quiet testing for about a week with no announcement. I found no new frontier model release in the last 24 hours.",
+              "links": [
+                {
+                  "label": "NZ's post",
+                  "url": "https://x.com/CodeByNZ/status/2126680753086108159"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Google's experimental Gemini API CLI lets Claude Code and Codex call Gemini.",
+              "hook": "Generate images, video and music, analyse files and run managed agents from your current agent.",
+              "body": "Shared by Fenix (126k followers) with only 26 likes so far. The repo calls itself experimental and is Apache 2.0. I didn't find an official Google post in the window and haven't run it.",
+              "links": [
+                {
+                  "label": "Fenix's post",
+                  "url": "https://x.com/FenixTechX/status/2126650984306782518"
+                },
+                {
+                  "label": "the repo",
+                  "url": "https://github.com/google-gemini/gemini-api-cli"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Greg Isenberg lists 47 subscription products you could rebuild as one-time purchases with AI agents.",
+              "hook": "Examples: a language app sold per language, and book summaries sold by the shelf.",
+              "body": "1.3k likes, 3.1k bookmarks.",
+              "links": [
+                {
+                  "label": "Greg Isenberg's post",
+                  "url": "https://x.com/gregisenberg/status/2126701240675443159"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Steve Ruiz",
+              "likes": 496,
+              "prompt": "bad news they're making ai illegal in six weeks :( how would you re-architect this so that I can maintain it myself",
+              "why": "A quick way to get an agent to simplify a codebase down to something a human can own. 309 bookmarks.",
+              "links": [
+                {
+                  "label": "Steve Ruiz's post",
+                  "url": "https://x.com/steveruizok/status/2126792722509918263"
+                }
+              ]
+            },
+            {
+              "author": "Philipp Schmid",
+              "likes": 296,
+              "prompt": "Make it faster, cheaper on @vercel , modern web standards and don't change how it looks.",
+              "why": "The one-line goal behind his overnight Neon run. The fuller loop prompt is in his reply.",
+              "links": [
+                {
+                  "label": "Philipp Schmid's post",
+                  "url": "https://x.com/_philschmid/status/2126701934010630545"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
