@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets"
+import photo from "../assets/images/about-photo.jpg"
 import Github from "../assets/svg/github.svg"
 import LinkedIn from "../assets/svg/linkedin.svg"
 import X from "../assets/svg/x.svg"
@@ -24,7 +26,20 @@ const jsonLd = {
 
 <Layout title="About" description={site.description} jsonLd={jsonLd}>
   <section class="about">
-    {/* TODO: a photo of me goes here. */}
+    {/* Drawn at 120px (96px on phones). Astro makes a WebP at 1x, 2x and 3x, so it
+        stays sharp on an iPhone; layout="none" because the site's default layout
+        stops at 2x. Eager: it's at the top of the page, so lazy loading would only
+        delay it. */}
+    <Image
+      class="about-photo"
+      src={photo}
+      alt={`Photo of ${site.author.name}`}
+      width={120}
+      height={120}
+      layout="none"
+      densities={[1, 2, 3]}
+      loading="eager"
+    />
     <div>
       <h1 class="about-title">Hi, I'm {site.author.name}.</h1>
       <p class="about-lede">{site.description}.</p>

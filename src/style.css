@@ -385,9 +385,34 @@ a:focus {
   background: var(--color-accent);
 }
 
-/* About page: the greeting, the tagline and links (a photo is planned above them) */
+/* About page: a photo beside the greeting, the tagline and links */
 .about {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-6);
   margin-top: var(--spacing-2);
+}
+
+/* A rounded square like the app icons on Products. A circle would clip the hair. */
+.about-photo {
+  flex: none;
+  width: 120px;
+  height: 120px;
+  border-radius: 22.5%;
+  object-fit: cover;
+}
+
+/* Phones: the photo sits above the greeting */
+@media (max-width: 700px) {
+  .about {
+    flex-direction: column;
+    gap: var(--spacing-5);
+  }
+
+  .about-photo {
+    width: 96px;
+    height: 96px;
+  }
 }
 
 .about-title {
