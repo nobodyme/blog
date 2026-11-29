@@ -12,9 +12,12 @@ interface Props {
   day: Day
   older?: Day
   newer?: Day
+  /** Two or more days back from the newest: offer a way straight back to it */
+  showToday?: boolean
 }
 
-const { day, older, newer } = Astro.props
+const { day, older, newer, showToday = false } = Astro.props
+const todayUrl = url("daily/")
 const pad = (n: number) => String(n).padStart(2, "0")
 const items = entries(day)
 const sections = day.sections.map(section => ({
@@ -43,7 +46,18 @@ const dayLink = (dir: "prev" | "next") => {
       <button type="button" data-view-set="list" aria-pressed="true">List</button>
       <button type="button" data-view-set="cards" aria-pressed="false">Cards</button>
     </div>
-    <Fragment set:html={dayLink("next")} />
+    {
+      showToday ? (
+        <span class="daily-nav-end">
+          <Fragment set:html={dayLink("next")} />
+          <a class="daily-daylink daily-today" href={todayUrl} title="Back to today (T)" aria-keyshortcuts="t">
+            <span class="daily-daylink-text">Today</span>
+          </a>
+        </span>
+      ) : (
+        <Fragment set:html={dayLink("next")} />
+      )
+    }
   </nav>
   <script is:inline>
     // Runs as the page is read, before its first paint, so a saved Cards view
@@ -292,6 +306,16 @@ const dayLink = (dir: "prev" | "next") => {
       heading = Math.min(Math.max(from + dir, 0), posters.length - 1)
       feed.scrollTo({ top: top(heading), behavior: reduceMotion.matches ? "auto" : "smooth" })
     })
+
+    // T goes straight to today, as in Google Calendar, from any older day that offers it
+    const today = root.querySelector<HTMLAnchorElement>(".daily-today")
+    document.addEventListener("keydown", e => {
+      if (!today || e.key.toLowerCase() !== "t" || e.metaKey || e.ctrlKey || e.altKey) return
+      if ((e.target as Element).closest?.("input, textarea, [contenteditable]")) return
+      reset()
+      today.dataset.pending = ""
+      location.href = today.href
+    })
   }
 </script>
 
@@ -414,6 +438,51 @@ const dayLink = (dir: "prev" | "next") => {
 
     .daily-daylink[data-pending] .daily-daylink-text::after {
       animation: nav-loading-pulse 0.8s ease-in-out infinite alternate;
+    }
+  }
+
+  /* Back to today, on days two or more back from the newest: after the next
+     day, past a thin rule, in both views. The rule and the space either side of
+     it are inside Today's tap area, so "Wed › | Today" fits the 98px a side has
+     on a 375px phone and the switch stays centred. */
+  .daily-nav-end {
+    display: flex;
+    align-items: center;
+  }
+
+  .daily-today {
+    position: relative;
+    padding-left: 15px;
+  }
+
+  .daily-today::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    width: 1px;
+    height: 14px;
+    margin-top: -7px;
+    background: currentColor;
+    opacity: 0.3;
+  }
+
+  /* Narrower phones (360px) have 91px a side: tighten the space round the rule */
+  @media (max-width: 23rem) {
+    .daily-today {
+      padding-left: 9px;
+    }
+
+    .daily-today::before {
+      left: 4px;
+    }
+  }
+
+  /* Below 360px (320px is an iPhone SE or mini with Display Zoom) a side has too
+     little room, and Today would push the switch off centre, so it's left out */
+  @media (max-width: 22.49rem) {
+    .daily-today {
+      display: none;
     }
   }
 
