@@ -8,6 +8,7 @@
 ## Design
 
 - If we are brainstorming a design, create an artifact to show me the diff of before and after - then build it based on my suggestions
+- Before sending a design artifact, open it in the built-in browser at phone width and full width, and check every before/after frame renders
 
 ## Code
 
@@ -27,4 +28,4 @@
 - When you raise a PR that involves a design change, always include the before and after screenshot in the PR
 - Offer to raise a PR for typos you find, even when we are working on some other task
 - PRs are squash-merged, so `git branch --merged` gets it wrong. Check `gh pr view` before deleting a branch or worktree.
-- Cleanup any stale worktrees periodically
+- When a PR merges or a task ends, stop the dev/preview servers you started, and remove that worktree once `gh pr view` says merged
