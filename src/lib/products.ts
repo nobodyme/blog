@@ -8,6 +8,8 @@ export const skyslip = {
    *  then say the Mac app is coming soon instead of offering a download. */
   download: undefined as string | undefined,
   requires: "macOS 14 or later",
-  summary:
-    "Keeping up with AI shouldn't be a full-time job. SkySlip drops Daily's AI news from the top of your Mac's screen every morning, so you and your team stay up to date.",
+  /** The one line on SkySlip's card on the Products page. */
+  pitch: "Keeping up with AI shouldn't be a full-time job.",
+  /** What search engines and link previews show for SkySlip's own page. */
+  description: "SkySlip is a small Mac app that drops the day's AI news from the top of your screen every morning.",
 }

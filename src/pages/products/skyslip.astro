@@ -14,7 +14,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: skyslip.name,
-  description: skyslip.summary,
+  description: skyslip.description,
   url: new URL("products/skyslip/", site.siteUrl).href,
   applicationCategory: "NewsApplication",
   operatingSystem: skyslip.requires,
@@ -23,17 +23,17 @@ const jsonLd = {
 
 const features = [
   {
-    title: "Once a day, then out of the way",
-    text: "Every morning, when the new day of Daily is out, the notch drops down with the top story. Hide it for the day, or see the rest. If you're in a full-screen app, it waits until you're back.",
+    title: "Never in your way",
+    text: "It shows up once each morning, waits while you're in a full-screen app, and hides with one click.",
   },
   {
-    title: "Light on your Mac",
-    text: "It reads one small file, and a day that hasn't changed costs an empty reply. The last day stays readable offline. No account.",
+    title: "Nothing to set up",
+    text: "No account, no settings. It opens at login and works offline.",
   },
 ]
 ---
 
-<Layout title={skyslip.name} description={skyslip.summary} jsonLd={jsonLd}>
+<Layout title={skyslip.name} description={skyslip.description} jsonLd={jsonLd}>
   {latestDay && <NotchDemo day={latestDay} animate />}
 
   <header class="skyslip-hero">
@@ -48,11 +48,6 @@ const features = [
       {skyslip.download ? skyslip.requires : `Mac app coming soon · ${skyslip.requires}`}
     </small>
   </header>
-
-  <section class="skyslip-why">
-    <h2>Keeping up with AI shouldn't be a full-time job.</h2>
-    <p>{skyslip.name} brings you the day's news every morning, so you can read it and get back to work.</p>
-  </section>
 
   <ul class="skyslip-features">
     {
@@ -100,37 +95,15 @@ const features = [
     font-size: var(--fontSize-0);
   }
 
-  /* Why it exists, after a thin rule; the features under it say how */
-  .skyslip-why {
-    display: grid;
-    gap: var(--spacing-2);
-    margin-bottom: var(--spacing-10);
-    padding-top: var(--spacing-8);
-    border-top: 1px solid var(--color-accent);
-  }
-
-  .skyslip-why h2 {
-    margin: 0;
-    font-size: var(--fontSize-4);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-
-  .skyslip-why p {
-    max-width: 34rem;
-    margin: 0;
-    color: var(--color-text-muted);
-    text-wrap: balance;
-  }
-
+  /* Centred like the hero above, so the page reads down one column */
   .skyslip-features {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: var(--spacing-6) var(--spacing-8);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--spacing-6) var(--spacing-10);
     margin: 0;
     padding: 0;
     list-style: none;
+    text-align: center;
   }
 
   .skyslip-features li {
@@ -147,5 +120,6 @@ const features = [
     margin: 0;
     color: var(--color-text-muted);
     font-size: 0.9375rem;
+    text-wrap: balance;
   }
 </style>
