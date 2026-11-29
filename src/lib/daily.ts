@@ -74,7 +74,7 @@ export const entries = (day: Day): Entry[] =>
  * The base is from the World of AI design; Cards cycles a long section through
  * the shades.
  */
-const SECTION_COLOURS: Record<Heading, [[string, string, string, string], string]> = {
+export const SECTION_COLOURS: Record<Heading, [[string, string, string, string], string]> = {
   "Top story": [["#2C47D8", "#4C63DE", "#2339AD", "#1B2C86"], "#FFFFFF"],
   Builders: [["#F06A24", "#F59A5C", "#D9611F", "#FBBF8A"], "#1E0D03"],
   "Model launches": [["#5D2E86", "#754D98", "#4A256B", "#3A1D53"], "#FFFFFF"],
