@@ -567,6 +567,25 @@ const dayLink = (dir: "prev" | "next") => {
     font-weight: var(--fontWeight-semibold);
   }
 
+  /* List type: only the section headings and headlines are heavy. Headlines use
+     the body's system font at semibold: the heading font isn't loaded, and its
+     Helvetica fallback has no semibold on Apple devices, so 600 drew as bold.
+     Who posted and the extra links are regular weight. */
+  .daily[data-view="list"] .daily-item h3 {
+    font-family: var(--font-body);
+    font-weight: var(--fontWeight-semibold);
+    letter-spacing: -0.008em;
+  }
+
+  .daily[data-view="list"] .daily-item-src {
+    font-family: var(--font-body);
+  }
+
+  .daily[data-view="list"] .daily-item-src b,
+  .daily[data-view="list"] .daily-item-src a {
+    font-weight: var(--fontWeight-normal);
+  }
+
   /* Mouse only: on touch screens :hover sticks after a tap */
   @media (hover: hover) {
     .daily[data-view="list"] .daily-item:hover {
