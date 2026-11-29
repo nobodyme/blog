@@ -194,7 +194,13 @@ const dayLink = (dir: "prev" | "next") => {
           localStorage.setItem("daily-view", view)
         } catch {}
       }
-      if (view !== "cards") return
+      if (view !== "cards") {
+        // Cards scrolled the site header off the top. Bring it back, so the day
+        // nav sits where it does on every List page and the next day's link is
+        // under the same thumb.
+        if (!onLoad) scrollTo(0, 0)
+        return
+      }
       // Start at the item in the URL (#item-3), if there is one.
       const target = location.hash.startsWith("#item-") ? root.querySelector<HTMLElement>(location.hash) : null
       const start = () => {
