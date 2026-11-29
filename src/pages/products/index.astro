@@ -1,0 +1,171 @@
+---
+// Products: a card per app, and one for what's next.
+import ButtonLink from "../../components/ButtonLink.astro"
+import NotchDemo from "../../components/NotchDemo.astro"
+import SkySlipIcon from "../../components/SkySlipIcon.astro"
+import Layout from "../../layouts/Layout.astro"
+import { getDays } from "../../lib/daily"
+import { skyslip } from "../../lib/products"
+import { url } from "../../site.js"
+
+const [latestDay] = await getDays()
+// TODO: a subtitle for Products, still to be written. Put it here, then uncomment
+// the <p> under the heading and pass it to Layout as `description` (without one,
+// the page uses the site's description).
+// const tagline = ""
+---
+
+<Layout title="Products">
+  <header class="products-head">
+    <h1>Products</h1>
+    {/* <p>{tagline}</p> */}
+  </header>
+
+  <div class="products">
+    <article class="product">
+      {
+        latestDay && (
+          <a class="product-shot" href={skyslip.href} tabindex="-1" aria-hidden="true">
+            <NotchDemo day={latestDay} height={230} />
+          </a>
+        )
+      }
+      <div class="product-info">
+        <div class="product-name">
+          <SkySlipIcon size={44} />
+          <h2><a href={skyslip.href}>{skyslip.name}</a></h2>
+          <span class="product-tag">macOS</span>
+        </div>
+        <p>{skyslip.pitch}</p>
+        <div class="product-actions">
+          <ButtonLink href={skyslip.href}>Learn more</ButtonLink>
+          <ButtonLink href={url("daily/")} variant="secondary">Read today's Daily</ButtonLink>
+        </div>
+        {!skyslip.download && <small class="product-note">The Mac app is coming soon. Daily is on the web now.</small>}
+      </div>
+    </article>
+
+    <article class="product product-soon">
+      <div class="product-name">
+        <span class="soon-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 6" width="22" height="6"><circle cx="3" cy="3" r="2.2"></circle><circle cx="12" cy="3" r="2.2"></circle><circle cx="21" cy="3" r="2.2"></circle></svg>
+        </span>
+        <h2>Coming soon</h2>
+      </div>
+      <p>Another app is on its way. More here when it's ready.</p>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .products-head {
+    margin-bottom: var(--spacing-8);
+  }
+
+  .products-head h1 {
+    margin: 0;
+    font-size: var(--fontSize-5);
+    letter-spacing: -0.02em;
+  }
+
+  .products-head p {
+    margin: var(--spacing-1) 0 0;
+    color: var(--color-text-muted);
+  }
+
+  .products {
+    display: grid;
+    gap: var(--spacing-6);
+  }
+
+  .product {
+    display: grid;
+    gap: var(--spacing-5);
+    padding: var(--spacing-4);
+    border: 1px solid var(--color-accent);
+    border-radius: 18px;
+  }
+
+  .product-shot {
+    display: block;
+    border-radius: 14px;
+  }
+
+  .product-info {
+    display: grid;
+    gap: var(--spacing-3);
+    justify-items: start;
+    padding: 0 var(--spacing-1) var(--spacing-1);
+  }
+
+  .product-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-3);
+  }
+
+  .product h2 {
+    margin: 0;
+    font-size: var(--fontSize-3);
+    letter-spacing: -0.02em;
+  }
+
+  .product h2 a {
+    color: var(--color-heading);
+  }
+
+  .product p {
+    margin: 0;
+    color: var(--color-text-muted);
+    /* No last word alone on its own line (balance: Safari has no "pretty" before 26) */
+    text-wrap: balance;
+  }
+
+  .product-tag {
+    padding: 1px var(--spacing-2);
+    border: 1px solid var(--color-accent);
+    border-radius: 99px;
+    color: var(--color-text-lighter);
+    font-family: var(--font-heading);
+    font-size: 0.6875rem;
+    font-weight: var(--fontWeight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2) var(--spacing-3);
+    margin-top: var(--spacing-1);
+  }
+
+  .product-note {
+    color: var(--color-text-lighter);
+    font-size: var(--fontSize-0);
+  }
+
+  .product-soon {
+    gap: var(--spacing-2);
+    padding: var(--spacing-5);
+    background: var(--color-background-secondary);
+    border-color: transparent;
+  }
+
+  .product-soon h2 {
+    color: var(--color-text-light);
+  }
+
+  .soon-icon {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 22.5%;
+    display: grid;
+    place-items: center;
+    background: var(--color-background);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+    fill: var(--color-text-lighter);
+  }
+</style>

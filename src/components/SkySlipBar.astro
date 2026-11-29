@@ -1,0 +1,80 @@
+---
+// At the end of a day of Daily, in List: SkySlip, the Mac app that brings Daily
+// to the notch. At the end rather than the top, so it never stands between a
+// reader and the news. Only on a Mac, the one place the app runs: it starts
+// hidden, and the script below shows it on a Mac with a mouse or trackpad
+// (an iPad asking for the desktop site also says "Macintosh", but has touch).
+import { skyslip } from "../lib/products"
+import SkySlipIcon from "./SkySlipIcon.astro"
+---
+
+<aside class="skyslip-bar" aria-label={`${skyslip.name}, the Mac app`} hidden>
+  <SkySlipIcon size={40} />
+  <p>
+    <b>Get tomorrow's Daily in your notch</b>
+    {skyslip.name}, a small Mac app, drops the top story down from your MacBook's notch every morning.
+  </p>
+  <a href={skyslip.download ?? skyslip.href}>Get {skyslip.name}</a>
+</aside>
+<script is:inline>
+  ;(() => {
+    const bar = document.currentScript.previousElementSibling
+    if (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints === 0) bar.hidden = false
+  })()
+</script>
+
+<style>
+  .skyslip-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-3) 14px;
+    margin-top: var(--spacing-8);
+    padding: var(--spacing-3) 14px;
+    border-radius: 12px;
+    background: var(--color-background-secondary);
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  /* Cards is posters only */
+  .skyslip-bar[hidden],
+  :global(.daily[data-view="cards"]) .skyslip-bar {
+    display: none;
+  }
+
+  p {
+    flex: 1;
+    min-width: 12rem;
+    margin: 0;
+  }
+
+  b {
+    display: block;
+    color: var(--color-heading);
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-weight: var(--fontWeight-semibold);
+  }
+
+  a {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 9px;
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+    color: var(--color-heading);
+    font-family: var(--font-heading);
+    font-weight: var(--fontWeight-semibold);
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      background: var(--color-background);
+    }
+  }
+</style>

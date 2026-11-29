@@ -31,7 +31,7 @@ const jsonLd = {
       <p>No blog posts found.</p>
     ) : (
       <>
-      <h1 class="visually-hidden">Posts</h1>
+      <h1 class="visually-hidden">Blog</h1>
       {latestDay && (
         <a class="daily-bar" href={url("daily/")}>
           <span class="daily-bar-dot" aria-hidden="true"></span>
@@ -43,7 +43,7 @@ const jsonLd = {
       )}
       <div class="post-list-head">
         <span>{posts.length} posts</span>
-        <FeedLink>Posts RSS</FeedLink>
+        <FeedLink>Blog RSS</FeedLink>
       </div>
       <ol class="post-list">
         {posts.map(post => (

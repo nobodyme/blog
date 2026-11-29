@@ -1,0 +1,125 @@
+---
+// SkySlip's page. The notch at the top is drawn from the newest day of Daily.
+import ButtonLink from "../../components/ButtonLink.astro"
+import NotchDemo from "../../components/NotchDemo.astro"
+import SkySlipIcon from "../../components/SkySlipIcon.astro"
+import Layout from "../../layouts/Layout.astro"
+import { getDays } from "../../lib/daily"
+import { skyslip } from "../../lib/products"
+import { site, url } from "../../site.js"
+
+const [latestDay] = await getDays()
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: skyslip.name,
+  description: skyslip.description,
+  url: new URL("products/skyslip/", site.siteUrl).href,
+  applicationCategory: "NewsApplication",
+  operatingSystem: skyslip.requires,
+  author: { "@type": "Person", name: site.author.name, url: site.author.url },
+}
+
+const features = [
+  {
+    title: "Never in your way",
+    text: "It shows up once each morning, waits while you're in a full-screen app, and hides with one click.",
+  },
+  {
+    title: "Nothing to set up",
+    text: "No account, no settings. It opens at login and works offline.",
+  },
+]
+---
+
+<Layout title={skyslip.name} description={skyslip.description} jsonLd={jsonLd}>
+  {latestDay && <NotchDemo day={latestDay} animate />}
+
+  <header class="skyslip-hero">
+    <SkySlipIcon size={72} />
+    <h1>{skyslip.name}</h1>
+    <p class="skyslip-tagline">Your morning AI news, dropped from the top of the screen.</p>
+    <div class="skyslip-actions">
+      {skyslip.download && <ButtonLink href={skyslip.download}>Download for Mac</ButtonLink>}
+      <ButtonLink href={url("daily/")} variant={skyslip.download ? "secondary" : "primary"}>Read today's Daily</ButtonLink>
+    </div>
+    <small class="skyslip-meta">
+      {skyslip.download ? skyslip.requires : `Mac app coming soon · ${skyslip.requires}`}
+    </small>
+  </header>
+
+  <ul class="skyslip-features">
+    {
+      features.map(f => (
+        <li>
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Layout>
+
+<style>
+  .skyslip-hero {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-2);
+    margin: var(--spacing-10) 0 var(--spacing-12);
+    text-align: center;
+  }
+
+  .skyslip-hero h1 {
+    margin: var(--spacing-2) 0 0;
+    font-size: var(--fontSize-6);
+    letter-spacing: -0.03em;
+  }
+
+  .skyslip-tagline {
+    margin: 0;
+    color: var(--color-text-light);
+    font-size: var(--fontSize-2);
+  }
+
+  .skyslip-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-3);
+  }
+
+  .skyslip-meta {
+    color: var(--color-text-lighter);
+    font-size: var(--fontSize-0);
+  }
+
+  /* Centred like the hero above, so the page reads down one column */
+  .skyslip-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--spacing-6) var(--spacing-10);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+
+  .skyslip-features li {
+    margin: 0;
+  }
+
+  .skyslip-features h3 {
+    margin: 0 0 var(--spacing-1);
+    font-size: var(--fontSize-1);
+    letter-spacing: -0.01em;
+  }
+
+  .skyslip-features p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    text-wrap: balance;
+  }
+</style>

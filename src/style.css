@@ -1153,14 +1153,21 @@ footer span {
   }
 }
 
-@media (max-width: 800px) {
+/* Tablets: the wordmark and five tabs share one row from 761px up, with 40px
+   margins and 12px between tabs below 900px so they fit */
+@media (max-width: 900px) {
   .site-header {
     padding-inline: var(--spacing-10);
   }
+
+  .site-nav {
+    gap: var(--spacing-3);
+  }
 }
 
-/* Phones: the wordmark on its own row, the links and icons on the row below */
-@media (max-width: 700px) {
+/* Phones (and an iPad mini upright): the wordmark on its own row, the links and
+   icons on the row below */
+@media (max-width: 760px) {
   .site-header {
     flex-wrap: wrap;
     padding: var(--spacing-5) var(--spacing-5) var(--spacing-6);
@@ -1177,7 +1184,9 @@ footer span {
     justify-content: space-between;
     gap: var(--spacing-4);
   }
+}
 
+@media (max-width: 700px) {
   .post-list-item {
     margin-bottom: var(--spacing-8);
   }
@@ -1185,5 +1194,30 @@ footer span {
   /* 40px post titles wrapped to four lines on a phone */
   .blog-post header h1 {
     font-size: var(--fontSize-5);
+  }
+}
+
+/* Five tabs, the divider and the toggle don't fit a 375px phone at 16px apart,
+   and only just fit a 390px one. Phones let them sit 8px apart at the least
+   (space-between still spreads out what's spare) */
+@media (max-width: 420px) {
+  .site-nav {
+    gap: var(--spacing-2);
+  }
+}
+
+/* Under 360px (an SE 1st gen, or Display Zoom on a newer iPhone) that's still
+   not enough: slightly smaller tabs, and no divider */
+@media (max-width: 359px) {
+  .site-nav {
+    gap: 6px;
+  }
+
+  .site-nav a {
+    font-size: 0.9375rem;
+  }
+
+  .site-nav-divider {
+    display: none;
   }
 }

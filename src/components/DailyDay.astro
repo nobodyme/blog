@@ -7,6 +7,7 @@
 import { codeSpans, type Day, dayMonth, entries, sectionStyle, weekday, weekdayShort } from "../lib/daily"
 import { url } from "../site.js"
 import Comments from "./Comments.astro"
+import SkySlipBar from "./SkySlipBar.astro"
 
 interface Props {
   day: Day
@@ -146,6 +147,8 @@ const dayLink = (dir: "prev" | "next") => {
       ))
     }
   </div>
+
+  <SkySlipBar />
 
   <!-- Says "Copied" to screen readers when a prompt's Copy button is pressed -->
   <p class="visually-hidden" role="status" data-copy-status></p>
