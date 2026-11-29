@@ -1,4 +1,4 @@
-// RSS feed at /blog/rss.xml, matching what gatsby-plugin-feed generated:
+// RSS feed at /rss.xml, matching what gatsby-plugin-feed generated:
 // newest first, 140-character excerpt as description, full post HTML in content:encoded.
 import rss from "@astrojs/rss"
 import { experimental_AstroContainer as AstroContainer } from "astro/container"

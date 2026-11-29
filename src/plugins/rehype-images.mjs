@@ -125,7 +125,7 @@ export default function rehypeImages({ base = "/", postsDir }) {
         children: [],
       }
 
-      // Same path under /blog/ as the file under content/blog/ (subfolders included).
+      // Same path on the site as the file under content/blog/ (subfolders included).
       const assetPath = path
         .relative(postsDir, imageFile)
         .split(path.sep)

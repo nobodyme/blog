@@ -29,7 +29,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SITE_URL: https://nobodyme.github.io/blog/
+  SITE_URL: https://thecuriousengineer.dev/
 
 jobs:
   build:
@@ -58,6 +58,12 @@ jobs:
         # whose names start with "_" (that is how the site lost its CSS once).
         run: test -f dist/.nojekyll || { echo "dist/.nojekyll is missing"; exit 1; }
 
+      - name: Check the build has CNAME
+        # The deploy replaces the whole gh-pages branch, and GitHub Pages reads the
+        # custom domain from the CNAME file in it. Without the file, the next deploy
+        # quietly removes thecuriousengineer.dev from the site.
+        run: grep -qx 'thecuriousengineer.dev' dist/CNAME || { echo "dist/CNAME is missing or wrong"; exit 1; }
+
       - name: Upload site
         uses: actions/upload-artifact@v7
         with:
@@ -85,8 +91,10 @@ jobs:
           name: site
           path: dist
 
-      - name: Check .nojekyll survived the artifact
-        run: test -f dist/.nojekyll || { echo "dist/.nojekyll is missing"; exit 1; }
+      - name: Check .nojekyll and CNAME survived the artifact
+        run: |
+          test -f dist/.nojekyll || { echo "dist/.nojekyll is missing"; exit 1; }
+          grep -qx 'thecuriousengineer.dev' dist/CNAME || { echo "dist/CNAME is missing or wrong"; exit 1; }
 
       - name: Deploy
         # Pinned to a commit because this third-party action runs with write access.
@@ -112,11 +120,11 @@ jobs:
       - name: Wait for the new version and check its assets load
         run: |
           set -euo pipefail
-          origin="${SITE_URL%%/blog/*}"
+          origin="${SITE_URL%/}"
           # Every same-site asset the home page references (CSS, JS, icons, manifest).
           assets=()
           while IFS= read -r path; do assets+=("$path"); done < <(
-            grep -oE '(href|src)="/blog/[^"#?]+\.(css|js|png|svg|webp|ico|webmanifest)"' dist/index.html \
+            grep -oE '(href|src)="/[^/"#?][^"#?]*\.(css|js|png|svg|webp|ico|webmanifest)"' dist/index.html \
               | sed -E 's/^(href|src)="//; s/"$//' | sort -u)
           css=$(printf '%s\n' "${assets[@]}" | grep -m1 '\.css$') || { echo "No stylesheet found in dist/index.html"; exit 1; }
           echo "Waiting for ${SITE_URL} to reference ${css}"
@@ -132,7 +140,7 @@ jobs:
             sleep 10
           done
           failed=0
-          for path in "${assets[@]}" /blog/rss.xml; do
+          for path in "${assets[@]}" /rss.xml; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "${origin}${path}")
             echo "${code} ${path}"
             [ "$code" = 200 ] || failed=1

@@ -1,5 +1,5 @@
 // Files that sit next to posts in content/blog/ (images, audio, ...) and how they
-// are published at /blog/<path relative to content/blog>. Shared by the build
+// are published at /<path relative to content/blog>. Shared by the build
 // hook and the dev-server middleware in astro.config.mjs, and by the
 // rehype-images plugin that links to them, so all three agree on the rules.
 import fs from "node:fs"

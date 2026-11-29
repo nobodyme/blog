@@ -1,5 +1,5 @@
 {
-  "origins": ["https://nobodyme.github.io"],
+  "origins": ["https://thecuriousengineer.dev"],
   "originsRegex": [
     "http://localhost:[0-9]+"
   ]
