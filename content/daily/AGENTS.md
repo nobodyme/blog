@@ -15,12 +15,12 @@ This folder holds the daily AI news shown at `/daily/` on the blog. Each day bec
 
 A day is a list of `sections`, each a `heading` and its `items`, in the order they appear on the page.
 
-**Every item shows the same four things**, in List and in Cards: its section, the `headline` (what the post is about), the `hook` as a one-line gist, and who posted it (the @handle from its x.com link). The whole item is a link to that post. The `body` isn't shown; keep it as notes. So write a headline that says what happened in one sentence, and a hook only when one line adds why it matters.
+**Every item shows the same four things**, in List and in Cards: its section, the `headline` (what happened or shipped), the `hook` as a one-line gist, and who posted it (the @handle from its x.com link). The whole item is a link to that post. The `body` isn't shown on the site; keep it as internal notes. Write for public blog readers—not a private chat digest—and put the real takeaway in `headline` and `hook` (or `why` for prompts) so nothing important is stranded in `body`.
 
 ```json
 {
   "date": "2026-11-28",
-  "source": "Your X feed and wider X news",
+  "source": "Curated from X",
   "sections": [
     {
       "heading": "Top story",
@@ -28,8 +28,11 @@ A day is a list of `sections`, each a `heading` and its `items`, in the order th
         {
           "headline": "Riley Brown open-sourced v2, a \"GitHub for agentic video editing\".",
           "hook": "Free CLI on GitHub, and free hosting at v2.video.",
-          "body": "It saves every version of a video with the prompts, files and comments behind it. ...",
-          "links": [{ "label": "Riley Brown's post", "url": "https://x.com/rileybrown/status/2126431351914233943" }]
+          "body": "It saves every version of a video with the prompts, files and comments behind it. 1.3k likes, 2.0k bookmarks.",
+          "links": [
+            { "label": "Riley Brown's post", "url": "https://x.com/rileybrown/status/2126431351914233943" },
+            { "label": "v2.video", "url": "https://v2.video" }
+          ]
         }
       ]
     },
@@ -37,8 +40,8 @@ A day is a list of `sections`, each a `heading` and its `items`, in the order th
       "heading": "Builders",
       "items": [
         {
-          "headline": "Emil Kowalski posted `/interaction-details`.",
-          "body": "It's a video that looks like a new skill or command for interface polish. ...",
+          "headline": "Emil Kowalski previewed `/interaction-details`, a new skill for interface polish.",
+          "body": "Short demo video; haven't watched in full. 1.1k likes, 799 bookmarks.",
           "links": [{ "label": "Emil Kowalski's post", "url": "https://x.com/emilkowalski/status/2126363152254443942" }]
         }
       ]
@@ -50,7 +53,7 @@ A day is a list of `sections`, each a `heading` and its `items`, in the order th
           "author": "Mar de Haym",
           "likes": 402,
           "prompt": "Which mid-market companies get more valuable as AI gets cheaper?",
-          "why": "He says Claude's answer was \"mostly spot on\". 744 bookmarks.",
+          "why": "A sharp way to spot businesses that gain leverage as AI costs fall.",
           "links": [{ "label": "Mar de Haym's post", "url": "https://x.com/mardehaym/status/2126319136196469097" }]
         }
       ]
@@ -59,7 +62,7 @@ A day is a list of `sections`, each a `heading` and its `items`, in the order th
 }
 ```
 
-`2026-11.json` has two complete real days to copy from.
+Check the most recent day in the latest `YYYY-MM.json` file for a full real example.
 
 ### Sections
 
@@ -80,25 +83,31 @@ Every item, stories and prompts alike, needs at least one x.com post link (`http
 
 ### Fields
 
+On the day object: `date` (`YYYY-MM-DD`, required), `source` (optional—use `"Curated from X"`, never `"Your X feed..."`), and `sections` (required).
+
 A story (every section except `Prompts of the day`):
 
 | Field | Required | What it is |
 |---|---|---|
-| `headline` | yes | One sentence saying what happened. The item's title; the first story's headline is also the page's description in search and link previews. |
-| `hook` | no | One short line on why it matters, shown as the gist (in the list it runs on after the headline, in full, so keep it short). Leave it out when the headline says enough. |
-| `body` | no | A few sentences of detail, kept as notes. Not shown. |
-| `links` | yes | Sources, each `{ "label", "url" }`. The first x.com post is the one the item opens; the rest show after the @handle, so write labels like "Simon's post", not "link". |
+| `headline` | yes | One complete, standalone sentence saying what happened or shipped. The item's title; the first story's headline is also the page's description in search and link previews. Never a vague teaser (`"X on Y"`) or fragment. |
+| `hook` | no | One short line adding the payoff, method or catch that would otherwise be hidden in `body`. In List view it runs inline right after `headline`, so keep it short and never repeat or rephrase `headline`. Leave it out only when `headline` carries the full takeaway. |
+| `body` | no | A few sentences of detail, context and like/bookmark counts, kept as internal notes. Not shown on the site. |
+| `links` | yes | Sources, each `{ "label", "url" }`. The first x.com post is what the item opens; extra links show after the `@handle` as standalone links (`Label ↗`), so use clean capitalised labels like `"The write-up"`, `"GitHub repo"`, or `"Simon's post"`—not `"link"` or lowercase fragments meant to follow `"Read more at"`. |
 
-A prompt (in `Prompts of the day`): `author`, `prompt` and `links` (with the x.com post the prompt came from) are required; optionally `name`, `credit`, `likes` (a number), `setup` (when to use it) and `why`. The `prompt` is shown in quotes as the title and `why` as the gist; the other fields are kept as notes.
+A prompt (in `Prompts of the day`): `author`, `prompt` and `links` (with the x.com post the prompt came from) are required; optionally `name`, `credit`, `likes` (a number), `setup` (when to use it) and `why`. The `prompt` is shown in quotes as the title and `why` as the gist; the other fields are kept as notes. Write `why` as one plain-English sentence on what the prompt is good for—never just a bookmark count or meta-commentary like `"presented as prompt of the day"`.
 
 Only these fields are allowed. Anything else, such as the old `tag` or `subitems`, fails the build: split a group of small stories into separate items instead.
 
 ### Writing rules
 
 - Plain text only. No Markdown or HTML: `*bold*` and `<b>` show up literally. The one exception is backticks for code: `` `presentation=auto` `` renders as code.
+- Use British English (`rumour`, `optimise`, `summarised`, `labelled`).
+- Write for public blog readers, not a private chat digest: never write `"Your X feed"`, `"The digest noted..."`, or personal timezones like `IST`.
+- Every item must stand on its own (Cards view shows one item per screen): never open a headline with `"In a second post..."` or `"In a follow-up..."`.
+- Use people's normal spaced names consistently in headlines (e.g. `Matt Workman`, `Kun Chen`, `Poteto`), not raw `@handles`, spaceless usernames (`mattworkman`, `AmirMušić`), or parenthetical handles (`Name (handle):`)—the page already shows `@handle` next to every item.
+- Keep like and bookmark counts in `body` notes (or `likes` on prompts), never in `headline`, `hook` or `why`.
 - Every `url` must start with `https://`.
-- Say what's a rumour or unconfirmed, and say when you haven't checked something yourself.
-- Keep like and bookmark counts in the text when they show why something matters (“2.5k likes, about 9.1k bookmarks”).
+- Say what's a rumour, self-reported, or unconfirmed—and put short caveats like `(rumour)` or `(unverified)` in `headline` or `hook` so readers actually see them, not only in `body`.
 
 ## Check before committing
 
