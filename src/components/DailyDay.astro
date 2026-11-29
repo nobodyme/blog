@@ -721,7 +721,9 @@ const dayLink = (dir: "prev" | "next") => {
 
   .daily[data-view="cards"] .daily-item {
     --tone: var(--c);
-    grid-template-rows: auto 1fr auto;
+    /* The section and count at the top, then the headline, gist and who posted
+       it as one block, centred between two equal empty rows */
+    grid-template-rows: auto 1fr auto auto 1fr;
     gap: var(--spacing-4);
     height: 100%;
     margin: 0;
@@ -770,7 +772,7 @@ const dayLink = (dir: "prev" | "next") => {
 
   /* Not positioned, so the headline's stretched link covers the whole poster */
   .daily[data-view="cards"] .daily-item-main {
-    align-content: center;
+    grid-row: 3;
     gap: var(--spacing-3);
   }
 
@@ -798,7 +800,9 @@ const dayLink = (dir: "prev" | "next") => {
     opacity: 0.92;
   }
 
+  /* Right under the gist, a row gap (16px) below it */
   .daily[data-view="cards"] .daily-item-src {
+    grid-row: 4;
     position: relative;
     z-index: 1;
     color: inherit;
