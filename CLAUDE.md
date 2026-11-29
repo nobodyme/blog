@@ -9,6 +9,7 @@
 
 - If we are brainstorming a design, create an artifact to show me the diff of before and after - then build it based on my suggestions
 - Before sending a design artifact, open it in the built-in browser at phone width and full width, and check every before/after frame renders
+- In design artifacts, mockups should look like the real site. Don't leave change markers (dashed outlines, highlights, strike-throughs) on all the time; put them behind a "Highlight changes" toggle that is off by default.
 
 ## Code
 
