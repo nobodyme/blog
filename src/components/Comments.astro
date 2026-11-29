@@ -1,13 +1,25 @@
 ---
-// Giscus comments, mapped to GitHub Discussions by page pathname (unchanged).
+// Giscus comments, kept in GitHub Discussions. A post's thread is found by the
+// page's pathname, so each post has its own. Pass `term` to tie a page to one
+// fixed thread instead, whatever its URL: every Daily page shares "Feedback on
+// Daily". Strict matching finds that thread by a hash of the term, so a
+// discussion whose title only contains the term can't be picked by mistake.
+interface Props {
+  heading?: string
+  term?: string
+}
+
+const { heading = "Comments", term } = Astro.props
 ---
 
-<div class="comment-container">
-  <h4>Comments</h4>
+<div class="comment-container" data-term={term}>
+  <h4>{heading}</h4>
   <p>
-    Want to share feedback, or discuss further ideas? Feel free to leave a comment here! This comment thread directly
-    maps to a <a href="https://github.com/nobodyme/blog/discussions/categories/post-comments">discussion on GitHub</a>,
-    so you can also comment there if you prefer.
+    <slot>
+      Want to share feedback, or discuss further ideas? Feel free to leave a comment here! This comment thread directly
+      maps to a <a href="https://github.com/nobodyme/blog/discussions/categories/post-comments">discussion on GitHub</a>,
+      so you can also comment there if you prefer.
+    </slot>
   </p>
   <div class="giscus"></div>
 </div>
@@ -16,27 +28,53 @@
   // page is showing: the header toggle's saved choice, or the system theme. The toggle
   // updates it later with a postMessage.
   ;(function () {
-    var picked = document.documentElement.dataset.theme
-    var s = document.createElement("script")
-    var attrs = {
-      src: "https://giscus.app/client.js",
-      id: "giscus-script",
-      "data-repo": "nobodyme/blog",
-      "data-repo-id": "MDEwOlJlcG9zaXRvcnkzNjU3NTQxMTI=",
-      "data-category-id": "DIC_kwDOFcz3AM4CA8kh",
-      "data-mapping": "pathname",
-      "data-theme": picked === "light" || picked === "dark" ? picked : "preferred_color_scheme",
-      "data-reactions-enabled": "1",
-      "data-emit-metadata": "0",
-      "data-input-position": "top",
-      "data-lang": "en",
-      // The comments iframe loads only when it's scrolled near, not with the page.
-      "data-loading": "lazy",
-      crossorigin: "anonymous",
+    var box = document.currentScript.previousElementSibling
+    var here = document.currentScript
+    var term = box.dataset.term
+
+    function load() {
+      var picked = document.documentElement.dataset.theme
+      var s = document.createElement("script")
+      var attrs = {
+        src: "https://giscus.app/client.js",
+        id: "giscus-script",
+        "data-repo": "nobodyme/blog",
+        "data-repo-id": "MDEwOlJlcG9zaXRvcnkzNjU3NTQxMTI=",
+        "data-category-id": "DIC_kwDOFcz3AM4CA8kh",
+        "data-mapping": term ? "specific" : "pathname",
+        "data-theme": picked === "light" || picked === "dark" ? picked : "preferred_color_scheme",
+        "data-reactions-enabled": "1",
+        "data-emit-metadata": "0",
+        "data-input-position": "top",
+        "data-lang": "en",
+        // The comments iframe loads only when it's scrolled near, not with the page.
+        "data-loading": "lazy",
+        crossorigin: "anonymous",
+      }
+      if (term) {
+        attrs["data-term"] = term
+        attrs["data-strict"] = "1"
+      }
+      for (var k in attrs) s.setAttribute(k, attrs[k])
+      s.async = true
+      here.after(s)
     }
-    for (var k in attrs) s.setAttribute(k, attrs[k])
-    s.async = true
-    document.currentScript.after(s)
+
+    // Giscus's own script waits too, until the reader is a screen or so away, so a
+    // visit that never scrolls down never fetches it. A box that's hidden (Daily's
+    // Cards view) never comes near, so it loads only once it's shown.
+    if (!("IntersectionObserver" in window)) load()
+    else {
+      var seen = new IntersectionObserver(
+        function (entries) {
+          if (!entries[0].isIntersecting) return
+          seen.disconnect()
+          load()
+        },
+        { rootMargin: "100% 0px" },
+      )
+      seen.observe(box)
+    }
 
     // A theme toggled before the lazy iframe loaded never reached it, so send the
     // current theme once giscus first talks to the page (its first height update).
