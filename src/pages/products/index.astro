@@ -9,13 +9,16 @@ import { skyslip } from "../../lib/products"
 import { url } from "../../site.js"
 
 const [latestDay] = await getDays()
-const tagline = "Mac apps that help you and your team keep up with AI, and work well with it."
+// TODO: a subtitle for Products, still to be written. Put it here, then uncomment
+// the <p> under the heading and pass it to Layout as `description` (without one,
+// the page uses the site's description).
+// const tagline = ""
 ---
 
-<Layout title="Products" description={tagline}>
+<Layout title="Products">
   <header class="products-head">
     <h1>Products</h1>
-    <p>{tagline}</p>
+    {/* <p>{tagline}</p> */}
   </header>
 
   <div class="products">

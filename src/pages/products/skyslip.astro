@@ -24,7 +24,7 @@ const jsonLd = {
 const features = [
   {
     title: "Once a day, then out of the way",
-    text: "When a new day of Daily is out, the notch drops down with the top story. Hide it for the day, or see the rest. If you're in a full-screen app, it waits until you're back.",
+    text: "Every morning, when the new day of Daily is out, the notch drops down with the top story. Hide it for the day, or see the rest. If you're in a full-screen app, it waits until you're back.",
   },
   {
     title: "Glance, or pull it down",
@@ -47,7 +47,11 @@ const features = [
   <header class="skyslip-hero">
     <SkySlipIcon size={72} />
     <h1>{skyslip.name}</h1>
-    <p class="skyslip-tagline">Daily's AI news, in your MacBook's notch.</p>
+    <p class="skyslip-tagline">Your morning AI news, dropped from the top of the screen.</p>
+    <p class="skyslip-lede">
+      Keeping up with AI shouldn't be a full-time job. {skyslip.name} brings you the day's news every morning, so you
+      can read it and get back to work.
+    </p>
     <div class="skyslip-actions">
       {skyslip.download && <ButtonLink href={skyslip.download}>Download for Mac</ButtonLink>}
       <ButtonLink href={url("daily/")} variant={skyslip.download ? "secondary" : "primary"}>Read today's Daily</ButtonLink>
@@ -88,6 +92,13 @@ const features = [
     margin: 0;
     color: var(--color-text-light);
     font-size: var(--fontSize-2);
+  }
+
+  .skyslip-lede {
+    max-width: 30rem;
+    margin: var(--spacing-1) 0 0;
+    color: var(--color-text-muted);
+    text-wrap: balance;
   }
 
   .skyslip-actions {

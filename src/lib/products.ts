@@ -9,5 +9,5 @@ export const skyslip = {
   download: undefined as string | undefined,
   requires: "macOS 14 or later",
   summary:
-    "Daily's AI news in your MacBook's notch, so you and everyone on your team stay up to date. Once a day it drops down with the top story; click it for the rest.",
+    "Keeping up with AI shouldn't be a full-time job. SkySlip drops Daily's AI news from the top of your Mac's screen every morning, so you and your team stay up to date.",
 }
