@@ -139,16 +139,28 @@ const dayLink = (dir: "prev" | "next") => {
   </Comments>
 </article>
 <script is:inline>
-  // In Cards, scroll the day nav to the top as soon as the feed is in the page,
-  // rather than after everything has loaded, so the site header above it doesn't
-  // flash by. The script below corrects it once the page has loaded.
+  // Runs as soon as the feed is in the page, rather than after everything has
+  // loaded, so the site header above the day nav doesn't flash by.
   ;(() => {
     const root = document.currentScript.previousElementSibling
-    if (root.dataset.view !== "cards") return
     const nav = root.querySelector(".daily-nav")
-    // On phones the first poster is behind the nav: take its colours now, not at load
-    nav.setAttribute("style", root.querySelector(".daily-section").getAttribute("style"))
-    scrollTo(0, nav.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(nav).scrollMarginTop))
+    // Where the day nav was on screen on the day this page was opened from
+    let from = null
+    try {
+      from = JSON.parse(sessionStorage.getItem("daily-nav-top"))
+      sessionStorage.removeItem("daily-nav-top")
+    } catch {}
+    if (root.dataset.view === "cards") {
+      // Cards: the day nav at the top. The script below corrects it once the page has loaded.
+      // On phones the first poster is behind the nav: take its colours now, not at load
+      nav.setAttribute("style", root.querySelector(".daily-section").getAttribute("style"))
+      scrollTo(0, nav.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(nav).scrollMarginTop))
+    } else if (from?.path === location.pathname) {
+      // List, opened from a day link: the day nav where it was on that day's
+      // screen (at the top if Cards or a scroll had put it there), so the
+      // next tap on a day lands on it too
+      scrollTo(0, Math.max(0, nav.getBoundingClientRect().top + scrollY - from.top))
+    }
   })()
 </script>
 
@@ -201,20 +213,22 @@ const dayLink = (dir: "prev" | "next") => {
     phone.addEventListener("change", tint)
 
     const setView = (view: string, onLoad = false) => {
+      // Switching swaps every post's background at once (its poster colour in
+      // Cards, none in List). The List's hover fade would animate that too, and
+      // each post would keep a fading dark tint for a moment. So transitions are
+      // off while the new view's styles are worked out (the offsetWidth read),
+      // and the switch is a clean cut.
+      root.dataset.switching = ""
       root.dataset.view = view
+      void root.offsetWidth
+      delete root.dataset.switching
       views.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.viewSet === view)))
       if (!onLoad) {
         try {
           localStorage.setItem("daily-view", view)
         } catch {}
       }
-      if (view !== "cards") {
-        // Cards scrolled the site header off the top. Bring it back, so the day
-        // nav sits where it does on every List page and the next day's link is
-        // under the same thumb.
-        if (!onLoad) scrollTo(0, 0)
-        return
-      }
+      if (view !== "cards") return
       // Start at the item in the URL (#item-3), if there is one.
       const target = location.hash.startsWith("#item-") ? root.querySelector<HTMLElement>(location.hash) : null
       const start = () => {
@@ -255,10 +269,19 @@ const dayLink = (dir: "prev" | "next") => {
       const link = nav.querySelector("[data-pending]")
       if (link && !link.contains(document.elementFromPoint(e.clientX, e.clientY))) reset()
     })
-    // Keyboard (Enter) clicks come without a press.
     nav.addEventListener("click", e => {
       const link = e.defaultPrevented ? null : dayLink(e)
-      if (link) link.dataset.pending = ""
+      if (!link) return
+      // Keyboard (Enter) clicks come without a press.
+      link.dataset.pending = ""
+      // The next day opens with its nav where this one is on screen (the script
+      // under the article reads this), so the next tap lands on it too.
+      try {
+        sessionStorage.setItem(
+          "daily-nav-top",
+          JSON.stringify({ path: new URL(link.href).pathname, top: nav.getBoundingClientRect().top })
+        )
+      } catch {}
     })
     // Going Back can bring this page back from the bfcache mid-switch: undo it.
     addEventListener("pageshow", e => {
@@ -589,6 +612,11 @@ const dayLink = (dir: "prev" | "next") => {
     transition:
       background-color 0.15s ease,
       transform 160ms var(--ease-out);
+  }
+
+  /* For the moment of a List / Cards switch (see setView) */
+  .daily[data-switching] .daily-item {
+    transition: none;
   }
 
   .daily-item-meta,
