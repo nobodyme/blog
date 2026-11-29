@@ -1088,6 +1088,22 @@
               ]
             }
           ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "A paint maker founded in 1946 replaced its agencies with a \"software factory\".",
+              "hook": "One developer built it, and the business loves it.",
+              "body": "Gergely Orosz wrote about it. The factory was built by Joshua Warren (548 likes, 633 bookmarks).",
+              "links": [
+                {
+                  "label": "Gergely's post",
+                  "url": "https://x.com/GergelyOrosz/status/2125846489662369851"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
