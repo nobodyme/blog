@@ -69,6 +69,8 @@ const dayLink = (dir: "prev" | "next") => {
         view = localStorage.getItem("daily-view") || "list"
       } catch {}
       root.querySelector(".daily-views").hidden = false
+      // The prompts' Copy buttons need script too; CSS shows them once this is set
+      root.dataset.js = ""
       if (view !== "cards") return
       root.dataset.view = "cards"
       root.querySelectorAll("[data-view-set]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.viewSet === "cards")))
@@ -96,9 +98,13 @@ const dayLink = (dir: "prev" | "next") => {
               <div class="daily-item-main">
                 <h3>
                   <a class="daily-item-link" href={item.url} target="_blank" rel="noopener noreferrer">
-                    {item.kind === "prompt" && "“"}
-                    {codeSpans(item.title).map(part => (part.code ? <code>{part.text}</code> : part.text))}
-                    {item.kind === "prompt" && "”"}
+                    {item.kind === "prompt" ? (
+                      <>
+                        “<span data-prompt>{codeSpans(item.title).map(part => (part.code ? <code>{part.text}</code> : part.text))}</span>”
+                      </>
+                    ) : (
+                      codeSpans(item.title).map(part => (part.code ? <code>{part.text}</code> : part.text))
+                    )}
                   </a>
                 </h3>
                 {item.gist && (
@@ -119,6 +125,17 @@ const dayLink = (dir: "prev" | "next") => {
                     </a>
                   </>
                 ))}
+                {item.kind === "prompt" && (
+                  <>
+                    <span class="daily-item-sep daily-copy-sep" aria-hidden="true">
+                      ·
+                    </span>
+                    <button type="button" class="daily-copy" aria-label="Copy prompt" title="Copy prompt">
+                      <span class="daily-copy-icon" aria-hidden="true" />
+                      <span class="daily-copy-label">Copy prompt</span>
+                    </button>
+                  </>
+                )}
               </p>
               <span class="daily-item-num" aria-hidden="true">
                 {pad(k + 1)}
@@ -129,6 +146,9 @@ const dayLink = (dir: "prev" | "next") => {
       ))
     }
   </div>
+
+  <!-- Says "Copied" to screen readers when a prompt's Copy button is pressed -->
+  <p class="visually-hidden" role="status" data-copy-status></p>
 
   {day.source && <p class="daily-source">Source: {day.source}</p>}
 
@@ -328,6 +348,42 @@ const dayLink = (dir: "prev" | "next") => {
       }
       heading = Math.min(Math.max(from + dir, 0), posters.length - 1)
       feed.scrollTo({ top: top(heading), behavior: reduceMotion.matches ? "auto" : "smooth" })
+    })
+
+    // Copy a prompt: its exact text, without the quotes the page draws round it.
+    // writeText is called inside the tap, as iOS Safari requires. If the
+    // clipboard is refused (some in-app browsers), the prompt is selected
+    // instead, so the system's Copy is one tap away. The button says Copied (or
+    // shows a tick, in Cards) for 2 seconds.
+    const status = root.querySelector<HTMLElement>("[data-copy-status]")!
+    const copied = new WeakMap<HTMLButtonElement, number>()
+    feed.addEventListener("click", e => {
+      const button = (e.target as Element).closest<HTMLButtonElement>(".daily-copy")
+      if (!button) return
+      const prompt = button.closest(".daily-item")!.querySelector<HTMLElement>("[data-prompt]")!
+      const done = () => {
+        const label = button.querySelector(".daily-copy-label")!
+        clearTimeout(copied.get(button))
+        button.dataset.copied = ""
+        button.setAttribute("aria-label", "Copied")
+        label.textContent = "Copied"
+        status.textContent = "Copied"
+        copied.set(
+          button,
+          setTimeout(() => {
+            delete button.dataset.copied
+            button.setAttribute("aria-label", "Copy prompt")
+            label.textContent = "Copy prompt"
+            status.textContent = ""
+          }, 2000)
+        )
+      }
+      const select = () => getSelection()?.selectAllChildren(prompt)
+      try {
+        navigator.clipboard.writeText(prompt.textContent!).then(done, select)
+      } catch {
+        select()
+      }
     })
 
     // T goes straight to today, as in Google Calendar, from any older day that offers it
@@ -696,6 +752,63 @@ const dayLink = (dir: "prev" | "next") => {
     font-weight: var(--fontWeight-semibold);
   }
 
+  /* A prompt's Copy button: the copy icon, then "Copy prompt" (List only). It
+     needs script, so it shows once the inline script has run. It sits above the
+     stretched link, so a tap on it never opens the post. */
+  .daily-copy,
+  .daily-copy-sep {
+    display: none;
+  }
+
+  .daily[data-js] .daily-copy {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    /* The label sits on the line's baseline, beside the handle; the icon is centred on it */
+    align-items: baseline;
+    gap: var(--spacing-1);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .daily[data-js] .daily-copy-sep {
+    display: inline;
+  }
+
+  .daily-copy:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* An invisible tap area makes it 44px tall (Apple's minimum) without moving anything */
+  .daily-copy::before {
+    content: "";
+    position: absolute;
+    inset: -12px -8px;
+  }
+
+  /* The icons are drawn once here, in the text colour, rather than repeated in every prompt's HTML */
+  .daily-copy-icon {
+    width: 1em;
+    height: 1em;
+    flex: none;
+    align-self: center;
+    background: currentColor;
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E");
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+  }
+
+  .daily-copy[data-copied] .daily-copy-icon {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  }
+
   /* The List: each post starts with a bullet in its section's colour, then its
      headline, gist and who posted run on as one paragraph. Posts are 32px
      apart, so each has a clear start and end. */
@@ -764,6 +877,15 @@ const dayLink = (dir: "prev" | "next") => {
     text-underline-offset: 3px;
   }
 
+  /* Mouse only, or "Copied" stays underlined after a tap */
+  @media (hover: hover) {
+    .daily[data-view="list"] .daily-copy:hover {
+      color: var(--color-text-light);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
   /* Spacing sits on the dot, so a link that wraps starts flush on its new line */
   .daily[data-view="list"] .daily-item-sep {
     margin: 0 6px;
@@ -776,8 +898,9 @@ const dayLink = (dir: "prev" | "next") => {
     }
   }
 
-  /* Press feedback, the only feedback a touch screen gets */
-  .daily[data-view="list"] .daily-item:active {
+  /* Press feedback, the only feedback a touch screen gets. Not for a press on
+     Copy, which doesn't open the post. */
+  .daily[data-view="list"] .daily-item:active:not(:has(.daily-copy:active)) {
     transform: scale(0.98);
   }
 
@@ -933,6 +1056,29 @@ const dayLink = (dir: "prev" | "next") => {
     position: absolute;
     z-index: -1;
     inset: -12px -8px;
+  }
+
+  /* Copy, on a poster: just the icon, at the right end of the who-posted row.
+     Its 44px square tap area overhangs the row (negative margins), so the row
+     keeps its height and the icon lines up with the text's right edge. The
+     label stays for screen readers through aria-label. */
+  .daily[data-view="cards"] .daily-copy-label,
+  .daily[data-view="cards"] .daily-copy-sep {
+    display: none;
+  }
+
+  .daily[data-js][data-view="cards"] .daily-copy {
+    z-index: auto;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: -12px -13px -12px auto;
+    font-size: 1.125rem;
+    opacity: 0.92;
+  }
+
+  .daily[data-view="cards"] .daily-copy::before {
+    content: none;
   }
 
   /* A big faint number for the item's place in its section */

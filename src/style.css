@@ -433,7 +433,7 @@ a:focus {
   fill: currentColor;
 }
 
-/* Visible to screen readers only (the home page's heading) */
+/* Visible to screen readers only (the home page's heading, Daily's "Copied") */
 .visually-hidden {
   position: absolute;
   width: 1px;
