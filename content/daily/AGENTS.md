@@ -74,7 +74,7 @@ Use these headings, in this order, and leave out any section with nothing in it.
 | `Builders` | What people built or shared: projects, skills, techniques. |
 | `Model launches` | New models, or rumours about them (say which). |
 | `Product launches` | New releases and features of tools and apps. |
-| `Business` | Companies, funding, the industry. |
+| `Business` | Product opportunities, market gaps, incumbent disruption, and AI-native engineering playbooks (not funding rounds or IPOs). |
 | `Prompts of the day` | Prompts worth copying, only from respected builders. Leave the section out on days with none. |
 
 A day needs at least one story outside `Prompts of the day`.

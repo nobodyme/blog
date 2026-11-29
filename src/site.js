@@ -8,13 +8,13 @@ export const site = {
   },
   description:
     "Engineer, architect, and habitual tinkerer building highly performant systems then turning the scars into posts",
-  siteUrl: "https://nobodyme.github.io/blog/",
+  siteUrl: "https://thecuriousengineer.dev/",
   social: {
     twitter: "_nobodyme_",
   },
   gtagId: "G-RTEDBEVJXZ",
 }
 
-/** Prefix an internal path with the site base ("/blog/"). */
+/** Prefix an internal path with the site base (BASE_URL). */
 export const url = (p = "") =>
   `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${p.replace(/^\//, "")}`
