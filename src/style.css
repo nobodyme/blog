@@ -385,37 +385,54 @@ a:focus {
   background: var(--color-accent);
 }
 
-/* About page: a photo beside the greeting, the tagline and links */
+/* About page: a photo beside the greeting, with the tagline and links under it.
+   Wide screens: the photo runs down the left of all the text. */
 .about {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--spacing-6);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "photo title"
+    "photo body";
+  column-gap: var(--spacing-6);
+  align-items: start;
   margin-top: var(--spacing-2);
 }
 
 /* A rounded square like the app icons on Products. A circle would clip the hair. */
 .about-photo {
-  flex: none;
+  grid-area: photo;
   width: 120px;
   height: 120px;
   border-radius: 22.5%;
   object-fit: cover;
 }
 
-/* Phones: the photo sits above the greeting */
+.about-body {
+  grid-area: body;
+}
+
+/* Phones: the photo stays beside the greeting, and the rest takes the full width */
 @media (max-width: 700px) {
   .about {
-    flex-direction: column;
-    gap: var(--spacing-5);
+    grid-template-areas:
+      "photo title"
+      "body body";
+    gap: var(--spacing-4);
+    align-items: center;
   }
 
   .about-photo {
-    width: 96px;
-    height: 96px;
+    width: 80px;
+    height: 80px;
+  }
+
+  .about .about-title {
+    margin-bottom: 0;
   }
 }
 
 .about-title {
+  grid-area: title;
   margin: 0 0 var(--spacing-4);
   font-size: clamp(2.5rem, 9vw, 3.5rem);
   font-weight: var(--fontWeight-black);
