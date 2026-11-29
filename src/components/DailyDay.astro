@@ -44,6 +44,21 @@ const dayLink = (dir: "prev" | "next") => {
     </div>
     <Fragment set:html={dayLink("next")} />
   </nav>
+  <script is:inline>
+    // Runs as the page is read, before its first paint, so a saved Cards view
+    // starts as Cards instead of flashing the List first.
+    ;(() => {
+      const root = document.currentScript.parentElement
+      let view = "list"
+      try {
+        view = localStorage.getItem("daily-view") || "list"
+      } catch {}
+      root.querySelector(".daily-views").hidden = false
+      if (view !== "cards") return
+      root.dataset.view = "cards"
+      root.querySelectorAll("[data-view-set]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.viewSet === "cards")))
+    })()
+  </script>
 
   <header class="daily-head">
     <span class="daily-kicker">Daily · AI news</span>
@@ -107,6 +122,17 @@ const dayLink = (dir: "prev" | "next") => {
 
   {day.source && <p class="daily-source">Source: {day.source}</p>}
 </article>
+<script is:inline>
+  // In Cards, scroll the day nav to the top as soon as the feed is in the page,
+  // rather than after everything has loaded, so the site header above it doesn't
+  // flash by. The script below corrects it once the page has loaded.
+  ;(() => {
+    const root = document.currentScript.previousElementSibling
+    if (root.dataset.view !== "cards") return
+    const nav = root.querySelector(".daily-nav")
+    scrollTo(0, nav.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(nav).scrollMarginTop))
+  })()
+</script>
 
 <script>
   // List / Cards switch, remembered between visits. Cards pins the day nav to the
@@ -148,17 +174,13 @@ const dayLink = (dir: "prev" | "next") => {
       else addEventListener("load", () => setTimeout(start), { once: true })
     }
 
-    views.hidden = false
     views.addEventListener("click", e => {
       const view = (e.target as Element).closest<HTMLButtonElement>("[data-view-set]")?.dataset.viewSet
       if (view) setView(view)
     })
 
-    let saved = "list"
-    try {
-      saved = localStorage.getItem("daily-view") ?? "list"
-    } catch {}
-    if (saved === "cards") setView("cards", true)
+    // The inline script under the nav has already set the saved view.
+    if (root.dataset.view === "cards") setView("cards", true)
 
     // Keyboard: ↓ → J for the next poster, ↑ ← K for the previous one.
     document.addEventListener("keydown", e => {
@@ -173,6 +195,14 @@ const dayLink = (dir: "prev" | "next") => {
 </script>
 
 <style is:global>
+  /* Moving between days crossfades rather than cutting. Both pages have to opt
+     in, so this only applies from one Daily page to another. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+
   /* Daily. Colours come from the blog's tokens, except each section's colour:
      --c is the poster, --ci the text on it, mixed with black in dark mode (--daily-fm). */
   .daily {
@@ -479,6 +509,12 @@ const dayLink = (dir: "prev" | "next") => {
      The feed fills the screen below the day nav (--feed-above is set by the
      script from the nav's real height; svh is the height with Safari's toolbars
      showing) and the browser pages it one poster at a time. */
+  /* Room below the feed, so the page can scroll the nav to the top while
+     the rest of the page is still loading */
+  .daily[data-view="cards"] {
+    padding-bottom: var(--spacing-4);
+  }
+
   .daily[data-view="cards"] .daily-head,
   .daily[data-view="cards"] .daily-sec,
   .daily[data-view="cards"] .daily-source {
