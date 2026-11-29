@@ -1,4 +1,4 @@
-// /blog/daily/latest.json: the last week of the daily AI news as data, for apps
+// /daily/latest.json: the last week of the daily AI news as data, for apps
 // that show it outside the site (the Skyslip Mac app reads it). Built with the
 // site, so it updates whenever a new day is merged, and served from GitHub Pages
 // like any other file: no API, no token, no rate limit.

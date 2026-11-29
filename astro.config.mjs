@@ -18,14 +18,14 @@ import {
   resolvePostAsset,
 } from "./src/lib/post-assets.mjs"
 
-const BASE = "/blog/"
+const BASE = "/"
 const POSTS_DIR = fs.realpathSync(
   fileURLToPath(new URL("./content/blog/", import.meta.url)),
 )
 
 /**
  * Publishes the files that sit next to posts (images, audio, ...) at
- * /blog/<path inside content/blog>, so "open full image" links and media work.
+ * /<path inside content/blog>, so "open full image" links and media work.
  * The rules (what's publishable, EXIF rotation, re-encoding) live in
  * src/lib/post-assets.mjs and are shared with the dev server below.
  * @returns {import("astro").AstroIntegration}
@@ -67,7 +67,7 @@ function copyPostAssets() {
 }
 
 export default defineConfig({
-  site: "https://nobodyme.github.io",
+  site: "https://thecuriousengineer.dev",
   base: BASE,
   trailingSlash: "ignore",
   // public/.nojekyll is what keeps GitHub Pages from running Jekyll, which drops

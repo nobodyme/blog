@@ -3,7 +3,7 @@ import { file, glob } from "astro/loaders"
 import { z } from "astro/zod"
 
 // Every markdown file under content/blog is a post, with the URL Gatsby's
-// createFilePath gave it: <slug>/index.md and <slug>.md both become /blog/<slug>/,
+// createFilePath gave it: <slug>/index.md and <slug>.md both become /<slug>/,
 // and nested folders keep their path. Drafts and TIL notes in content/draft and
 // content/TIL stay unpublished, as before.
 // Gatsby read dates as UTC. A date-time without a timezone ("2026-11-01T02:00")
