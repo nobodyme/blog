@@ -27,14 +27,6 @@ const features = [
     text: "Every morning, when the new day of Daily is out, the notch drops down with the top story. Hide it for the day, or see the rest. If you're in a full-screen app, it waits until you're back.",
   },
   {
-    title: "Glance, or pull it down",
-    text: "Hover the notch to see the day's sections and how many stories are new. Click it for the whole day, as a list or as cards, with the arrow keys and Esc.",
-  },
-  {
-    title: "No notch? Still there",
-    text: "On a Mac without a notch, or an external display, it's a small pill under the top edge of the screen.",
-  },
-  {
     title: "Light on your Mac",
     text: "It reads one small file, and a day that hasn't changed costs an empty reply. The last day stays readable offline. No account.",
   },
@@ -48,10 +40,6 @@ const features = [
     <SkySlipIcon size={72} />
     <h1>{skyslip.name}</h1>
     <p class="skyslip-tagline">Your morning AI news, dropped from the top of the screen.</p>
-    <p class="skyslip-lede">
-      Keeping up with AI shouldn't be a full-time job. {skyslip.name} brings you the day's news every morning, so you
-      can read it and get back to work.
-    </p>
     <div class="skyslip-actions">
       {skyslip.download && <ButtonLink href={skyslip.download}>Download for Mac</ButtonLink>}
       <ButtonLink href={url("daily/")} variant={skyslip.download ? "secondary" : "primary"}>Read today's Daily</ButtonLink>
@@ -61,11 +49,16 @@ const features = [
     </small>
   </header>
 
+  <section class="skyslip-why">
+    <h2>Keeping up with AI shouldn't be a full-time job.</h2>
+    <p>{skyslip.name} brings you the day's news every morning, so you can read it and get back to work.</p>
+  </section>
+
   <ul class="skyslip-features">
     {
       features.map(f => (
         <li>
-          <h2>{f.title}</h2>
+          <h3>{f.title}</h3>
           <p>{f.text}</p>
         </li>
       ))
@@ -94,13 +87,6 @@ const features = [
     font-size: var(--fontSize-2);
   }
 
-  .skyslip-lede {
-    max-width: 30rem;
-    margin: var(--spacing-1) 0 0;
-    color: var(--color-text-muted);
-    text-wrap: balance;
-  }
-
   .skyslip-actions {
     display: flex;
     flex-wrap: wrap;
@@ -112,6 +98,30 @@ const features = [
   .skyslip-meta {
     color: var(--color-text-lighter);
     font-size: var(--fontSize-0);
+  }
+
+  /* Why it exists, after a thin rule; the features under it say how */
+  .skyslip-why {
+    display: grid;
+    gap: var(--spacing-2);
+    margin-bottom: var(--spacing-10);
+    padding-top: var(--spacing-8);
+    border-top: 1px solid var(--color-accent);
+  }
+
+  .skyslip-why h2 {
+    margin: 0;
+    font-size: var(--fontSize-4);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .skyslip-why p {
+    max-width: 34rem;
+    margin: 0;
+    color: var(--color-text-muted);
+    text-wrap: balance;
   }
 
   .skyslip-features {
@@ -127,7 +137,7 @@ const features = [
     margin: 0;
   }
 
-  .skyslip-features h2 {
+  .skyslip-features h3 {
     margin: 0 0 var(--spacing-1);
     font-size: var(--fontSize-1);
     letter-spacing: -0.01em;
