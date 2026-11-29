@@ -216,14 +216,44 @@ const dayLink = (dir: "prev" | "next") => {
     // The inline script under the nav has already set the saved view.
     if (root.dataset.view === "cards") setView("cards", true)
 
-    // Keyboard: ↓ → J for the next poster, ↑ ← K for the previous one.
+    // Keyboard: posters stack like a phone feed. ↑ / W pushes the next one up
+    // from below and ↓ / S pulls the previous one back down, as in a game;
+    // → and ← do the same. Lowercased, so Caps Lock and Shift still work.
+    const keys: Record<string, number> = { arrowup: 1, w: 1, arrowright: 1, arrowdown: -1, s: -1, arrowleft: -1 }
+    // Each press heads for a poster, not "one screen from here": a second press
+    // while the first is still scrolling would otherwise start from halfway
+    // between posters, and snapping would pull it back to the same one.
+    // `heading` is that poster until the scroll comes to rest.
+    let heading = -1
+    let resting = 0
+    feed.addEventListener(
+      "scroll",
+      () => {
+        if (heading < 0) return
+        clearTimeout(resting)
+        resting = setTimeout(() => (heading = -1), 100)
+      },
+      { passive: true }
+    )
     document.addEventListener("keydown", e => {
       if (root.dataset.view !== "cards" || e.metaKey || e.ctrlKey || e.altKey) return
       if ((e.target as Element).closest?.("input, textarea, [contenteditable]")) return
-      const dir = { ArrowDown: 1, ArrowRight: 1, j: 1, ArrowUp: -1, ArrowLeft: -1, k: -1 }[e.key]
+      const dir = keys[e.key.toLowerCase()]
       if (!dir) return
       e.preventDefault()
-      feed.scrollBy({ top: dir * feed.clientHeight, behavior: reduceMotion.matches ? "auto" : "smooth" })
+      // A clicked List / Cards button keeps focus, and a key press would then
+      // draw the browser's focus ring around it.
+      if (views.contains(document.activeElement)) (document.activeElement as HTMLElement).blur()
+      const posters = feed.querySelectorAll<HTMLElement>(".daily-item")
+      const top = (i: number) => posters[i].offsetTop - feed.offsetTop
+      let from = heading
+      if (from < 0) {
+        // At rest: start from the poster on screen
+        from = 0
+        while (from < posters.length - 1 && top(from + 1) <= feed.scrollTop + feed.clientHeight / 2) from++
+      }
+      heading = Math.min(Math.max(from + dir, 0), posters.length - 1)
+      feed.scrollTo({ top: top(heading), behavior: reduceMotion.matches ? "auto" : "smooth" })
     })
   }
 </script>
