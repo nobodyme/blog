@@ -1,4 +1,4 @@
-// /blog/daily/latest.json: the newest day of the daily AI news as data, for apps
+// /blog/daily/latest.json: the last week of the daily AI news as data, for apps
 // that show it outside the site (the Skyslip Mac app reads it). Built with the
 // site, so it updates whenever a new day is merged, and served from GitHub Pages
 // like any other file: no API, no token, no rate limit.
@@ -7,20 +7,19 @@
 // the section's colours, so an app can match the site without its own copy of them.
 // Add fields freely; bump `version` only for a change that would break a reader.
 import type { APIRoute } from "astro"
-import { entries, getDays, SECTION_COLOURS } from "../../lib/daily"
+import { type Day, entries, getDays, SECTION_COLOURS } from "../../lib/daily"
 import { site, url } from "../../site.js"
 
-export const GET: APIRoute = async () => {
-  const [day, older] = await getDays()
-  if (!day) return new Response("No days yet", { status: 404 })
+/** How many days an app can page back through without leaving it. */
+const DAYS = 7
+
+const page = (date: string) => new URL(url(`daily/${date}/`), site.siteUrl).href
+
+const asData = (day: Day) => {
   const items = entries(day)
-  const absolute = (path: string) => new URL(url(path), site.siteUrl).href
-  const body = {
-    version: 1,
+  return {
     date: day.date,
-    url: absolute(`daily/${day.date}/`),
-    // The day before, so a reader can link back to it on the site ("‹ Sat")
-    previous: older ? { date: older.date, url: absolute(`daily/${older.date}/`) } : null,
+    url: page(day.date),
     sections: day.sections.map(({ heading }) => {
       const [shades, ink] = SECTION_COLOURS[heading]
       return {
@@ -32,6 +31,19 @@ export const GET: APIRoute = async () => {
           .map(({ kind, title, gist, handle, url, extras }) => ({ kind, title, gist, handle, url, extras })),
       }
     }),
+  }
+}
+
+export const GET: APIRoute = async () => {
+  const all = await getDays()
+  if (all.length === 0) return new Response("No days yet", { status: 404 })
+  const before = all[DAYS]
+  const body = {
+    version: 1,
+    // Newest first
+    days: all.slice(0, DAYS).map(asData),
+    // The day before the oldest one here, so a reader can link on to it on the site
+    earlier: before ? { date: before.date, url: page(before.date) } : null,
   }
   return new Response(JSON.stringify(body), { headers: { "Content-Type": "application/json; charset=utf-8" } })
 }
