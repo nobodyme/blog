@@ -5,15 +5,20 @@ import Binoculars from "./Binoculars.astro"
 interface Props {
   siteTitle: string
   /** The section this page belongs to, underlined in the nav. */
-  current?: "posts" | "liked" | "about"
-  /** True on the home page itself, so "Posts" is marked as the current page. */
-  isHome?: boolean
+  current?: "posts" | "daily" | "liked" | "about"
 }
 
-const { siteTitle, current, isHome = false } = Astro.props
-// "page" when the link is this exact page; "true" when this page is inside that section (a post).
-const ariaCurrent = (section: Props["current"]) =>
-  current === section ? (section === "posts" && !isHome ? "true" : "page") : undefined
+const { siteTitle, current } = Astro.props
+const tabs = [
+  { section: "posts", href: url(), label: "Posts" },
+  { section: "daily", href: url("daily/"), label: "Daily" },
+  { section: "liked", href: url("liked-posts/"), label: "Liked" },
+  { section: "about", href: url("about/"), label: "About" },
+] as const
+// "page" when the link is this exact page; "true" when this page is inside that
+// section (a post, or an earlier day of Daily).
+const ariaCurrent = (tab: (typeof tabs)[number]) =>
+  current === tab.section ? (Astro.url.pathname === tab.href ? "page" : "true") : undefined
 ---
 
 <header class="site-header">
@@ -22,10 +27,7 @@ const ariaCurrent = (section: Props["current"]) =>
     <span>{siteTitle}</span>
   </a>
   <nav class="site-nav" aria-label="Site">
-    <a href={url()} aria-current={ariaCurrent("posts")}>Posts</a>
-    <a href={url("liked-posts/")} aria-current={ariaCurrent("liked")}>Liked</a>
-    <a href={url("about/")} aria-current={ariaCurrent("about")}>About</a>
-    <a href={url("rss.xml")} target="_blank" rel="noopener noreferrer" aria-label="RSS (opens in a new tab)">RSS</a>
+    {tabs.map(tab => <a href={tab.href} aria-current={ariaCurrent(tab)}>{tab.label}</a>)}
     <span class="site-nav-divider" aria-hidden="true"></span>
     <button type="button" class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
       <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
@@ -83,7 +85,7 @@ const ariaCurrent = (section: Props["current"]) =>
   // loading bar if the page takes a moment. It's marked on press, not on click,
   // because iOS Safari won't start new CSS animations once the next page has
   // started loading, so the loading bar has to be running by then. Left alone:
-  // the page you're on, RSS (new tab), and clicks that open a new tab or window.
+  // the page you're on, and clicks that open a new tab or window.
   {
     const nav = document.querySelector<HTMLElement>(".site-nav")
     type Press = MouseEvent | PointerEvent

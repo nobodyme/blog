@@ -68,7 +68,7 @@
   --color-accent: #d1dce5;
   --color-background: #ffffff;
   --color-background-secondary: #f6f8fa;
-  /* Dot grid behind the header (style.css body::before) */
+  /* Dot grid behind the header (style.css .site-header::before) */
   --color-dot: #d3dce5;
   --red-50: #FEF2F2;
   --red-200: #FECACA;

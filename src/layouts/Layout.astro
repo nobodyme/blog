@@ -14,13 +14,12 @@ type Props = ComponentProps<typeof Seo>
 
 const isRootPath = Astro.url.pathname === url()
 const path = Astro.url.pathname
-// Daily has no tab yet, so nothing is underlined there.
 const section = path.startsWith(url("liked-posts"))
   ? "liked"
   : path.startsWith(url("about"))
     ? "about"
     : path.startsWith(url("daily"))
-      ? undefined
+      ? "daily"
       : "posts"
 const iconSizes = [48, 72, 96, 144, 192, 256, 384, 512]
 ---
@@ -65,7 +64,13 @@ const iconSizes = [48, 72, 96, 144, 192, 256, 384, 512]
         </>
       )
     }
-    <link rel="alternate" type="application/rss+xml" title={site.title} href={url("rss.xml")} />
+    {
+      // How feed readers find the feed from a page's URL. It has posts only, so
+      // it says so, and Daily pages don't offer it.
+      !path.startsWith(url("daily")) && (
+        <link rel="alternate" type="application/rss+xml" title={`${site.title} · Posts`} href={url("rss.xml")} />
+      )
+    }
     <link rel="icon" href={url("favicon-32x32.png")} type="image/png" />
     <link rel="manifest" href={url("manifest.webmanifest")} crossorigin="anonymous" />
     {
@@ -76,7 +81,7 @@ const iconSizes = [48, 72, 96, 144, 192, 256, 384, 512]
   </head>
   <body>
     <div>
-      <Header siteTitle={site.title} current={section} isHome={isRootPath} />
+      <Header siteTitle={site.title} current={section} />
       <div class="global-content-wrapper" data-is-root-path={String(isRootPath)}>
         <main><slot /></main>
       </div>
