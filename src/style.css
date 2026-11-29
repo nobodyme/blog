@@ -92,26 +92,29 @@ h6 {
   color: var(--color-heading);
 }
 
+/* Page titles sit a step above the 27.6px site name, not far above it: 33px
+   extra bold for an h1, then each level about 0.8x the one before, down to body
+   size. Phones step down again (see the 700px media query). */
 h1 {
-  font-weight: var(--fontWeight-black);
-  font-size: var(--fontSize-6);
+  font-weight: var(--fontWeight-extrabold);
+  font-size: var(--fontSize-5);
   color: var(--color-primary);
 }
 
 h2 {
-  font-size: var(--fontSize-5);
+  font-size: 1.625rem;
 }
 
 h3 {
-  font-size: var(--fontSize-4);
+  font-size: 1.3125rem;
 }
 
 h4 {
-  font-size: var(--fontSize-3);
+  font-size: 1.125rem;
 }
 
 h5 {
-  font-size: var(--fontSize-2);
+  font-size: 1.0625rem;
 }
 
 h6 {
@@ -434,10 +437,10 @@ a:focus {
 .about-title {
   grid-area: title;
   margin: 0 0 var(--spacing-4);
-  font-size: clamp(2.5rem, 9vw, 3.5rem);
-  font-weight: var(--fontWeight-black);
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.125rem, 9vw, 2.5rem);
+  font-weight: var(--fontWeight-extrabold);
+  line-height: var(--lineHeight-tight);
+  letter-spacing: -0.03em;
   color: var(--color-heading);
 }
 
@@ -819,8 +822,13 @@ a:focus {
   margin: var(--spacing-0) var(--spacing-0) var(--spacing-4) var(--spacing-0);
 }
 
+/* Even line lengths, so a title doesn't leave one word on its own line */
+.blog-post :is(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+}
+
 .blog-post header p {
-  font-size: var(--fontSize-2);
+  font-size: var(--fontSize-1);
   font-family: var(--font-heading);
 }
 
@@ -1233,9 +1241,18 @@ footer span {
     margin-bottom: var(--spacing-8);
   }
 
-  /* 40px post titles wrapped to four lines on a phone */
-  .blog-post header h1 {
-    font-size: var(--fontSize-5);
+  /* Headings step down on phones, so a post title doesn't run to three lines
+     and a post's own h2 stays smaller than its title */
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
   }
 }
 
