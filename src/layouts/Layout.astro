@@ -22,7 +22,7 @@ const section = path.startsWith(url("liked-posts"))
       ? "daily"
       : path.startsWith(url("products"))
         ? "products"
-        : "posts"
+        : "blog"
 const iconSizes = [48, 72, 96, 144, 192, 256, 384, 512]
 ---
 
@@ -70,7 +70,7 @@ const iconSizes = [48, 72, 96, 144, 192, 256, 384, 512]
       // How feed readers find the feed from a page's URL. It has posts only, so
       // it says so, and Daily pages don't offer it.
       !path.startsWith(url("daily")) && (
-        <link rel="alternate" type="application/rss+xml" title={`${site.title} · Posts`} href={url("rss.xml")} />
+        <link rel="alternate" type="application/rss+xml" title={`${site.title} · Blog`} href={url("rss.xml")} />
       )
     }
     <link rel="icon" href={url("favicon-32x32.png")} type="image/png" />

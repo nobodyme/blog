@@ -1153,8 +1153,8 @@ footer span {
   }
 }
 
-/* Tablets: the wordmark and five tabs share one row from 760px up, with less
-   margin and 12px between tabs below 900px (they need 880px at 80px margins) */
+/* Tablets: the wordmark and five tabs share one row from 761px up, with 40px
+   margins and 12px between tabs below 900px so they fit */
 @media (max-width: 900px) {
   .site-header {
     padding-inline: var(--spacing-10);
@@ -1197,9 +1197,9 @@ footer span {
   }
 }
 
-/* Five tabs, the divider and the toggle need 352px at 16px apart, more than a
-   390px iPhone has inside the margins. Phones let them sit 8px apart at the
-   least (space-between still spreads out what's spare) */
+/* Five tabs, the divider and the toggle don't fit a 375px phone at 16px apart,
+   and only just fit a 390px one. Phones let them sit 8px apart at the least
+   (space-between still spreads out what's spare) */
 @media (max-width: 420px) {
   .site-nav {
     gap: var(--spacing-2);
