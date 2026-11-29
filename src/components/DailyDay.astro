@@ -213,7 +213,15 @@ const dayLink = (dir: "prev" | "next") => {
     phone.addEventListener("change", tint)
 
     const setView = (view: string, onLoad = false) => {
+      // Switching swaps every post's background at once (its poster colour in
+      // Cards, none in List). The List's hover fade would animate that too, and
+      // each post would keep a fading dark tint for a moment. So transitions are
+      // off while the new view's styles are worked out (the offsetWidth read),
+      // and the switch is a clean cut.
+      root.dataset.switching = ""
       root.dataset.view = view
+      void root.offsetWidth
+      delete root.dataset.switching
       views.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.viewSet === view)))
       if (!onLoad) {
         try {
@@ -604,6 +612,11 @@ const dayLink = (dir: "prev" | "next") => {
     transition:
       background-color 0.15s ease,
       transform 160ms var(--ease-out);
+  }
+
+  /* For the moment of a List / Cards switch (see setView) */
+  .daily[data-switching] .daily-item {
+    transition: none;
   }
 
   .daily-item-meta,
