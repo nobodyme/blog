@@ -24,13 +24,18 @@ body {
   background-color: var(--color-background);
 }
 
-/* Faint dot grid behind the header and home intro, fading out before the posts.
-   One CSS gradient, no image. It scrolls with the page (not fixed), so it's
-   painted once instead of on every scroll. The fade eases out (smoothstep stops)
-   instead of falling at a constant rate, which left a faint ring where it began. */
-body::before {
+/* Faint dot grid behind the header, ending at the header's bottom edge, so it's
+   gone before the Daily bar and the page content. Sized to the header itself, so
+   it ends there at every screen width. The fade's ellipse is taller than the
+   header (140%), so the bottom rows of dots still show instead of fading out
+   two rows early; no row falls on the cut, so there's no hard edge. One CSS
+   gradient, no image.
+   It scrolls with the page (not fixed), so it's painted once instead of on every
+   scroll. The fade eases out (smoothstep stops) instead of falling at a constant
+   rate, which left a faint ring where it began. */
+.site-header::before {
   --grid-fade: radial-gradient(
-    ellipse 75% 100% at 50% 0,
+    ellipse 75% 140% at 50% 0,
     #000 35%,
     rgb(0 0 0 / 0.96) 43%,
     rgb(0 0 0 / 0.85) 51%,
@@ -43,11 +48,8 @@ body::before {
   );
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0;
   z-index: -1;
-  height: 26rem;
   background-image: radial-gradient(circle, var(--color-dot) 1px, transparent 1.5px);
   background-size: 22px 22px;
   background-position: center top;
@@ -216,6 +218,7 @@ a:focus {
    theme toggle on the right. Same size and spacing as the header it replaced:
    60x48 binoculars, a 27.6px title and 80px side margins. */
 .site-header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -648,6 +651,49 @@ a:focus {
   .daily-bar:active {
     transform: none;
   }
+}
+
+/* "6 posts" and the RSS link, above the post list. Lines up with the post titles,
+   with the same 24px above (the Daily bar's 32px margin, less 8px) and below. */
+.post-list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-3);
+  margin: calc(-1 * var(--spacing-2)) 0 var(--spacing-6) var(--spacing-5);
+  color: var(--color-text-lighter);
+  font-size: var(--fontSize-0);
+}
+
+.post-feed {
+  margin: calc(-1 * var(--spacing-4)) 0 var(--spacing-8);
+  font-size: var(--fontSize-0);
+}
+
+.feed-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  color: var(--color-text-lighter);
+  text-decoration: none;
+}
+
+.feed-link svg {
+  flex: none;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.feed-link path {
+  fill: none;
+}
+
+.feed-link:hover,
+.feed-link:focus-visible {
+  color: var(--color-link);
+  text-decoration: none;
 }
 
 .post-list-item {
@@ -1115,12 +1161,6 @@ footer span {
 
 /* Phones: the wordmark on its own row, the links and icons on the row below */
 @media (max-width: 700px) {
-  /* The header is much shorter here, so the full 26rem of dots ran on past the
-     first heading into the text. 18rem fades out just below that heading. */
-  body::before {
-    height: 18rem;
-  }
-
   .site-header {
     flex-wrap: wrap;
     padding: var(--spacing-5) var(--spacing-5) var(--spacing-6);

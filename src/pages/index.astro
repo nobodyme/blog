@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content"
+import FeedLink from "../components/FeedLink.astro"
 import Layout from "../layouts/Layout.astro"
 import { getDays, shortDate, stories } from "../lib/daily"
 import { excerpt, formatDate } from "../lib/text.js"
@@ -40,6 +41,10 @@ const jsonLd = {
           <span class="daily-bar-go">Read →</span>
         </a>
       )}
+      <div class="post-list-head">
+        <span>{posts.length} posts</span>
+        <FeedLink>Posts RSS</FeedLink>
+      </div>
       <ol class="post-list">
         {posts.map(post => (
           <li class="post-list-item">
