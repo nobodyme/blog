@@ -818,10 +818,24 @@ const dayLink = (dir: "prev" | "next") => {
     color: inherit;
   }
 
+  /* z-index: auto, as the source line already sits above the poster's link */
   .daily[data-view="cards"] .daily-item-src a {
+    z-index: auto;
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+
+  /* The link is one short line of small text on a poster that is itself a link
+     to the post, so a thumb that lands just off it opened the post. An invisible
+     tap area makes it 44px tall (Apple's minimum) without moving anything. It
+     sits under the links' own text, so when two links wrap onto two lines, one's
+     tap area never takes a tap on the other's words. */
+  .daily[data-view="cards"] .daily-item-src a::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -12px -8px;
   }
 
   /* A big faint number for the item's place in its section */
