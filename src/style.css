@@ -1130,13 +1130,12 @@ footer span {
     font-size: var(--fontSize-3);
   }
 
+  /* The tabs, divider and theme toggle spread evenly across the row, instead of
+     the toggle sitting alone at the right with an empty stretch before it */
   .site-nav {
     width: 100%;
+    justify-content: space-between;
     gap: var(--spacing-4);
-  }
-
-  .site-nav-divider {
-    margin-left: auto;
   }
 
   .post-list-item {
