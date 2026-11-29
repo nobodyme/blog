@@ -31,7 +31,7 @@ const dayLink = (dir: "prev" | "next") => {
   if (!target) return "<span></span>"
   const label = `${dir === "prev" ? "Previous" : "Next"} day, ${weekday(target.date)} ${dayMonth(target.date)}`
   const text = dir === "prev" ? `‹ ${weekdayShort(target.date)}` : `${weekdayShort(target.date)} ›`
-  return `<a class="daily-daylink" href="${dayUrl(target)}" rel="${dir}" aria-label="${label}" title="${label}">${text}</a>`
+  return `<a class="daily-daylink" href="${dayUrl(target)}" rel="${dir}" aria-label="${label}" title="${label}"><span class="daily-daylink-text">${text}</span></a>`
 }
 ---
 
@@ -179,6 +179,38 @@ const dayLink = (dir: "prev" | "next") => {
       if (view) setView(view)
     })
 
+    // Day links: a press underlines the day straight away, and the underline turns
+    // into a loading bar if the page takes a moment (CSS below), as the site's tabs
+    // do in Header.astro. Marked on press, because iOS Safari won't start an
+    // animation once the next page has started loading.
+    const reset = () => nav.querySelector("[data-pending]")?.removeAttribute("data-pending")
+    const dayLink = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null
+      return (e.target as Element).closest<HTMLAnchorElement>(".daily-daylink")
+    }
+    nav.addEventListener("pointerdown", e => {
+      const link = e.isPrimary ? dayLink(e) : null
+      if (link && !link.hasAttribute("data-pending")) {
+        reset()
+        link.dataset.pending = ""
+      }
+    })
+    // A press that turns into a scroll or a long-press menu never becomes a click.
+    nav.addEventListener("pointercancel", reset)
+    nav.addEventListener("pointerup", e => {
+      const link = nav.querySelector("[data-pending]")
+      if (link && !link.contains(document.elementFromPoint(e.clientX, e.clientY))) reset()
+    })
+    // Keyboard (Enter) clicks come without a press.
+    nav.addEventListener("click", e => {
+      const link = e.defaultPrevented ? null : dayLink(e)
+      if (link) link.dataset.pending = ""
+    })
+    // Going Back can bring this page back from the bfcache mid-switch: undo it.
+    addEventListener("pageshow", e => {
+      if (e.persisted) reset()
+    })
+
     // The inline script under the nav has already set the saved view.
     if (root.dataset.view === "cards") setView("cards", true)
 
@@ -261,9 +293,57 @@ const dayLink = (dir: "prev" | "next") => {
     justify-content: flex-end;
   }
 
-  .daily-daylink:hover {
+  .daily-daylink:hover,
+  .daily-daylink[data-pending] {
     color: var(--color-heading);
     text-decoration: none;
+  }
+
+  /* Room under the weekday for the loading underline, inside the link's tap area */
+  .daily-daylink-text {
+    position: relative;
+    padding-block: 6px;
+  }
+
+  /* Loading: the pressed day is underlined in the binoculars' blush; if the page
+     hasn't arrived 250ms later, the underline fades to a track and a segment
+     sweeps along it. Same timing and keyframes as the site's tabs (style.css),
+     started at the press with no animation-delay, for iOS Safari. */
+  .daily-daylink[data-pending] .daily-daylink-text {
+    overflow: hidden;
+  }
+
+  .daily-daylink[data-pending] .daily-daylink-text::after,
+  .daily-daylink[data-pending] .daily-daylink-text::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--bino-blush);
+  }
+
+  .daily-daylink[data-pending] .daily-daylink-text::after {
+    right: 0;
+    animation: nav-loading-track 250ms linear both;
+  }
+
+  .daily-daylink[data-pending] .daily-daylink-text::before {
+    z-index: 1;
+    width: 40%;
+    animation:
+      nav-loading-show 250ms linear both,
+      nav-loading-sweep 1.1s var(--ease-in-out) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .daily-daylink[data-pending] .daily-daylink-text::before {
+      content: none;
+    }
+
+    .daily-daylink[data-pending] .daily-daylink-text::after {
+      animation: nav-loading-pulse 0.8s ease-in-out infinite alternate;
+    }
   }
 
   .daily-views {
