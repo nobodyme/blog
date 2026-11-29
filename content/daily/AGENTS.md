@@ -85,7 +85,7 @@ A story (every section except `Prompts of the day`):
 | Field | Required | What it is |
 |---|---|---|
 | `headline` | yes | One sentence saying what happened. The item's title; the first story's headline is also the page's description in search and link previews. |
-| `hook` | no | One short line on why it matters, shown as the gist (cut at two lines in the list). Leave it out when the headline says enough. |
+| `hook` | no | One short line on why it matters, shown as the gist (in the list it runs on after the headline, in full, so keep it short). Leave it out when the headline says enough. |
 | `body` | no | A few sentences of detail, kept as notes. Not shown. |
 | `links` | yes | Sources, each `{ "label", "url" }`. The first x.com post is the one the item opens; the rest show after the @handle, so write labels like "Simon's post", not "link". |
 
