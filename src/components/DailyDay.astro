@@ -59,7 +59,6 @@ const dayLink = (dir: "prev" | "next") => {
       root.querySelectorAll("[data-view-set]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.viewSet === "cards")))
     })()
   </script>
-
   <header class="daily-head">
     <span class="daily-kicker">Daily · AI news</span>
     <h1>{weekday(day.date)}</h1>
@@ -70,11 +69,7 @@ const dayLink = (dir: "prev" | "next") => {
     {
       sections.map(section => (
         <section class="daily-section" style={sectionStyle(section.heading)}>
-          <h2 class="daily-sec">
-            <span class="daily-sec-dot" aria-hidden="true" />
-            {section.heading}
-            <span class="daily-sec-count">{section.items.length}</span>
-          </h2>
+          <h2 class="daily-sec">{section.heading}</h2>
           {section.items.map((item, k) => (
             <article class:list={["daily-item", item.kind]} id={`item-${++n}`}>
               <p class="daily-item-meta" aria-hidden="true">
@@ -247,12 +242,14 @@ const dayLink = (dir: "prev" | "next") => {
     --band: color-mix(in oklab, var(--c) var(--daily-fm), #000);
   }
 
+  /* Type in the List comes from one scale (12, 14, 16, 18, 20, 30, 36px) and
+     two weights (regular and semibold) */
   .daily-kicker {
     color: var(--color-text-lighter);
     font-family: var(--font-heading);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: var(--fontWeight-semibold);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
 
@@ -376,29 +373,38 @@ const dayLink = (dir: "prev" | "next") => {
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
   }
 
-  /* The page's name, the day and the date: the section headers carry the counts */
+  /* The page's name, then the day and its date on one line */
   .daily-head {
     display: grid;
-    gap: var(--spacing-1);
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: var(--spacing-1) var(--spacing-2);
+  }
+
+  .daily-head .daily-kicker {
+    grid-column: 1 / -1;
   }
 
   .daily-head h1 {
     margin: 0;
-    font-size: clamp(2.2rem, 9vw, 3rem);
-    line-height: 1;
-    letter-spacing: -0.035em;
+    font-size: 1.875rem;
+    font-weight: var(--fontWeight-semibold);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
 
   .daily-date {
-    margin: var(--spacing-1) 0 0;
-    color: var(--color-text-light);
-    font-size: var(--fontSize-2);
+    margin: 0;
+    color: var(--color-text-lighter);
+    font-size: 1.125rem;
   }
 
   /* ---- List view ---- */
+  /* Sections sit only a little further apart than posts: about 45px from a
+     post to the next section's label, against 32px between posts */
   .daily-feed {
     display: grid;
-    gap: var(--spacing-8);
+    gap: var(--spacing-4);
   }
 
   /* Block, not grid: a sticky grid item only sticks within its own grid row,
@@ -407,54 +413,23 @@ const dayLink = (dir: "prev" | "next") => {
     display: block;
   }
 
-  /* Section header: a real heading (bigger than the headlines under it) with
-     its colour as a dot and how many items. It sticks to the top of the screen
-     through its section, and the next section's header pushes it off, so you
-     always know which section you're in. It reaches over the items' wider
-     hover box, so rows slide fully under it; its rule stays column-wide. */
+  /* Section label: small and quiet, so the posts lead. It sticks to the top of
+     the screen through its section, and the next section's label pushes it off,
+     so you always know which section you're in. It reaches over the items'
+     wider hover box, so rows slide fully under it. */
   .daily-sec {
     position: sticky;
     top: 0;
     z-index: 2;
-    display: flex;
-    align-items: baseline;
-    gap: var(--spacing-2);
     margin: 0 calc(-1 * var(--spacing-2));
-    padding: var(--spacing-3) var(--spacing-2) var(--spacing-2);
+    padding: var(--spacing-2) var(--spacing-2) var(--spacing-1);
     background: var(--color-background);
-    color: var(--color-heading);
-    font-size: var(--fontSize-2);
-    font-weight: var(--fontWeight-extrabold);
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-  }
-
-  .daily-sec::after {
-    content: "";
-    position: absolute;
-    left: var(--spacing-2);
-    right: var(--spacing-2);
-    bottom: 0;
-    border-bottom: 1px solid var(--color-accent);
-  }
-
-  .daily-sec-dot {
-    width: 9px;
-    height: 9px;
-    flex: none;
-    align-self: center;
-    border-radius: 50%;
-    background: var(--c);
-    background: var(--band);
-  }
-
-  .daily-sec-count {
-    margin-left: auto;
     color: var(--color-text-lighter);
-    font-size: var(--fontSize-0);
-    font-weight: var(--fontWeight-medium);
-    letter-spacing: 0;
-    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
+    font-weight: var(--fontWeight-semibold);
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
   }
 
   /* An item: headline, gist, who posted. The headline's link stretches over the
@@ -473,17 +448,6 @@ const dayLink = (dir: "prev" | "next") => {
       transform 160ms var(--ease-out);
   }
 
-  /* The line between items lines up with the section header's rule, not the
-     wider hover box */
-  .daily-item + .daily-item::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: var(--spacing-2);
-    right: var(--spacing-2);
-    border-top: 1px solid var(--color-accent);
-  }
-
   .daily-item-meta,
   .daily-item-num {
     display: none;
@@ -496,8 +460,8 @@ const dayLink = (dir: "prev" | "next") => {
 
   .daily-item h3 {
     margin: 0;
-    font-size: 1.05rem;
-    line-height: 1.32;
+    font-size: 1rem;
+    line-height: 1.4;
     letter-spacing: -0.015em;
   }
 
@@ -531,16 +495,10 @@ const dayLink = (dir: "prev" | "next") => {
     font-style: italic;
   }
 
-  /* The gist: at most two lines in the list */
   .daily-item-gist {
-    display: -webkit-box;
     margin: 0;
-    overflow: hidden;
-    color: var(--color-text-muted);
-    font-size: 0.95rem;
-    line-height: 1.45;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
+    color: var(--color-text);
+    font-size: 1rem;
   }
 
   /* Who posted, then any other links (a repo, a product page), above the stretched link */
@@ -567,23 +525,77 @@ const dayLink = (dir: "prev" | "next") => {
     font-weight: var(--fontWeight-semibold);
   }
 
-  /* List type: only the section headings and headlines are heavy. Headlines use
-     the body's system font at semibold: the heading font isn't loaded, and its
-     Helvetica fallback has no semibold on Apple devices, so 600 drew as bold.
-     Who posted and the extra links are regular weight. */
+  /* The List: each post starts with a bullet in its section's colour, then its
+     headline, gist and who posted run on as one paragraph. Posts are 32px
+     apart, so each has a clear start and end. */
+  .daily[data-view="list"] .daily-item {
+    display: block;
+    padding: var(--spacing-4) var(--spacing-2) var(--spacing-4) 1.5rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* The bullet, centred on the first line */
+  .daily[data-view="list"] .daily-item::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--spacing-4) + 0.8em - 3px);
+    left: var(--spacing-2);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--c);
+    background: var(--band);
+  }
+
+  /* :where() keeps this at low specificity */
+  .daily[data-view="list"] :where(.daily-item-main, .daily-item h3, .daily-item-gist, .daily-item-src) {
+    display: inline;
+    line-height: inherit;
+  }
+
+  /* Headlines use the body's system font at semibold: the heading font isn't
+     loaded, and its Helvetica fallback has no semibold on Apple devices, so 600
+     drew as bold */
   .daily[data-view="list"] .daily-item h3 {
     font-family: var(--font-body);
     font-weight: var(--fontWeight-semibold);
     letter-spacing: -0.008em;
   }
 
+  .daily[data-view="list"] .daily-item-gist {
+    margin-left: var(--spacing-1);
+  }
+
+  /* Who posted and the extra links share the quietest grey, at regular weight;
+     the links are underlined on hover rather than coloured, so they don't
+     outshine the headline */
   .daily[data-view="list"] .daily-item-src {
+    margin: 0 0 0 6px;
     font-family: var(--font-body);
+    font-size: 0.875rem;
   }
 
   .daily[data-view="list"] .daily-item-src b,
   .daily[data-view="list"] .daily-item-src a {
+    color: inherit;
     font-weight: var(--fontWeight-normal);
+  }
+
+  /* A link and its ↗ move to the next line together */
+  .daily[data-view="list"] .daily-item-src a {
+    display: inline-block;
+  }
+
+  .daily[data-view="list"] .daily-item-src a:hover {
+    color: var(--color-text-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Spacing sits on the dot, so a link that wraps starts flush on its new line */
+  .daily[data-view="list"] .daily-item-sep {
+    margin: 0 6px;
   }
 
   /* Mouse only: on touch screens :hover sticks after a tap */
@@ -672,10 +684,6 @@ const dayLink = (dir: "prev" | "next") => {
 
   .daily[data-view="cards"] .daily-item:nth-child(4n + 5) {
     --tone: var(--c4);
-  }
-
-  .daily[data-view="cards"] .daily-item::before {
-    content: none;
   }
 
   .daily[data-view="cards"] .daily-item-meta {
