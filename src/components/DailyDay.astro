@@ -6,6 +6,7 @@
 // by the browser's own scroll snapping, so Cards costs no extra HTML.
 import { codeSpans, type Day, dayMonth, entries, sectionStyle, weekday, weekdayShort } from "../lib/daily"
 import { url } from "../site.js"
+import Comments from "./Comments.astro"
 
 interface Props {
   day: Day
@@ -116,6 +117,12 @@ const dayLink = (dir: "prev" | "next") => {
   </div>
 
   {day.source && <p class="daily-source">Source: {day.source}</p>}
+
+  <!-- One thread for all of Daily, not one per day: feedback is about the feed. List only. -->
+  <Comments heading="Feedback on Daily" term="Feedback on Daily">
+    Thoughts on the picks, the sources or the format? Leave them here. Every day shares this one thread, which also
+    lives as a <a href="https://github.com/nobodyme/blog/discussions/categories/post-comments">discussion on GitHub</a>.
+  </Comments>
 </article>
 <script is:inline>
   // In Cards, scroll the day nav to the top as soon as the feed is in the page,
@@ -628,7 +635,8 @@ const dayLink = (dir: "prev" | "next") => {
 
   .daily[data-view="cards"] .daily-head,
   .daily[data-view="cards"] .daily-sec,
-  .daily[data-view="cards"] .daily-source {
+  .daily[data-view="cards"] .daily-source,
+  .daily[data-view="cards"] .comment-container {
     display: none;
   }
 
