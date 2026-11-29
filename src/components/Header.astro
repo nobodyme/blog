@@ -5,18 +5,19 @@ import Binoculars from "./Binoculars.astro"
 interface Props {
   siteTitle: string
   /** The section this page belongs to, underlined in the nav. */
-  current?: "posts" | "daily" | "liked" | "about"
+  current?: "posts" | "daily" | "products" | "liked" | "about"
 }
 
 const { siteTitle, current } = Astro.props
 const tabs = [
   { section: "posts", href: url(), label: "Posts" },
   { section: "daily", href: url("daily/"), label: "Daily" },
+  { section: "products", href: url("products/"), label: "Products" },
   { section: "liked", href: url("liked-posts/"), label: "Liked" },
   { section: "about", href: url("about/"), label: "About" },
 ] as const
 // "page" when the link is this exact page; "true" when this page is inside that
-// section (a post, or an earlier day of Daily).
+// section (a post, an earlier day of Daily, or an app's page under Products).
 const ariaCurrent = (tab: (typeof tabs)[number]) =>
   current === tab.section ? (Astro.url.pathname === tab.href ? "page" : "true") : undefined
 ---

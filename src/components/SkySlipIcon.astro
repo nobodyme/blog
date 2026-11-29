@@ -1,0 +1,54 @@
+---
+// SkySlip's icon, drawn in CSS until the app has a real one: a dark squircle
+// with the notch at the top and today's section colours slipping out under it.
+interface Props {
+  /** Width and height in px. */
+  size?: number
+}
+
+const { size = 44 } = Astro.props
+---
+
+<span class="skyslip-icon" style={`--size:${size}px`} aria-hidden="true">
+  <i class="skyslip-icon-notch"></i>
+  <span class="skyslip-icon-wings">
+    <i style="background:#2C47D8"></i><i style="background:#F06A24"></i><i style="background:#5D2E86"></i><i
+      style="background:#F3C53A"></i>
+  </span>
+</span>
+
+<style>
+  .skyslip-icon {
+    flex: none;
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: calc(var(--size) * 0.12);
+    width: var(--size);
+    height: var(--size);
+    padding-top: calc(var(--size) * 0.2);
+    border-radius: 22.5%;
+    background: linear-gradient(160deg, #2a3442, #0d1117 70%);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+
+  .skyslip-icon-notch {
+    width: 52%;
+    height: 15%;
+    border-radius: 0 0 calc(var(--size) * 0.1) calc(var(--size) * 0.1);
+    background: #000;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14);
+  }
+
+  .skyslip-icon-wings {
+    display: flex;
+    gap: calc(var(--size) * 0.045);
+  }
+
+  .skyslip-icon-wings i {
+    width: calc(var(--size) * 0.11);
+    height: calc(var(--size) * 0.11);
+    border-radius: 20%;
+  }
+</style>
