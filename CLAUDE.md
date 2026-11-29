@@ -22,6 +22,7 @@
 
 ## PRs and branches
 
+- Local main, could be out of date, make sure you always pull in the latest main and branch your work from it
 - Things could be done in parallel, use a worktree unless specified otherwise
 - When you raise a PR that involves a design change, always include the before and after screenshot in the PR
 - Offer to raise a PR for typos you find, even when we are working on some other task

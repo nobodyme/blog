@@ -71,3 +71,4 @@ yarn-error.log
 
 # Claude Code worktrees (local checkouts of other branches)
 .claude/worktrees/
+.claude/artifacts/
