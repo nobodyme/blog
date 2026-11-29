@@ -132,6 +132,8 @@ const dayLink = (dir: "prev" | "next") => {
     const root = document.currentScript.previousElementSibling
     if (root.dataset.view !== "cards") return
     const nav = root.querySelector(".daily-nav")
+    // On phones the first poster is behind the nav: take its colours now, not at load
+    nav.setAttribute("style", root.querySelector(".daily-section").getAttribute("style"))
     scrollTo(0, nav.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(nav).scrollMarginTop))
   })()
 </script>
@@ -155,6 +157,35 @@ const dayLink = (dir: "prev" | "next") => {
       if (Math.abs(nav.getBoundingClientRect().top - margin) > 4) nav.scrollIntoView({ block: "start" })
     }
 
+    // On phones the posters run up under the nav, which takes the colours of the
+    // poster behind its middle (the CSS reads them from the section's --c and
+    // --ci, and data-tone picks the shade). It changes as a poster's edge passes
+    // under it. Every poster is one feed tall, so which one is plain arithmetic.
+    const phone = matchMedia("(max-width: 42rem)")
+    const posters = feed.querySelectorAll<HTMLElement>(".daily-item")
+    let behind: HTMLElement | null = null
+    let tinting = 0
+    const tint = () => {
+      tinting = 0
+      if (root.dataset.view !== "cards" || !phone.matches || !posters.length) return
+      const middle = nav.getBoundingClientRect().top + nav.offsetHeight / 2 - feed.getBoundingClientRect().top
+      const i = Math.floor((feed.scrollTop + middle) / feed.clientHeight)
+      const poster = posters[Math.min(Math.max(i, 0), posters.length - 1)]
+      if (poster === behind) return
+      behind = poster
+      const section = poster.parentElement!
+      nav.setAttribute("style", section.getAttribute("style")!)
+      nav.dataset.tone = String((Array.prototype.indexOf.call(section.children, poster) - 1) % 4)
+    }
+    feed.addEventListener(
+      "scroll",
+      () => {
+        if (!tinting) tinting = requestAnimationFrame(tint)
+      },
+      { passive: true }
+    )
+    phone.addEventListener("change", tint)
+
     const setView = (view: string, onLoad = false) => {
       root.dataset.view = view
       views.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.viewSet === view)))
@@ -169,6 +200,7 @@ const dayLink = (dir: "prev" | "next") => {
       const start = () => {
         pin()
         feed.scrollTop = target ? target.offsetTop - feed.offsetTop : 0
+        tint()
       }
       // iOS Safari scrolls too far if asked before the page has finished loading.
       if (!onLoad) start()
@@ -244,7 +276,6 @@ const dayLink = (dir: "prev" | "next") => {
       // A clicked List / Cards button keeps focus, and a key press would then
       // draw the browser's focus ring around it.
       if (views.contains(document.activeElement)) (document.activeElement as HTMLElement).blur()
-      const posters = feed.querySelectorAll<HTMLElement>(".daily-item")
       const top = (i: number) => posters[i].offsetTop - feed.offsetTop
       let from = heading
       if (from < 0) {
@@ -690,7 +721,9 @@ const dayLink = (dir: "prev" | "next") => {
 
   .daily[data-view="cards"] .daily-item {
     --tone: var(--c);
-    grid-template-rows: auto 1fr auto;
+    /* The section and count at the top, then the headline, gist and who posted
+       it as one block, centred between two equal empty rows */
+    grid-template-rows: auto 1fr auto auto 1fr;
     gap: var(--spacing-4);
     height: 100%;
     margin: 0;
@@ -739,7 +772,7 @@ const dayLink = (dir: "prev" | "next") => {
 
   /* Not positioned, so the headline's stretched link covers the whole poster */
   .daily[data-view="cards"] .daily-item-main {
-    align-content: center;
+    grid-row: 3;
     gap: var(--spacing-3);
   }
 
@@ -767,7 +800,9 @@ const dayLink = (dir: "prev" | "next") => {
     opacity: 0.92;
   }
 
+  /* Right under the gist, a row gap (16px) below it */
   .daily[data-view="cards"] .daily-item-src {
+    grid-row: 4;
     position: relative;
     z-index: 1;
     color: inherit;
@@ -797,6 +832,66 @@ const dayLink = (dir: "prev" | "next") => {
     letter-spacing: -0.06em;
     opacity: 0.12;
     pointer-events: none;
+  }
+
+  /* Phones: the poster fills the whole screen, edge to edge and from the very
+     top, as a story does, and the day nav floats over it in the poster's colours
+     (--ink and --tone, copied onto the nav by the script from the poster behind
+     it). Below 42rem the page column is the full width with 20px padding, so
+     -20px reaches the screen edges. Wider screens keep the rounded poster. */
+  @media (max-width: 42rem) {
+    .daily[data-view="cards"] .daily-nav {
+      position: relative;
+      z-index: 1;
+      --ink: var(--ci, var(--color-text-light));
+      --tone: color-mix(in oklab, var(--c, var(--color-background)) var(--daily-fm), #000);
+    }
+
+    .daily[data-view="cards"] .daily-nav[data-tone="1"] {
+      --tone: color-mix(in oklab, var(--c2) var(--daily-fm), #000);
+    }
+
+    .daily[data-view="cards"] .daily-nav[data-tone="2"] {
+      --tone: color-mix(in oklab, var(--c3) var(--daily-fm), #000);
+    }
+
+    .daily[data-view="cards"] .daily-nav[data-tone="3"] {
+      --tone: color-mix(in oklab, var(--c4) var(--daily-fm), #000);
+    }
+
+    .daily[data-view="cards"] .daily-daylink,
+    .daily[data-view="cards"] .daily-daylink:hover,
+    .daily[data-view="cards"] .daily-daylink[data-pending] {
+      color: var(--ink);
+    }
+
+    .daily[data-view="cards"] .daily-views {
+      border-color: color-mix(in srgb, var(--ink) 25%, transparent);
+      background: color-mix(in srgb, var(--ink) 14%, transparent);
+    }
+
+    .daily[data-view="cards"] .daily-views button {
+      color: var(--ink);
+    }
+
+    .daily[data-view="cards"] .daily-views button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--tone);
+      box-shadow: none;
+    }
+
+    /* Pulled up under the nav to the top of the screen (--feed-above less the
+       nav's 16px margin is how far below the screen's top the feed would start) */
+    .daily[data-view="cards"] .daily-feed {
+      height: 100svh;
+      margin: calc(var(--spacing-4) - var(--feed-above, 92px)) calc(-1 * var(--spacing-5)) 0;
+      border-radius: 0;
+    }
+
+    /* The section and count start just below the nav, where the poster used to */
+    .daily[data-view="cards"] .daily-item {
+      padding-top: calc(var(--feed-above, 92px) - var(--spacing-4));
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
