@@ -276,29 +276,45 @@ const dayLink = (dir: "prev" | "next") => {
     // into a loading bar if the page takes a moment (CSS below), as the site's tabs
     // do in Header.astro. Marked on press, because iOS Safari won't start an
     // animation once the next page has started loading.
-    const reset = () => nav.querySelector("[data-pending]")?.removeAttribute("data-pending")
+    // As with the tabs, a switch that dies (a dropped click, a stopped load)
+    // puts the underline back: a press gets a second to become a click, a click
+    // 10 seconds for the next day to show up.
+    let giveUp = 0
+    const reset = () => {
+      clearTimeout(giveUp)
+      nav.querySelector("[data-pending]")?.removeAttribute("data-pending")
+    }
+    const select = (link: HTMLElement) => {
+      if (link.hasAttribute("data-pending")) return
+      reset()
+      link.dataset.pending = ""
+    }
+    const expire = (ms: number) => {
+      clearTimeout(giveUp)
+      giveUp = setTimeout(reset, ms)
+    }
     const dayLink = (e: MouseEvent) => {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null
       return (e.target as Element).closest<HTMLAnchorElement>(".daily-daylink")
     }
     nav.addEventListener("pointerdown", e => {
       const link = e.isPrimary ? dayLink(e) : null
-      if (link && !link.hasAttribute("data-pending")) {
-        reset()
-        link.dataset.pending = ""
-      }
+      if (link) select(link)
     })
     // A press that turns into a scroll or a long-press menu never becomes a click.
     nav.addEventListener("pointercancel", reset)
     nav.addEventListener("pointerup", e => {
       const link = nav.querySelector("[data-pending]")
-      if (link && !link.contains(document.elementFromPoint(e.clientX, e.clientY))) reset()
+      if (!link) return
+      if (link.contains(document.elementFromPoint(e.clientX, e.clientY))) expire(1000)
+      else reset()
     })
     nav.addEventListener("click", e => {
       const link = e.defaultPrevented ? null : dayLink(e)
       if (!link) return
       // Keyboard (Enter) clicks come without a press.
-      link.dataset.pending = ""
+      select(link)
+      expire(10000)
       // The next day opens with its nav where this one is on screen (the script
       // under the article reads this), so the next tap lands on it too.
       try {
@@ -308,9 +324,13 @@ const dayLink = (dir: "prev" | "next") => {
         )
       } catch {}
     })
-    // Going Back can bring this page back from the bfcache mid-switch: undo it.
+    // Going Back can bring this page back from the bfcache mid-switch, and coming
+    // back to the tab or app finds it as it was left: undo it.
     addEventListener("pageshow", e => {
       if (e.persisted) reset()
+    })
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) reset()
     })
 
     // The inline script under the nav has already set the saved view.
@@ -408,8 +428,8 @@ const dayLink = (dir: "prev" | "next") => {
     document.addEventListener("keydown", e => {
       if (!today || e.key.toLowerCase() !== "t" || e.metaKey || e.ctrlKey || e.altKey) return
       if ((e.target as Element).closest?.("input, textarea, [contenteditable]")) return
-      reset()
-      today.dataset.pending = ""
+      select(today)
+      expire(10000)
       location.href = today.href
     })
   }
