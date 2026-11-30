@@ -37,7 +37,8 @@ const dayLink = (dir: "prev" | "next") => {
   if (!target) return "<span></span>"
   const label = `${dir === "prev" ? "Previous" : "Next"} day, ${weekday(target.date)} ${dayMonth(target.date)}`
   const text = dir === "prev" ? `‹ ${weekdayShort(target.date)}` : `${weekdayShort(target.date)} ›`
-  return `<a class="daily-daylink" href="${dayUrl(target)}" rel="${dir}" aria-label="${label}" title="${label}"><span class="daily-daylink-text">${text}</span></a>`
+  const key = dir === "prev" ? "ArrowLeft" : "ArrowRight"
+  return `<a class="daily-daylink" href="${dayUrl(target)}" rel="${dir}" aria-label="${label}" title="${label} (${dir === "prev" ? "←" : "→"})" aria-keyshortcuts="${key}"><span class="daily-daylink-text">${text}</span></a>`
 }
 ---
 
@@ -191,7 +192,7 @@ const dayLink = (dir: "prev" | "next") => {
 <script>
   // List / Cards switch, remembered between visits. Cards pins the day nav to the
   // top of the screen and fills the rest with the feed, which the browser pages
-  // one poster at a time (scroll-snap); arrow keys page it too.
+  // one poster at a time (scroll-snap); ↑ and ↓ page it too.
   const root = document.querySelector<HTMLElement>("[data-daily]")
   if (root) {
     const nav = root.querySelector<HTMLElement>(".daily-nav")!
@@ -315,10 +316,22 @@ const dayLink = (dir: "prev" | "next") => {
     // The inline script under the nav has already set the saved view.
     if (root.dataset.view === "cards") setView("cards", true)
 
-    // Keyboard: posters stack like a phone feed. ↑ / W pushes the next one up
-    // from below and ↓ / S pulls the previous one back down, as in a game;
-    // → and ← do the same. Lowercased, so Caps Lock and Shift still work.
-    const keys: Record<string, number> = { arrowup: 1, w: 1, arrowright: 1, arrowdown: -1, s: -1, arrowleft: -1 }
+    // Keyboard: ← and → open the previous and next day, in either view, through
+    // the day links so they get the same loading underline as a tap.
+    const days: Record<string, string> = { ArrowLeft: "prev", ArrowRight: "next" }
+    document.addEventListener("keydown", e => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
+      if ((e.target as Element).closest?.("input, textarea, [contenteditable]")) return
+      const rel = days[e.key]
+      const link = rel && nav.querySelector<HTMLAnchorElement>(`.daily-daylink[rel="${rel}"]`)
+      if (!link) return
+      e.preventDefault()
+      link.click()
+    })
+
+    // Posters stack like a phone feed. ↑ pushes the next one up from below and
+    // ↓ pulls the previous one back down.
+    const keys: Record<string, number> = { ArrowUp: 1, ArrowDown: -1 }
     // Each press heads for a poster, not "one screen from here": a second press
     // while the first is still scrolling would otherwise start from halfway
     // between posters, and snapping would pull it back to the same one.
@@ -337,7 +350,7 @@ const dayLink = (dir: "prev" | "next") => {
     document.addEventListener("keydown", e => {
       if (root.dataset.view !== "cards" || e.metaKey || e.ctrlKey || e.altKey) return
       if ((e.target as Element).closest?.("input, textarea, [contenteditable]")) return
-      const dir = keys[e.key.toLowerCase()]
+      const dir = keys[e.key]
       if (!dir) return
       e.preventDefault()
       // A clicked List / Cards button keeps focus, and a key press would then
