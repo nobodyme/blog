@@ -64,6 +64,12 @@ export default function rehypeImages({ base = "/", postsDir }) {
     const postDir = path.dirname(file.path)
     const jobs = []
 
+    const topLevelBlocks = tree.children.filter(
+      c =>
+        c.type === "element" ||
+        (c.type === "raw" && String(c.value ?? "").trim().length > 0),
+    )
+
     visitParents(tree, "element", (node, ancestors) => {
       if (node.tagName !== "img") return
       const parent = ancestors.at(-1)
@@ -72,26 +78,32 @@ export default function rehypeImages({ base = "/", postsDir }) {
       const inLink = ancestors.some(
         a => a.type === "element" && a.tagName === "a",
       )
-      jobs.push({ node, parent, src, inLink })
+      // Top-level block containing this image (ancestors[0] is the root tree).
+      const topBlock = ancestors[1] ?? node
+      const blockIndex = topLevelBlocks.indexOf(topBlock)
+      const inTopParagraph =
+        topBlock.type === "element" && topBlock.tagName === "p"
+      jobs.push({ node, parent, src, inLink, blockIndex, inTopParagraph })
     })
 
-    for (const { node, parent, src, inLink } of jobs) {
+    for (const [
+      index,
+      { node, parent, src, inLink, blockIndex, inTopParagraph },
+    ] of jobs.entries()) {
       const imageFile = path.resolve(postDir, src)
-      const {
-        width = MAX_WIDTH,
-        height = MAX_WIDTH,
-        format,
-      } = await displayedImageSize(imageFile)
+      const { width = MAX_WIDTH, height = MAX_WIDTH } =
+        await displayedImageSize(imageFile)
       const presentationWidth = Math.min(MAX_WIDTH, width)
       // Gatsby took the aspect ratio from its smallest (maxWidth / 4) generated image.
       const smallest = Math.round(presentationWidth / 4)
       const paddingBottom =
         (Math.round((smallest * height) / width) / smallest) * 100
-      const placeholderFormat = format === "png" ? "png" : "jpeg"
+      // Encode the 20px blur-up placeholder as lossy WebP (~5x smaller than
+      // lossless PNG, and already supported everywhere Astro's WebP <img>s are).
       const placeholder = await sharp(imageFile)
         .rotate()
         .resize(20)
-        .toFormat(placeholderFormat)
+        .webp({ quality: 50 })
         .toBuffer()
 
       const title = String(node.properties.title ?? "")
@@ -99,6 +111,10 @@ export default function rehypeImages({ base = "/", postsDir }) {
       const caption = title || markdownAlt
       const fileName = path.basename(src, path.extname(src))
       const alt = markdownAlt || fileName.replace(/[^A-Z0-9]/gi, " ")
+      // A post's opening image sits above the fold (LCP candidate): fetch it
+      // eagerly with high priority instead of deferring it behind lazy loading.
+      const isLeadImage =
+        index === 0 && inTopParagraph && blockIndex >= 0 && blockIndex < 3
 
       node.properties = {
         ...node.properties,
@@ -108,7 +124,8 @@ export default function rehypeImages({ base = "/", postsDir }) {
         height: Math.round((height / width) * presentationWidth),
         className: ["gatsby-resp-image-image"],
         style: IMAGE_STYLE,
-        loading: "lazy",
+        loading: isLeadImage ? "eager" : "lazy",
+        ...(isLeadImage && { fetchpriority: "high" }),
         decoding: "async",
       }
 
@@ -119,7 +136,7 @@ export default function rehypeImages({ base = "/", postsDir }) {
           className: ["gatsby-resp-image-background-image"],
           style:
             `padding-bottom: ${paddingBottom}%; position: relative; bottom: 0; left: 0; ` +
-            `background-image: url('data:image/${placeholderFormat};base64,${placeholder.toString("base64")}'); ` +
+            `background-image: url('data:image/webp;base64,${placeholder.toString("base64")}'); ` +
             "background-size: cover; display: block;",
         },
         children: [],

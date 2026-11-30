@@ -39,15 +39,14 @@ As you can see, none of these methods yielded good-enough results. Before entire
 	<figure style="flex:1;min-width:220px;margin:0;">
 		<figcaption style="font-weight:600;margin-bottom:0.25rem;">Original song</figcaption>
 		<audio controls preload="none" style="width:100%;">
-			<!-- Prefer WAV if available, fall back to MP3 -->
-			<source src="song.wav" type="audio/wav">
+			<source src="song.mp3" type="audio/mpeg">
 			Your browser does not support the audio element, try chrome.
 		</audio>
 	</figure>
 	<figure style="flex:1;min-width:220px;margin:0;">
 		<figcaption style="font-weight:600;margin-bottom:0.25rem;">Isolated vocals</figcaption>
 		<audio controls preload="none" style="width:100%;">
-			<source src="vocals.wav" type="audio/wav">
+			<source src="vocals.mp3" type="audio/mpeg">
 			Your browser does not support the audio element, try chrome.
 		</audio>
 	</figure>
