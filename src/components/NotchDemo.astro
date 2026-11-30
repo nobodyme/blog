@@ -4,8 +4,10 @@
 // image. It copies the app's own notch states (see the SkySlip repo's
 // NotchViews.swift): the notch grows small wings with the day's section colours
 // and a count, then once a day drops down with the top story.
-// `animate` loops notch → wings → top story → wings → notch; without it (and for
-// people who turn off motion) the top story stays down.
+// `animate` loops notch → wings → top story → wings → notch. For people who turn
+// on Reduce Motion it dissolves notch → wings → top story once, with nothing
+// moving or changing size, and the story stays down. Without `animate` the top
+// story is down from the start.
 import { PROMPTS_SECTION } from "../content.config"
 import { entries, sectionStyle, weekdayShort, type Day } from "../lib/daily"
 
@@ -264,6 +266,49 @@ const plain = (text: string) => text.replaceAll("`", "")
 
     .is-animated .nd-peek {
       animation: nd-peek 12s ease infinite;
+    }
+  }
+
+  /* Reduce Motion (iOS, macOS, Android's "Remove animations"): the same three
+     states, but as cross-dissolves, the way iOS swaps its own zooms for fades.
+     Each state is its own fixed-size black shape stacked in the notch, so
+     nothing grows or moves; each fades in over the last. It plays once (about
+     3.5s) and stays on the top story instead of looping. */
+  @media (prefers-reduced-motion: reduce) {
+    .is-animated .nd-notch {
+      background: none;
+    }
+
+    .is-animated .nd-notch::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: var(--w-notch);
+      height: var(--notch-h);
+      border-radius: inherit;
+      background: #000;
+      transform: translateX(-50%);
+    }
+
+    .is-animated .nd-pill {
+      border-radius: 0 0 18px 18px;
+      background: #000;
+      animation: nd-fade-in 0.4s 1s ease both;
+    }
+
+    .is-animated .nd-peek {
+      background: #000;
+      animation: nd-fade-in 0.4s 3.1s ease both;
+    }
+  }
+
+  @keyframes nd-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
     }
   }
 
