@@ -249,6 +249,93 @@ const dayLink = (dir: "prev" | "next") => {
     )
     phone.addEventListener("change", tint)
 
+    // Leaving Cards by pulling down. On the first poster there's nothing above
+    // to pull down to, so the feed lets the pull go on to the page (data-first),
+    // which brings the site header back. The page snaps (see the CSS), so it
+    // rests on the header or with the nav pinned, never between. While it isn't
+    // pinned the feed doesn't scroll (data-loose), so a swipe up anywhere moves
+    // the page back to the cards first. A flick from further down stops on the
+    // first poster: browsers only hand a scroll on at the start of a new pull.
+    let edging = 0
+    let first = false
+    const edges = () => {
+      edging = 0
+      const cards = root.dataset.view === "cards"
+      const margin = parseFloat(getComputedStyle(nav).scrollMarginTop)
+      feed.toggleAttribute("data-loose", cards && Math.abs(nav.getBoundingClientRect().top - margin) > 4)
+      const atFirst = cards && feed.scrollTop < 2
+      if (atFirst === first) return
+      first = atFirst
+      feed.toggleAttribute("data-first", first)
+      // Only listened to on the first poster, so scrolling the rest never waits on it
+      if (first) feed.addEventListener("touchmove", pullMove, { passive: false })
+      else feed.removeEventListener("touchmove", pullMove)
+    }
+
+    // iPhone Safari bounces the feed at its top rather than handing the pull on
+    // to the page, so on the first poster a touch that starts by moving down
+    // moves the page by hand (snapping off meanwhile, or it would fight the
+    // finger). On release, a pull past 60px or a quick one goes on to the
+    // header; less springs back. A touch that starts by moving up is the
+    // feed's own, as usual.
+    let pull: { y: number; page: number; last: number[]; prev: number[]; on: boolean } | null = null
+    let settling = 0
+    const settled = () => {
+      settling = 0
+      delete root.dataset.pulling
+    }
+    feed.addEventListener(
+      "touchstart",
+      e => {
+        const y = e.touches[0].clientY
+        pull = first && e.touches.length === 1 && !feed.hasAttribute("data-loose") ? { y, page: scrollY, last: [y, e.timeStamp], prev: [y, e.timeStamp], on: false } : null
+      },
+      { passive: true }
+    )
+    function pullMove(e: TouchEvent) {
+      if (!pull) return
+      const y = e.touches[0].clientY
+      const dy = y - pull.y
+      if (!pull.on) {
+        if (dy === 0) return
+        if (dy < 0 || !e.cancelable || feed.scrollTop > 0) {
+          pull = null
+          return
+        }
+        pull.on = true
+        clearTimeout(settling)
+        root.dataset.pulling = ""
+      }
+      e.preventDefault()
+      scrollTo(0, Math.max(0, pull.page - dy))
+      pull.prev = pull.last
+      pull.last = [y, e.timeStamp]
+    }
+    const pullEnd = (e: TouchEvent) => {
+      const p = pull
+      pull = null
+      if (!p?.on) return
+      const y = e.changedTouches[0]?.clientY ?? p.last[0]
+      // Speed over the last move, in px per ms
+      const speed = (y - p.prev[0]) / Math.max(16, e.timeStamp - p.prev[1])
+      const open = e.type === "touchend" && (y - p.y > 60 || speed > 0.4)
+      scrollTo({ top: open ? 0 : p.page, behavior: reduceMotion.matches ? "auto" : "smooth" })
+      // Snapping comes back once that scroll has stopped (see onEdgeScroll)
+      settling = setTimeout(settled, 150)
+    }
+    feed.addEventListener("touchend", pullEnd, { passive: true })
+    feed.addEventListener("touchcancel", pullEnd, { passive: true })
+
+    const onEdgeScroll = () => {
+      if (!edging) edging = requestAnimationFrame(edges)
+      if (settling) {
+        clearTimeout(settling)
+        settling = setTimeout(settled, 150)
+      }
+    }
+    feed.addEventListener("scroll", onEdgeScroll, { passive: true })
+    addEventListener("scroll", onEdgeScroll, { passive: true })
+
     const setView = (view: string, onLoad = false) => {
       // Switching swaps every post's background at once (its poster colour in
       // Cards, none in List). The List's hover fade would animate that too, and
@@ -260,6 +347,7 @@ const dayLink = (dir: "prev" | "next") => {
       void root.offsetWidth
       delete root.dataset.switching
       views.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.viewSet === view)))
+      edges()
       if (!onLoad) {
         try {
           localStorage.setItem("daily-view", view)
@@ -272,6 +360,7 @@ const dayLink = (dir: "prev" | "next") => {
         pin()
         feed.scrollTop = target ? target.offsetTop - feed.offsetTop : 0
         tint()
+        edges()
       }
       // iOS Safari scrolls too far if asked before the page has finished loading.
       if (!onLoad) start()
@@ -387,6 +476,8 @@ const dayLink = (dir: "prev" | "next") => {
       // A clicked List / Cards button keeps focus, and a key press would then
       // draw the browser's focus ring around it.
       if (views.contains(document.activeElement)) (document.activeElement as HTMLElement).blur()
+      // With the site header showing, a key brings the cards back, as a swipe does
+      if (feed.hasAttribute("data-loose")) return pin()
       glide(current() + dir)
     })
 
@@ -405,6 +496,7 @@ const dayLink = (dir: "prev" | "next") => {
     feed.addEventListener("pointerdown", e => {
       dragged = false
       if (root.dataset.view !== "cards" || e.pointerType !== "mouse" || e.button !== 0) return
+      if (feed.hasAttribute("data-loose")) return
       const at = [e.clientY, e.timeStamp]
       drag = { id: e.pointerId, y: e.clientY, scroll: feed.scrollTop, from: current(), last: at, prev: at }
     })
@@ -1036,6 +1128,32 @@ const dayLink = (dir: "prev" | "next") => {
 
   .daily[data-view="cards"] .daily-feed::-webkit-scrollbar {
     display: none;
+  }
+
+  /* Cards: the page rests either at its top, on the site header, or with the
+     day nav pinned, never between. The script lets a pull on the first poster
+     go on to the page (data-first), and holds the feed still while the page is
+     off its pinned position (data-loose), so a swipe moves the page back. */
+  html:has(.daily[data-view="cards"]) {
+    scroll-snap-type: y mandatory;
+  }
+
+  html:has(.daily[data-view="cards"]) .site-header,
+  .daily[data-view="cards"] .daily-nav {
+    scroll-snap-align: start;
+  }
+
+  /* Off while a pull on the first poster moves the page by hand (see the script) */
+  html:has(.daily[data-view="cards"][data-pulling]) {
+    scroll-snap-type: none;
+  }
+
+  .daily[data-view="cards"] .daily-feed[data-first] {
+    overscroll-behavior-y: auto;
+  }
+
+  .daily[data-view="cards"] .daily-feed[data-loose] {
+    overflow-y: hidden;
   }
 
   /* A mouse drag moves the feed by hand, then glides to a poster (see the script) */
