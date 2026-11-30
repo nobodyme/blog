@@ -22,12 +22,14 @@ const { day, older, newer, showToday = false } = Astro.props
 const todayUrl = url("daily/")
 const pad = (n: number) => String(n).padStart(2, "0")
 const items = entries(day)
+// Each item's place in the whole day (1 to items.length), counted across
+// sections, for its #item-n anchor and the count on its poster
+let n = 0
 const sections = day.sections.map(section => ({
   heading: section.heading,
-  items: items.filter(item => item.heading === section.heading),
+  items: items.filter(item => item.heading === section.heading).map(item => ({ ...item, n: ++n })),
 }))
 const dayUrl = (d: Day) => url(`daily/${d.date}/`)
-let n = 0
 // The day before / after as a named weekday ("‹ Fri", "Sun ›"), either side of
 // the List / Cards switch. A day's name says what it does: round arrows read as
 // moving a card, and a full date competes with the day's own. Empty when there's
@@ -90,12 +92,12 @@ const dayLink = (dir: "prev" | "next") => {
       sections.map(section => (
         <section class="daily-section" style={sectionStyle(section.heading)}>
           <h2 class="daily-sec">{section.heading}</h2>
-          {section.items.map((item, k) => (
-            <article class:list={["daily-item", item.kind]} id={`item-${++n}`}>
+          {section.items.map(item => (
+            <article class:list={["daily-item", item.kind]} id={`item-${item.n}`}>
               <p class="daily-item-meta" aria-hidden="true">
                 <span>{item.heading}</span>
                 <span>
-                  {k + 1} / {section.items.length}
+                  {item.n} / {items.length}
                 </span>
               </p>
               <div class="daily-item-main">
@@ -141,7 +143,7 @@ const dayLink = (dir: "prev" | "next") => {
                 )}
               </p>
               <span class="daily-item-num" aria-hidden="true">
-                {pad(k + 1)}
+                {pad(item.n)}
               </span>
             </article>
           ))}
@@ -149,6 +151,12 @@ const dayLink = (dir: "prev" | "next") => {
       ))
     }
   </div>
+
+  <!-- Cards, with a mouse or trackpad: what the arrow keys do -->
+  <p class="daily-keys">
+    <kbd aria-label="Up">↑</kbd><kbd aria-label="Down">↓</kbd> cards
+    <kbd aria-label="Left">←</kbd><kbd aria-label="Right">→</kbd> days
+  </p>
 
   {/* <SkySlipBar /> */}
 
@@ -200,11 +208,15 @@ const dayLink = (dir: "prev" | "next") => {
     const feed = root.querySelector<HTMLElement>("[data-feed]")!
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)")
 
-    // Keep the nav at the top of the screen, with the feed filling the rest.
+    // Keep the nav at the top of the screen, with the feed filling the rest,
+    // less the key hint under it where that shows (mouse and trackpad only).
+    const keysHint = root.querySelector<HTMLElement>(".daily-keys")!
     const pin = () => {
       const margin = parseFloat(getComputedStyle(nav).scrollMarginTop)
       const above = margin + nav.offsetHeight + parseFloat(getComputedStyle(root).rowGap)
       root.style.setProperty("--feed-above", `${Math.round(above + margin)}px`)
+      const below = keysHint.offsetHeight ? keysHint.getBoundingClientRect().bottom - feed.getBoundingClientRect().bottom : 0
+      root.style.setProperty("--feed-below", `${Math.round(below)}px`)
       if (Math.abs(nav.getBoundingClientRect().top - margin) > 4) nav.scrollIntoView({ block: "start" })
     }
 
@@ -330,7 +342,7 @@ const dayLink = (dir: "prev" | "next") => {
     })
 
     // Posters stack like a phone feed. ↑ pushes the next one up from below and
-    // ↓ pulls the previous one back down.
+    // ↓ pulls the previous one back down. A mouse drag does the same.
     const keys: Record<string, number> = { ArrowUp: 1, ArrowDown: -1 }
     // Each press heads for a poster, not "one screen from here": a second press
     // while the first is still scrolling would otherwise start from halfway
@@ -338,12 +350,31 @@ const dayLink = (dir: "prev" | "next") => {
     // `heading` is that poster until the scroll comes to rest.
     let heading = -1
     let resting = 0
+    const top = (i: number) => posters[i].offsetTop - feed.offsetTop
+    // The poster on screen, or the one a scroll is heading for
+    const current = () => {
+      if (heading >= 0) return heading
+      let i = 0
+      while (i < posters.length - 1 && top(i + 1) <= feed.scrollTop + feed.clientHeight / 2) i++
+      return i
+    }
+    const settle = () => {
+      heading = -1
+      delete feed.dataset.gliding
+    }
+    const glide = (i: number) => {
+      heading = Math.min(Math.max(i, 0), posters.length - 1)
+      feed.scrollTo({ top: top(heading), behavior: reduceMotion.matches ? "auto" : "smooth" })
+      // A poster already in place sends no scroll event to settle on
+      clearTimeout(resting)
+      resting = setTimeout(settle, 100)
+    }
     feed.addEventListener(
       "scroll",
       () => {
         if (heading < 0) return
         clearTimeout(resting)
-        resting = setTimeout(() => (heading = -1), 100)
+        resting = setTimeout(settle, 100)
       },
       { passive: true }
     )
@@ -356,16 +387,69 @@ const dayLink = (dir: "prev" | "next") => {
       // A clicked List / Cards button keeps focus, and a key press would then
       // draw the browser's focus ring around it.
       if (views.contains(document.activeElement)) (document.activeElement as HTMLElement).blur()
-      const top = (i: number) => posters[i].offsetTop - feed.offsetTop
-      let from = heading
-      if (from < 0) {
-        // At rest: start from the poster on screen
-        from = 0
-        while (from < posters.length - 1 && top(from + 1) <= feed.scrollTop + feed.clientHeight / 2) from++
-      }
-      heading = Math.min(Math.max(from + dir, 0), posters.length - 1)
-      feed.scrollTo({ top: top(heading), behavior: reduceMotion.matches ? "auto" : "smooth" })
+      glide(current() + dir)
     })
+
+    // Mouse drag, on computers (touch and trackpads scroll the feed natively).
+    // Snapping is off while the hand moves, or it would fight it. On release, a
+    // drag past a sixth of the poster or a quick flick moves one poster, in the
+    // direction of the drag; anything less springs back. Snapping stays off
+    // until that scroll has come to rest, so it doesn't jump to the nearest
+    // poster on the way. A press that doesn't move is still a click.
+    let drag: { id: number; y: number; scroll: number; from: number; last: number[]; prev: number[] } | null = null
+    let dragged = false
+    // No text selection or link dragging from a poster: a press may become a drag
+    feed.addEventListener("mousedown", e => {
+      if (root.dataset.view === "cards" && e.button === 0) e.preventDefault()
+    })
+    feed.addEventListener("pointerdown", e => {
+      dragged = false
+      if (root.dataset.view !== "cards" || e.pointerType !== "mouse" || e.button !== 0) return
+      const at = [e.clientY, e.timeStamp]
+      drag = { id: e.pointerId, y: e.clientY, scroll: feed.scrollTop, from: current(), last: at, prev: at }
+    })
+    feed.addEventListener("pointermove", e => {
+      if (drag?.id !== e.pointerId) return
+      const dy = e.clientY - drag.y
+      if (!dragged) {
+        if (Math.abs(dy) < 6) return
+        dragged = true
+        feed.setPointerCapture(e.pointerId)
+        feed.dataset.dragging = ""
+        feed.dataset.gliding = ""
+        clearTimeout(resting)
+        heading = -1
+      }
+      feed.scrollTop = drag.scroll - dy
+      drag.prev = drag.last
+      drag.last = [e.clientY, e.timeStamp]
+    })
+    const release = (e: PointerEvent) => {
+      if (drag?.id !== e.pointerId) return
+      const { y, from, prev } = drag
+      drag = null
+      if (!dragged) return
+      delete feed.dataset.dragging
+      const dy = e.clientY - y
+      // Speed over the last move, in px per ms
+      const speed = (e.clientY - prev[0]) / Math.max(16, e.timeStamp - prev[1])
+      const far = feed.clientHeight / 6
+      const dir = e.type === "pointercancel" ? 0 : dy < -far || speed < -0.4 ? 1 : dy > far || speed > 0.4 ? -1 : 0
+      glide(from + dir)
+    }
+    feed.addEventListener("pointerup", release)
+    feed.addEventListener("pointercancel", release)
+    // A drag that ends over a link isn't a click on it
+    feed.addEventListener(
+      "click",
+      e => {
+        if (!dragged) return
+        dragged = false
+        e.preventDefault()
+        e.stopPropagation()
+      },
+      true
+    )
 
     // Copy a prompt: its exact text, without the quotes the page draws round it.
     // writeText is called inside the tap, as iOS Safari requires. If the
@@ -735,10 +819,6 @@ const dayLink = (dir: "prev" | "next") => {
     outline-offset: 2px;
   }
 
-  .daily-item.prompt h3 {
-    font-style: italic;
-  }
-
   .daily-item-gist {
     margin: 0;
     color: var(--color-text);
@@ -946,7 +1026,7 @@ const dayLink = (dir: "prev" | "next") => {
 
   .daily[data-view="cards"] .daily-feed {
     display: block;
-    height: max(360px, calc(100svh - var(--feed-above, 80px)));
+    height: max(360px, calc(100svh - var(--feed-above, 80px) - var(--feed-below, 0px)));
     overflow-y: auto;
     overscroll-behavior: contain;
     scroll-snap-type: y mandatory;
@@ -956,6 +1036,57 @@ const dayLink = (dir: "prev" | "next") => {
 
   .daily[data-view="cards"] .daily-feed::-webkit-scrollbar {
     display: none;
+  }
+
+  /* A mouse drag moves the feed by hand, then glides to a poster (see the script) */
+  .daily[data-view="cards"] .daily-feed[data-gliding] {
+    scroll-snap-type: none;
+  }
+
+  .daily[data-view="cards"] .daily-feed[data-dragging],
+  .daily[data-view="cards"] .daily-feed[data-dragging] * {
+    cursor: grabbing;
+  }
+
+  /* What the arrow keys do, under the poster: Cards, with a mouse or trackpad,
+     where the poster has a column of its own (phones and tablets never show it) */
+  .daily-keys {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (min-width: 42.0625rem) {
+    .daily[data-view="cards"] .daily-keys {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin: calc(-1 * var(--spacing-2)) 0 0;
+      color: var(--color-text-lighter);
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      line-height: 18px;
+    }
+  }
+
+  .daily-keys kbd {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 3px;
+    border: 1px solid var(--color-accent);
+    border-radius: 4px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.6875rem;
+    line-height: 1;
+  }
+
+  /* Space between "cards" and the day keys */
+  .daily-keys kbd:nth-of-type(3) {
+    margin-left: 8px;
   }
 
   .daily[data-view="cards"] .daily-section {
@@ -1098,7 +1229,7 @@ const dayLink = (dir: "prev" | "next") => {
     content: none;
   }
 
-  /* A big faint number for the item's place in its section */
+  /* A big faint number for the item's place in the day */
   .daily[data-view="cards"] .daily-item-num {
     display: block;
     position: absolute;
