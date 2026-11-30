@@ -1395,6 +1395,175 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Emil Kowalski had Claude turn his voiceover and animation skills into a finished explainer video, without Remotion.",
+              "hook": "The agent writes a plain HTML page with a `render(t)` function; Playwright screenshots every frame at 4K and ffmpeg stitches them together.",
+              "body": "The voiceover is synced using Whisper word timestamps, and because it is just HTML the result is easy to review. He uses it for lessons with no screen recording and plans to turn the motion principles into a skill. Main post 971 likes, 452 bookmarks; method reply 11 likes.",
+              "links": [
+                {
+                  "label": "Emil Kowalski's post",
+                  "url": "https://x.com/emilkowalski/status/2126986717299147021"
+                },
+                {
+                  "label": "How it's rendered",
+                  "url": "https://x.com/emilkowalski/status/2127021056959385653"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Formal verification is turning into a practical check for agent-written code.",
+              "hook": "Cindy Sridharan points to two 2026 AWS papers on executable reference models, and OpenCode's Dax found 28 bugs in his app with TLA+.",
+              "body": "Cindy Sridharan says the AWS papers (SOSP and OSDI) show formal methods covering API rewrites, backwards-compatible API evolution, storage internals, migrations and concurrency. Dax joked the 28 bugs 'would never have triggered anyway'. Cindy's posts: 117 likes, 127 bookmarks and 79 likes, 93 bookmarks. Dax's post: 1.5k likes, 370 bookmarks.",
+              "links": [
+                {
+                  "label": "Cindy Sridharan's post",
+                  "url": "https://x.com/copyconstruct/status/2127198663789404456"
+                },
+                {
+                  "label": "AWS papers summary",
+                  "url": "https://x.com/copyconstruct/status/2127196362110603409"
+                },
+                {
+                  "label": "Dax's post",
+                  "url": "https://x.com/thdxr/status/2127118443015213377"
+                }
+              ]
+            },
+            {
+              "headline": "Kevin Ngo used Claude Fable 5.2 and a free library of 307 GLSL shaders to build visual effects for his action RPG.",
+              "hook": "GLSL Studies is a repo of procedural shaders (water, terrain, fur, clouds) made of pure maths that agents can reuse as building blocks.",
+              "body": "Kevin's post: 318 likes, 262 bookmarks. The GLSL Studies repo post by gokayfem (Nov 28): 2.1k likes, 3.3k bookmarks.",
+              "links": [
+                {
+                  "label": "Kevin Ngo's post",
+                  "url": "https://x.com/kevin_t_ngo/status/2127167128587698549"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/gokayfem/glsl-studies"
+                }
+              ]
+            },
+            {
+              "headline": "Viv explains how agent swarms scale search, and why most of that behaviour still lives in the harness.",
+              "hook": "Detailed prompts on how to cooperate, code-enforced separation of sub-groups with set mixing times, and fork-and-flush strategies.",
+              "body": "His view is that effective swarm behaviours will eventually be trained into models natively. 98 likes, 56 bookmarks.",
+              "links": [
+                {
+                  "label": "Viv's post",
+                  "url": "https://x.com/Vtrivedy10/status/2126904253553762805"
+                }
+              ]
+            },
+            {
+              "headline": "Jake Castillo published a Claude skill that reverse-engineers any consumer app's marketing in about 30 minutes.",
+              "hook": "It pulls ads, organic content, creators and app store data from free public sources, using Tinder as the worked example.",
+              "body": "Sources include the Meta Ad Library, TikTok and YouTube via yt-dlp, public Apple and Google store endpoints, and earnings calls; runs in Claude Code or Codex. 125 likes, 411 bookmarks.",
+              "links": [
+                {
+                  "label": "Jake Castillo's post",
+                  "url": "https://x.com/jakecastilloooo/status/2127129261643346055"
+                },
+                {
+                  "label": "The article",
+                  "url": "https://x.com/i/article/2127123195077828608"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "OpenCode Desktop v2.4.3 adds an Automations page for scheduled and event-driven agent tasks.",
+              "hook": "See which session each automation wakes across your servers, and pause, resume or delete them in one place.",
+              "body": "Changelog dated 29 Nov also lists 11 new themes, WCAG 2.2 contrast calibration, per-version approval prompts for MCP skills, and `agent()`/`llm()` in Code Mode behind a flag. Announcement post: 3.4k likes, 1.4k bookmarks.",
+              "links": [
+                {
+                  "label": "OpenCode's post",
+                  "url": "https://x.com/opencode/status/2127112496519528559"
+                },
+                {
+                  "label": "Changelog",
+                  "url": "https://opencode.ai/changelog"
+                }
+              ]
+            },
+            {
+              "headline": "Google Antigravity can now run your Gmail inbox with a /gmail command.",
+              "hook": "Triage unread threads, draft replies that need your explicit approval to send, and label or archive; install it from the plugin marketplace.",
+              "body": "2.0k likes, 529 bookmarks.",
+              "links": [
+                {
+                  "label": "Antigravity's post",
+                  "url": "https://x.com/antigravity/status/2127085180875685897"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Francois Chaubard argues that dedicated AI verifiers, a \"Greptile for X\" outside code, could become a huge product category.",
+              "hook": "As generation gets nearly free, checking the work becomes the bottleneck, and a model grading its own output rarely does as well as a purpose-built reviewer.",
+              "body": "He uses Greptile on every codebase to catch what his coding agent tries to merge and wants the same review layer for all agent work. 80 likes, 114 bookmarks.",
+              "links": [
+                {
+                  "label": "Francois Chaubard's post",
+                  "url": "https://x.com/FrancoisChauba1/status/2127115366728151453"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Poteto",
+              "likes": 3848,
+              "prompt": "be empirical",
+              "setup": "Add it (or \"prove empirically\") to coding-agent prompts.",
+              "why": "Pushes the agent to measure and test its claims instead of reasoning its way to an answer.",
+              "links": [
+                {
+                  "label": "Poteto's post",
+                  "url": "https://x.com/poteto/status/2127183911050690606"
+                }
+              ]
+            },
+            {
+              "author": "Steve Ruiz",
+              "likes": 65,
+              "prompt": "make those microbenchmarks -> make em faster",
+              "setup": "A two-step loop: have the agent write microbenchmarks first, then optimise against them.",
+              "why": "Gives the agent a measurable target before it starts optimising, so speed-ups are proven rather than guessed.",
+              "links": [
+                {
+                  "label": "Steve Ruiz's post",
+                  "url": "https://x.com/steveruizok/status/2127003503432225224"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
