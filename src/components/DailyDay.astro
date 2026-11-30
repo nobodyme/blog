@@ -1159,6 +1159,62 @@ const dayLink = (dir: "prev" | "next") => {
     .daily[data-view="cards"] .daily-item {
       padding-top: calc(var(--feed-above, 92px) - var(--spacing-4));
     }
+
+    /* The poster is one link to the post, so a thumb that missed a day link by
+       a few pixels used to open X. The top of each poster, down past the
+       section and count, belongs to the nav: a cover above the poster's link
+       that does nothing, so a near miss is harmless. */
+    .daily[data-view="cards"] .daily-item-meta {
+      position: relative;
+      z-index: 1;
+    }
+
+    .daily[data-view="cards"] .daily-item-meta::before {
+      content: "";
+      position: absolute;
+      top: calc(var(--spacing-4) - var(--feed-above, 92px));
+      right: calc(-1 * var(--spacing-5));
+      bottom: -12px;
+      left: calc(-1 * var(--spacing-5));
+    }
+
+    /* And the day links take taps across their side of that strip: from the
+       screen's edge to the switch, and from the top of the screen to 12px
+       below the nav (about 120 x 68 instead of 44 x 40) */
+    .daily[data-view="cards"] .daily-nav > :first-child,
+    .daily[data-view="cards"] .daily-nav > :last-child {
+      justify-self: stretch;
+    }
+
+    .daily[data-view="cards"] .daily-nav-end {
+      justify-content: flex-end;
+    }
+
+    .daily[data-view="cards"] .daily-nav-end > [rel="next"] {
+      flex: 1;
+    }
+
+    .daily[data-view="cards"] .daily-daylink {
+      position: relative;
+    }
+
+    .daily[data-view="cards"] .daily-daylink::after {
+      content: "";
+      position: absolute;
+      top: calc(-1 * var(--spacing-4));
+      bottom: -12px;
+      left: 0;
+      right: 0;
+    }
+
+    .daily[data-view="cards"] .daily-daylink[rel="prev"]::after {
+      left: calc(-1 * var(--spacing-5));
+    }
+
+    .daily[data-view="cards"] .daily-nav > .daily-daylink[rel="next"]::after,
+    .daily[data-view="cards"] .daily-today::after {
+      right: calc(-1 * var(--spacing-5));
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
