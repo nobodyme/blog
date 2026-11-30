@@ -96,10 +96,21 @@ const ariaCurrent = (tab: (typeof tabs)[number]) =>
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null
       return link
     }
+    // Nothing tells this page when a switch dies: iOS sometimes drops the click
+    // after a press, and a load can be stopped or lose its connection. The
+    // loading bar then swept until a reload. So a press gets a second to become
+    // a click, and a click 10 seconds for the next page to replace this one
+    // (Safari's own progress bar carries on past that); then the underline goes back.
+    let giveUp = 0
     const reset = () => {
+      clearTimeout(giveUp)
       if (!nav) return
       delete nav.dataset.navigating
       nav.querySelector("[data-pending]")?.removeAttribute("data-pending")
+    }
+    const expire = (ms: number) => {
+      clearTimeout(giveUp)
+      giveUp = setTimeout(reset, ms)
     }
     const select = (link: HTMLAnchorElement) => {
       if (!nav || link.hasAttribute("data-pending")) return
@@ -117,17 +128,24 @@ const ariaCurrent = (tab: (typeof tabs)[number]) =>
     nav?.addEventListener("pointercancel", reset)
     nav?.addEventListener("pointerup", e => {
       const link = nav.querySelector("[data-pending]")
-      if (link && !link.contains(document.elementFromPoint(e.clientX, e.clientY))) reset()
+      if (!link) return
+      if (link.contains(document.elementFromPoint(e.clientX, e.clientY))) expire(1000)
+      else reset()
     })
     // Keyboard (Enter) clicks come without a press.
     nav?.addEventListener("click", e => {
       const link = e.defaultPrevented ? null : tab(e)
-      if (link) select(link)
-      else reset()
+      if (!link) return reset()
+      select(link)
+      expire(10000)
     })
-    // Going Back can restore this page as it was left (bfcache), mid-switch: undo it.
+    // Going Back can restore this page as it was left (bfcache), mid-switch, and
+    // coming back to the tab or app finds it as it was left: undo it.
     window.addEventListener("pageshow", e => {
       if (e.persisted) reset()
+    })
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) reset()
     })
   }
 </script>

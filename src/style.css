@@ -263,10 +263,21 @@ a:focus {
 }
 
 .site-nav a:hover,
-.site-nav a:focus,
+.site-nav a:focus {
+  text-decoration: none;
+}
+
+.site-nav a:focus-visible,
 .site-nav a:active {
   color: var(--color-heading);
-  text-decoration: none;
+}
+
+/* Hover only where there's a pointer: iOS keeps :hover on a tapped tab, which
+   would leave it looking picked after a switch that didn't happen */
+@media (hover: hover) {
+  .site-nav a:hover {
+    color: var(--color-heading);
+  }
 }
 
 /* The underline in the binoculars' blush: under the section you're in, and under
