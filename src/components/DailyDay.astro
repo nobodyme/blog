@@ -87,6 +87,11 @@ const dayLink = (dir: "prev" | "next") => {
     <p class="daily-date">{dayMonth(day.date)}</p>
   </header>
 
+  <p class="daily-note">
+    <span class="daily-note-dot" aria-hidden="true"></span>
+    <span>Curated by AI from X each morning — headlines and gists are AI-written; tap any item for the original post.</span>
+  </p>
+
   <div class="daily-feed" data-feed>
     {
       sections.map(section => (
@@ -162,8 +167,6 @@ const dayLink = (dir: "prev" | "next") => {
 
   <!-- Says "Copied" to screen readers when a prompt's Copy button is pressed -->
   <p class="visually-hidden" role="status" data-copy-status></p>
-
-  {day.source && <p class="daily-source">Source: {day.source}</p>}
 
   <!-- One thread for all of Daily, not one per day: feedback is about the feed. List only. -->
   <Comments heading="Feedback on Daily" term="Feedback on Daily">
@@ -834,6 +837,30 @@ const dayLink = (dir: "prev" | "next") => {
     font-size: 1.125rem;
   }
 
+  /* Compact AI-curation note under the day header (List only): mirrors the
+     surface and blush dot of the home page's Daily bar. */
+  .daily-note {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: calc(-1 * var(--spacing-1)) 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--color-background-secondary);
+    color: var(--color-text-muted);
+    font-size: var(--fontSize-0);
+    line-height: 1.48;
+  }
+
+  .daily-note-dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--bino-blush);
+    transform: translateY(-1px);
+  }
+
   /* ---- List view ---- */
   /* Sections sit only a little further apart than posts: about 45px from a
      post to the next section's label, against 32px between posts */
@@ -1113,12 +1140,6 @@ const dayLink = (dir: "prev" | "next") => {
     transform: scale(0.98);
   }
 
-  .daily-source {
-    margin: 0;
-    color: var(--color-text-lighter);
-    font-size: var(--fontSize-0);
-  }
-
   /* ---- Cards view: one poster per screen ----
      The feed fills the screen below the day nav (--feed-above is set by the
      script from the nav's real height; svh is the height with Safari's toolbars
@@ -1130,8 +1151,8 @@ const dayLink = (dir: "prev" | "next") => {
   }
 
   .daily[data-view="cards"] .daily-head,
+  .daily[data-view="cards"] .daily-note,
   .daily[data-view="cards"] .daily-sec,
-  .daily[data-view="cards"] .daily-source,
   .daily[data-view="cards"] .comment-container {
     display: none;
   }

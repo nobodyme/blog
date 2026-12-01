@@ -83,7 +83,7 @@ Every item, stories and prompts alike, needs at least one x.com post link (`http
 
 ### Fields
 
-On the day object: `date` (`YYYY-MM-DD`, required), `source` (optional—use `"Curated from X"`, never `"Your X feed..."`), and `sections` (required).
+On the day object: `date` (`YYYY-MM-DD`, required), `source` (optional—not shown on the page, which carries its own AI-curation note; omit or use `"Curated from X"`), and `sections` (required).
 
 A story (every section except `Prompts of the day`):
 

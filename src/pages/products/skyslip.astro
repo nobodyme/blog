@@ -30,6 +30,10 @@ const features = [
     title: "Nothing to set up",
     text: "No account, no settings. It opens at login and works offline.",
   },
+  {
+    title: "Curated by AI",
+    text: "Each morning's picks are gathered and summarised from X by AI, with every item linking straight to the source.",
+  },
 ]
 ---
 
@@ -95,15 +99,22 @@ const features = [
     font-size: var(--fontSize-0);
   }
 
-  /* Centred like the hero above, so the page reads down one column */
+  /* Centred like the hero above: three balanced columns on desktop, stacked on phones
+     so the third feature never sits alone on a second row. */
   .skyslip-features {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: var(--spacing-6) var(--spacing-10);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-6);
     margin: 0;
     padding: 0;
     list-style: none;
     text-align: center;
+  }
+
+  @media (max-width: 38rem) {
+    .skyslip-features {
+      grid-template-columns: 1fr;
+    }
   }
 
   .skyslip-features li {
