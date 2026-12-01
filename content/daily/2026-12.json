@@ -1,0 +1,181 @@
+{
+  "days": [
+    {
+      "date": "2026-12-01",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Cursor is now Grok Build, and its Agents Window was rewritten from scratch in about six weeks by a swarm of agents.",
+              "hook": "The new window moves heavy work into worker threads, no longer sits on the IDE, and is built to run dozens or hundreds of agents at once.",
+              "body": "Official write-up: Agents Window loads faster, uses less memory, is 3x more responsive, open beta from 30 Nov; the Grok Build TUI gains Cursor's agent harness and third-party models. Launch post says 3-10x faster. Poteto: paulr_co spun up an agent swarm in Projects for a proof of concept on Dune, the client framework Grok Bot uses, then the team reached parity in roughly six weeks via multiplayer Projects. Launch post 27.6k likes, 4.5k bookmarks; Poteto 8.6k likes, 1.9k bookmarks.",
+              "links": [
+                {
+                  "label": "Grok Build's post",
+                  "url": "https://x.com/build/status/2127470300136964424"
+                },
+                {
+                  "label": "How it was rewritten",
+                  "url": "https://x.com/poteto/status/2127474814063645003"
+                },
+                {
+                  "label": "The announcement",
+                  "url": "https://grok.com/news/cursor-is-now-grok-build"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Emil Kowalski published step-by-step workflows that chain his UI skills in the order he actually uses them.",
+              "hook": "Build Something New runs prototype, animate, break-ui and review-animations, with ready-to-adapt commands for each step.",
+              "body": "Three workflows to start: Build Something New, Fix an Existing App, Build for Mobile. Install with `npx skills@latest add emilkowalski/skills`. 3.2k likes, 4.4k bookmarks.",
+              "links": [
+                {
+                  "label": "Emil Kowalski's post",
+                  "url": "https://x.com/emilkowalski/status/2127373850170020019"
+                },
+                {
+                  "label": "The workflows",
+                  "url": "https://aiforui.dev/build-something-new"
+                }
+              ]
+            },
+            {
+              "headline": "Philipp Schmid explains how agent swarms differ from sub-agents, and the four parts most swarms share.",
+              "hook": "A coordinator or queue, isolated workers, a shared message board, and an independent verifier that posts failures back.",
+              "body": "X article with a worked example of researcher, builder, docs and verifier agents coordinating through board posts and @mentions. 497 likes, 566 bookmarks.",
+              "links": [
+                {
+                  "label": "Philipp Schmid's post",
+                  "url": "https://x.com/_philschmid/status/2127436989637251123"
+                },
+                {
+                  "label": "The article",
+                  "url": "https://x.com/i/article/2127368691373223936"
+                }
+              ]
+            },
+            {
+              "headline": "Bret Taylor released Truss, a programming language designed for code written by agents rather than people.",
+              "hook": "It demands more reasoning at authoring time to prove correctness and performance, a trade that costs agents tokens once instead of costing humans effort.",
+              "body": "Thanksgiving side project; he frames Rust's compile-time memory safety as a small step in the same direction. Repo was brand new (0 stars) when checked. 1.4k likes, 915 bookmarks.",
+              "links": [
+                {
+                  "label": "Bret Taylor's post",
+                  "url": "https://x.com/btaylor/status/2127403713572806907"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/finiteloop/truss"
+                }
+              ]
+            },
+            {
+              "headline": "Tobi Lütke used pi-autoresearch and Neon to build a pure Rust inference server that runs DeepSeek 4.1 Flash at 425 tokens per second on a DGX Station (self-reported).",
+              "hook": "pi-autoresearch 2.0 lets one tool run the benchmark, keep or discard the change by a fixed rule, and commit or undo it, making each experiment about 40% cheaper.",
+              "body": "Tobi says his previous Nvidia-optimised vLLM setup managed 90 TPS. pi-autoresearch 2.0 (davebcn87) removes log_experiment so the model no longer has to remember to log; ~30% faster per experiment, installs with `pi install npm:pi-autoresearch`. Tobi 1.8k likes, 1.1k bookmarks; release post 684 likes, 1.0k bookmarks.",
+              "links": [
+                {
+                  "label": "Tobi Lütke's post",
+                  "url": "https://x.com/tobi/status/2127474727698448777"
+                },
+                {
+                  "label": "pi-autoresearch 2.0",
+                  "url": "https://x.com/davebcn87/status/2127439169030922752"
+                },
+                {
+                  "label": "Release notes",
+                  "url": "https://davebcn87.github.io/pi-autoresearch/simpler-cheaper-faster-stronger.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Mistral released Clipstral, a 1.2B open-weight model that embeds images, video and multilingual text into one shared space.",
+              "hook": "Search, classification and deduplication across messy media collections become a nearest-neighbour lookup, on a single H100 or H200 in your own VPC.",
+              "body": "Released with weights, code and a tech report. Mistral claims the best image and video retrieval of any open-weight multimodal model up to 4B parameters. 2.3k likes, 900 bookmarks.",
+              "links": [
+                {
+                  "label": "Mistral's post",
+                  "url": "https://x.com/MistralAI/status/2127405079850271079"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Anthropic's Claude Security plugin for Claude Code now runs as a GitHub Action that reviews pull requests for vulnerabilities.",
+              "hook": "It suggests fixes you can commit and can block the merge, and also triages findings from existing scanners.",
+              "body": "Also: reduce attack surface and watch scans live. 5.4k likes, 3.8k bookmarks.",
+              "links": [
+                {
+                  "label": "Claude Devs' post",
+                  "url": "https://x.com/ClaudeDevs/status/2127487260300079139"
+                }
+              ]
+            },
+            {
+              "headline": "OpenAI's Codex Cloud can now use a browser and a desktop to build and test features or reproduce bugs.",
+              "hook": "You can try the running app through a private preview link or connect over SSH, with or without a GitHub or GitLab repo.",
+              "body": "1.8k likes, 677 bookmarks.",
+              "links": [
+                {
+                  "label": "OpenAI Devs' post",
+                  "url": "https://x.com/OpenAIDevs/status/2127535412822659537"
+                }
+              ]
+            },
+            {
+              "headline": "Claude Projects is now in beta on Team and Enterprise plans.",
+              "hook": "Hand Claude a large job like an RFP or a code migration and it splits the work into parallel threads; an org Owner has to switch it on first.",
+              "body": "Claude Code Projects public beta expanded the same day. Claude post 5.8k likes, 2.0k bookmarks; Claude Devs post 2.1k likes, 1.2k bookmarks.",
+              "links": [
+                {
+                  "label": "Claude's post",
+                  "url": "https://x.com/claudeai/status/2127510153205608636"
+                },
+                {
+                  "label": "Claude Code Projects",
+                  "url": "https://x.com/ClaudeDevs/status/2127508383783903626"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Ethan Mollick argues the biggest gap in company AI use is that today's tools are single-player in organisations built for groups.",
+              "hook": "Tiny teams are becoming 10 to 100 times more productive and straining everyone around them, which leaves room for genuinely multiplayer AI tools.",
+              "body": "Essay 'The Organizational AI Gap' covers the political infighting and coordination problems, and compares several approaches to multiplayer AI with pros and cons. 541 likes, 601 bookmarks.",
+              "links": [
+                {
+                  "label": "Ethan Mollick's post",
+                  "url": "https://x.com/emollick/status/2127528579454107995"
+                },
+                {
+                  "label": "The essay",
+                  "url": "https://www.oneusefulthing.org/p/the-organizational-ai-gap"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
