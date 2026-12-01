@@ -1,7 +1,12 @@
-// Port of gatsby-remark-prismjs (default options) so code blocks keep the exact
-// markup and Prism tokens the Gatsby site produced:
-//   <div class="gatsby-highlight" data-language="x"><pre class="language-x"><code class="language-x">…</code></pre></div>
-// Inline code becomes <code class="language-text">…</code>, which picks up the Prism theme.
+// Highlights fenced code blocks with Prism at build time (zero client JS for
+// syntax highlighting). Language blocks get a clean header + scrollable body:
+//   <div class="code-block" data-language="x">
+//     <div class="code-block-header"><span class="code-block-lang">x</span></div>
+//     <div class="code-block-body"><pre class="language-x"><code class="language-x">…</code></pre></div>
+//   </div>
+// Plain `text` fences (outputs, notes, prompts) omit the header so they read
+// distinctly from source code and wrap cleanly. The Copy button is attached on
+// blog post pages by [...slug].astro so RSS feeds stay clean.
 import Prism from "prismjs"
 import loadLanguages from "prismjs/components/index.js"
 import { visit } from "unist-util-visit"
@@ -39,14 +44,22 @@ export default function remarkPrism() {
       const lang = /^[\w#+.-]+$/.test(requested) ? requested : "text"
       const cls = `language-${lang}`
       node.type = "html"
-      node.value =
-        `<div class="gatsby-highlight" data-language="${lang}">` +
-        `<pre class="${cls}"><code class="${cls}">${highlight(lang, node.value)}</code></pre>` +
-        `</div>`
+      if (lang === "text") {
+        node.value =
+          `<div class="code-block code-block-text" data-language="text">` +
+          `<pre class="language-text"><code class="language-text">${escapeHtml(node.value)}</code></pre>` +
+          `</div>`
+      } else {
+        node.value =
+          `<div class="code-block" data-language="${lang}">` +
+          `<div class="code-block-header"><span class="code-block-lang">${lang}</span></div>` +
+          `<div class="code-block-body"><pre class="${cls}"><code class="${cls}">${highlight(lang, node.value)}</code></pre></div>` +
+          `</div>`
+      }
     })
     visit(tree, "inlineCode", node => {
       node.type = "html"
-      node.value = `<code class="language-text">${escapeHtml(node.value)}</code>`
+      node.value = `<code>${escapeHtml(node.value)}</code>`
     })
   }
 }
