@@ -9,7 +9,7 @@
           "items": [
             {
               "headline": "Cursor is now Grok Build, and its Agents Window was rewritten from scratch in about six weeks by a swarm of agents.",
-              "hook": "The new window moves heavy work into worker threads, no longer sits on the IDE, and is built to run dozens or hundreds of agents at once.",
+              "hook": "The new window is 3x more responsive and uses less memory, with heavy work moved into worker threads; it is in open beta now.",
               "body": "Official write-up: Agents Window loads faster, uses less memory, is 3x more responsive, open beta from 30 Nov; the Grok Build TUI gains Cursor's agent harness and third-party models. Launch post says 3-10x faster. Poteto: paulr_co spun up an agent swarm in Projects for a proof of concept on Dune, the client framework Grok Bot uses, then the team reached parity in roughly six weeks via multiplayer Projects. Launch post 27.6k likes, 4.5k bookmarks; Poteto 8.6k likes, 1.9k bookmarks.",
               "links": [
                 {
@@ -33,7 +33,7 @@
           "items": [
             {
               "headline": "Emil Kowalski published step-by-step workflows that chain his UI skills in the order he actually uses them.",
-              "hook": "Build Something New runs prototype, animate, break-ui and review-animations, with ready-to-adapt commands for each step.",
+              "hook": "Try three designs, animate your pick, stress-test it with worst-case data, then get an Approve or Block review of the motion before your PR.",
               "body": "Three workflows to start: Build Something New, Fix an Existing App, Build for Mobile. Install with `npx skills@latest add emilkowalski/skills`. 3.2k likes, 4.4k bookmarks.",
               "links": [
                 {
@@ -48,7 +48,7 @@
             },
             {
               "headline": "Philipp Schmid explains how agent swarms differ from sub-agents, and the four parts most swarms share.",
-              "hook": "A coordinator or queue, isolated workers, a shared message board, and an independent verifier that posts failures back.",
+              "hook": "A coordinator, isolated workers, a shared message board and an independent verifier; the catch is token cost, so one agent is cheaper for small tasks.",
               "body": "X article with a worked example of researcher, builder, docs and verifier agents coordinating through board posts and @mentions. 497 likes, 566 bookmarks.",
               "links": [
                 {
@@ -63,7 +63,7 @@
             },
             {
               "headline": "Bret Taylor released Truss, a programming language designed for code written by agents rather than people.",
-              "hook": "It demands more reasoning at authoring time to prove correctness and performance, a trade that costs agents tokens once instead of costing humans effort.",
+              "hook": "Agents spend extra tokens when writing code to prove its correctness and performance, trading a one-off token cost for lasting reliability.",
               "body": "Thanksgiving side project; he frames Rust's compile-time memory safety as a small step in the same direction. Repo was brand new (0 stars) when checked. 1.4k likes, 915 bookmarks.",
               "links": [
                 {
@@ -78,7 +78,7 @@
             },
             {
               "headline": "Tobi Lütke used pi-autoresearch and Neon to build a pure Rust inference server that runs DeepSeek 4.1 Flash at 425 tokens per second on a DGX Station (self-reported).",
-              "hook": "pi-autoresearch 2.0 lets one tool run the benchmark, keep or discard the change by a fixed rule, and commit or undo it, making each experiment about 40% cheaper.",
+              "hook": "Up from 90 on his Nvidia-optimised vLLM setup. pi-autoresearch 2.0 decides keep or discard itself, which its authors measure at about 40% cheaper per experiment.",
               "body": "Tobi says his previous Nvidia-optimised vLLM setup managed 90 TPS. pi-autoresearch 2.0 (davebcn87) removes log_experiment so the model no longer has to remember to log; ~30% faster per experiment, installs with `pi install npm:pi-autoresearch`. Tobi 1.8k likes, 1.1k bookmarks; release post 684 likes, 1.0k bookmarks.",
               "links": [
                 {
@@ -102,7 +102,7 @@
           "items": [
             {
               "headline": "Mistral released Clipstral, a 1.2B open-weight model that embeds images, video and multilingual text into one shared space.",
-              "hook": "Search, classification and deduplication across messy media collections become a nearest-neighbour lookup, on a single H100 or H200 in your own VPC.",
+              "hook": "Mistral claims the best retrieval of any open-weight multimodal model up to 4B, on one H100 or H200; search and deduplication become nearest-neighbour lookups.",
               "body": "Released with weights, code and a tech report. Mistral claims the best image and video retrieval of any open-weight multimodal model up to 4B parameters. 2.3k likes, 900 bookmarks.",
               "links": [
                 {
@@ -118,7 +118,7 @@
           "items": [
             {
               "headline": "Anthropic's Claude Security plugin for Claude Code now runs as a GitHub Action that reviews pull requests for vulnerabilities.",
-              "hook": "It suggests fixes you can commit and can block the merge, and also triages findings from existing scanners.",
+              "hook": "It suggests fixes you can commit, can block the merge, and also triages scanner findings and lets you watch scans live.",
               "body": "Also: reduce attack surface and watch scans live. 5.4k likes, 3.8k bookmarks.",
               "links": [
                 {
@@ -129,7 +129,7 @@
             },
             {
               "headline": "OpenAI's Codex Cloud can now use a browser and a desktop to build and test features or reproduce bugs.",
-              "hook": "You can try the running app through a private preview link or connect over SSH, with or without a GitHub or GitLab repo.",
+              "hook": "Open the running app through a private preview link or over SSH, starting with no repo in the Default environment or with a GitHub or GitLab repo.",
               "body": "1.8k likes, 677 bookmarks.",
               "links": [
                 {
@@ -140,7 +140,7 @@
             },
             {
               "headline": "Claude Projects is now in beta on Team and Enterprise plans.",
-              "hook": "Hand Claude a large job like an RFP or a code migration and it splits the work into parallel threads; an org Owner has to switch it on first.",
+              "hook": "Give it a large job like answering an RFP or a code migration and it splits the work into threads and runs them in parallel.",
               "body": "Claude Code Projects public beta expanded the same day. Claude post 5.8k likes, 2.0k bookmarks; Claude Devs post 2.1k likes, 1.2k bookmarks.",
               "links": [
                 {
@@ -160,7 +160,7 @@
           "items": [
             {
               "headline": "Ethan Mollick argues the biggest gap in company AI use is that today's tools are single-player in organisations built for groups.",
-              "hook": "Tiny teams are becoming 10 to 100 times more productive and straining everyone around them, which leaves room for genuinely multiplayer AI tools.",
+              "hook": "A few teams of two or three people are 10 to 100 times more productive with AI, straining everyone around them; he maps four ways to make AI multiplayer.",
               "body": "Essay 'The Organizational AI Gap' covers the political infighting and coordination problems, and compares several approaches to multiplayer AI with pros and cons. 541 likes, 601 bookmarks.",
               "links": [
                 {
