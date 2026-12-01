@@ -88,8 +88,7 @@ const dayLink = (dir: "prev" | "next") => {
   </header>
 
   <p class="daily-note">
-    <span class="daily-note-dot" aria-hidden="true"></span>
-    <span>Curated by AI from X each morning — headlines and gists are AI-written; tap any item for the original post.</span>
+    Curated by AI from X each morning — headlines and gists are AI-written; tap any item for the original post.
   </p>
 
   <div class="daily-feed" data-feed>
@@ -837,28 +836,16 @@ const dayLink = (dir: "prev" | "next") => {
     font-size: 1.125rem;
   }
 
-  /* Compact AI-curation note under the day header (List only): mirrors the
-     surface and blush dot of the home page's Daily bar. */
+  /* Compact AI-curation note under the day header (List only): matches the
+     surface and radius of the home page's Daily bar. */
   .daily-note {
-    display: flex;
-    align-items: baseline;
-    gap: 9px;
     margin: calc(-1 * var(--spacing-1)) 0 0;
-    padding: 10px 12px;
+    padding: 10px 14px;
     border-radius: 10px;
     background: var(--color-background-secondary);
     color: var(--color-text-muted);
     font-size: var(--fontSize-0);
     line-height: 1.48;
-  }
-
-  .daily-note-dot {
-    flex: none;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--bino-blush);
-    transform: translateY(-1px);
   }
 
   /* ---- List view ---- */
