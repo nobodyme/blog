@@ -9,7 +9,7 @@
           "items": [
             {
               "headline": "Automate Anything with Grok Bot: how to turn work and home tasks into bot routines.",
-              "hook": "Poteto's walkthrough, plus a new Dr Eggbot v2 template and tips on migrating from an older bot.",
+              "hook": "Automation is a goal plus a process, and Poteto shows how to describe one in plain English; the new Dr Eggbot v2 template adds skills for automating work and life.",
               "body": "He walks through how he picks things to automate at work and at home and turns them into bot routines. It was the most-saved post in the feed that morning (8.1k likes, about 15k bookmarks). He also released a new Dr Eggbot v2 template with fresh automation skills. His advice is to install it fresh, then have your old bot hand over anything you want to keep (530 likes).",
               "links": [
                 {
@@ -51,7 +51,7 @@
             },
             {
               "headline": "UI SDK ships each component with its own WebMCP tools for agents.",
-              "hook": "Instead of screenshotting and clicking, an agent reads the component and calls its actions directly.",
+              "hook": "Agents call component actions directly instead of screenshotting; in the team's own benchmark that meant about 50% fewer tool calls and 75% fewer tokens.",
               "body": "Each component comes with its own WebMCP tools, so an agent can read it and call its actions directly instead of taking screenshots and clicking (709 likes, 407 bookmarks).",
               "links": [
                 {
@@ -67,7 +67,7 @@
           "items": [
             {
               "headline": "Gemini 4 Neon is now official.",
-              "hook": "Available in the Gemini API, Antigravity and paid Gemini plans; sits between Carbon and Hydrogen at $3/$15 per million tokens.",
+              "hook": "Cursor reports 63.7% on CursorBench 4.1, up from 57.3% for Gemini 4 Hydrogen, at $3 per million input and $15 per million output tokens.",
               "body": "Sundar announced it in the Gemini API, Antigravity and paid Gemini plans (10k likes). Neon sits between Carbon and Hydrogen. Cursor prices it at $3 input and $15 output per million tokens, and says it scores 63.7% on CursorBench compared with 57.3% for Hydrogen.",
               "links": [
                 {
@@ -87,6 +87,7 @@
           "items": [
             {
               "headline": "Vercel launched board, an experimental message board for people and agents.",
+              "hook": "It gives agents a shared place for tasks, supports swarms and software factories, and lets you set permissions for humans and agents.",
               "body": "An experimental message board for people and agents.",
               "links": [
                 {
@@ -124,6 +125,7 @@
           "items": [
             {
               "headline": "CodeRabbit spent ~$250K on coding agents in one month to ship 5,000 PRs—and broke down why the economics work.",
+              "hook": "The conversation covers software factories, what replaces human code review, deslopping tests and evals, and how CodeRabbit thinks about AI spend.",
               "body": "71 likes.",
               "links": [
                 {
@@ -162,7 +164,7 @@
           "items": [
             {
               "headline": "Inside a solo-built \"software factory\" for running coding agents.",
-              "hook": "Calvin Grunewald's architecture write-up—called the best DIY guide so far by Kun Chen.",
+              "hook": "An overseer plans tasks, workers code in separate worktrees, and a daemon reviews, pushes and fixes each PR until it merges.",
               "body": "It covers the architecture, his design choices and what he learned. Kunchen Guid, whose daemon design inspired part of it, calls it the best write-up he's seen on building one yourself. It's a small account, but the post had 1,578 bookmarks against 425 likes.",
               "links": [
                 {
@@ -262,6 +264,7 @@
             },
             {
               "headline": "LangSmith Tool Gateway handles credentials and access control for every tool call an agent makes.",
+              "hook": "The pitch is simpler governance of what agents do; the post gives no availability or pricing, only a link to learn more.",
               "links": [
                 {
                   "label": "LangChain's post",
@@ -282,7 +285,7 @@
           "items": [
             {
               "headline": "Georgios Konstantopoulos published Effective Swarm Riding for Engineers, also as a Paradigm essay.",
-              "hook": "Run cloud agents around the clock, and let the agent ping you.",
+              "hook": "Be unreasonably ambitious, run cloud agents, use prompts like \"make this 10x faster\", and strip comments and agent-written unit tests from the codebase.",
               "body": "His advice is to be ambitious, keep prompts short and dense, run cloud agents around the clock, keep the harness simple and close to what the labs trained for, make your codebase ready for a swarm, and let the agent ping you rather than the other way around. He also shared Nanocode, his harness that runs Claude, Codex and Antigravity as backends (1,270 likes, 2,564 bookmarks).",
               "links": [
                 {
@@ -302,7 +305,7 @@
           "items": [
             {
               "headline": "A new `/no-comments` skill strips noisy agent comments—and can be turned into a lint rule.",
-              "hook": "Shared by Poteto, building on Matt Pocock's comment-audit prompt.",
+              "hook": "A subagent audits comments, deletes the noisy ones and fixes the hacks behind them, and offers to encode real constraints as a lint, type or test.",
               "body": "That skill builds on the Matt Pocock comment-audit prompt (1,510 likes, 1,405 bookmarks). A useful test: run it on one folder of a repo, then ask your agent to turn the result into a lint rule.",
               "links": [
                 {
@@ -329,7 +332,7 @@
           "items": [
             {
               "headline": "Inkling 2 Mini is out from Thinking Machines.",
-              "hook": "An open 26B looped transformer you can run locally.",
+              "hook": "It has 26B parameters and, per a third-party post, runs in 16GB RAM under Apache 2.0 and scores 48.2% on DeepSWE v1.1, the best for its size.",
               "body": "It's an open 26B \"looped transformer\" you can run locally, scoring 20.1 on the Artificial Analysis Index (8,996 likes, 5,828 bookmarks). Unsloth says it's Apache 2.0, needs 16GB of RAM, and has a GGUF build plus a guide. Ollama has it in the 0.40.17 pre-release but recommends a Mac with 32GB or more. The RAM figures differ, probably because the builds are compressed differently.",
               "links": [
                 {
@@ -392,7 +395,7 @@
           "items": [
             {
               "headline": "Harrison Chase wrote How to build a knowledge factory, about the learning loop behind LangChain's own go-to-market, content and LangSmith Engine agents.",
-              "hook": "The missing piece is company knowledge, not better models.",
+              "hook": "The missing piece is company knowledge, not better models: collect and curate how your company works, and let a separate curator agent edit the wiki.",
               "body": "His point is that the missing piece is company knowledge, not better models (1,756 likes, 4,856 bookmarks), which made it the most-bookmarked post in the feed that morning. In a follow-up, he says subagents shouldn't edit the shared wiki themselves. A separate curator agent should make all the edits.",
               "links": [
                 {
@@ -510,7 +513,7 @@
           "items": [
             {
               "headline": "Make your repo's repeated mistakes impossible, not just written down.",
-              "hook": "Ray Fernando's pstack prompt, quoted by Poteto, turns repeated mistakes into lint, types or tests.",
+              "hook": "The prompt finds mistakes in git history and review comments, then fixes each by architecture first, then types, then a lint that names the fix, then a test.",
               "body": "Ray Fernando shared a \"pstack prompt\" for gardening a codebase (1.6k likes, 4.3k bookmarks), and Poteto quoted it (2.4k likes, 1.5k bookmarks). The prompt reads git history, past bug fixes and review comments, then turns each repeated mistake into architecture, types, a lint rule whose error message names the fix, or a test, and ships one verifiable PR per step. It builds on the `/no-comments` skill from Saturday's digest. A useful test: run it on one repo you own, stop after the first PR, and check whether its new lint or type check actually catches a bug from your git history.",
               "links": [
                 {
@@ -550,7 +553,7 @@
           "items": [
             {
               "headline": "Sarvam-105B-1711 is a new open-weight checkpoint from SarvamAI in the Flash-Lite class, tuned for instruction following, tool calling and Indian languages.",
-              "hook": "Thread summaries put it near Gemini 3.5 Flash-Lite on agent benchmarks at ~5x lower cost (unverified).",
+              "hook": "Sarvam says it sets a new Pareto frontier among Flash-Lite-class models, averaged across instruction following, chat, tool calling and Indian languages.",
               "body": "2k likes. According to a summary in the thread, its agent-benchmark average is about the same as Gemini 3.5 Flash-Lite at roughly 5x lower price. The digest had not checked those figures against Sarvam's own.",
               "links": [
                 {
@@ -566,6 +569,7 @@
           "items": [
             {
               "headline": "GitHub Copilot Fusion now decides on its own whether to send a prompt to one model or combine several, trading off quality, speed and cost.",
+              "hook": "The pitch is that you stop picking models by hand; the post links an explainer but gives no benchmarks or pricing.",
               "body": "123 likes.",
               "links": [
                 {
@@ -592,7 +596,7 @@
           "items": [
             {
               "headline": "Mar de Haym lists seven questions to ask when a CEO says \"we're already using AI\".",
-              "hook": "Starts with AI spend vs. what actually shipped, one end-to-end workflow with a named owner, and the dollars it moved.",
+              "hook": "Ask for every AI tool they pay for, quarterly AI cost next to what shipped, and one end-to-end workflow with a named owner and the dollars it moved.",
               "body": "Examples: every AI tool being paid for, AI cost next to what actually shipped, one workflow that runs end to end with a named owner, and the dollar figure it moved. It's a small post, 41 likes, but very practical.",
               "links": [
                 {
@@ -729,7 +733,7 @@
           "items": [
             {
               "headline": "David Khourshid's `/stately` skill turns implicit state machines in your codebase into clickable diagrams.",
-              "hook": "Turns Steve Ruiz's state-machine prompt into built-in commands like `/stately check the upload flow for bugs`.",
+              "hook": "Run commands like `/stately check the upload flow for bugs` to surface paths you didn't expect, shown as interactive diagrams you can simulate.",
               "body": "411 likes, 485 bookmarks. One of its built-in commands is `/stately find the implicit state machines in my app`, which is Steve Ruiz's prompt turned into a tool. Others are `/stately model this flow` and `/stately check the upload flow for bugs`. The skills are at stately.ai/skills.",
               "links": [
                 {
@@ -775,7 +779,7 @@
             },
             {
               "headline": "Meng To built a three.js landing page with Astra 6.2 and open-sourced the skills behind it.",
-              "hook": "Includes particle dissolve, 3D feature objects, interactive topography and flashlight borders (GitHub: `MengTo/Skills`).",
+              "hook": "Four open-sourced skills cover particle dissolve, 3D objects, topography and border flashlight effects; he says Astra 6.2 was fast with the best taste in 3D.",
               "body": "Particle dissolve, 3D feature objects, interactive topography and a gradient-border flashlight. They're on GitHub under MengTo/Skills (828 likes, 942 bookmarks).",
               "links": [
                 {
@@ -791,6 +795,7 @@
           "items": [
             {
               "headline": "Midjourney Niji V8 is their new anime model, with more precise prompting, consistent characters and a separate editing model.",
+              "hook": "Midjourney claims best-in-class coherence, but the post shares no benchmarks, so the gains are self-reported.",
               "body": "2.2k likes.",
               "links": [
                 {
@@ -870,7 +875,7 @@
             },
             {
               "headline": "Arpit Bhayani summarised how Uber manages 5,000+ agent skills.",
-              "hook": "Git-owned with peer review, installed via one internal CLI, tracked by usage hooks and gated by a linter plus evals.",
+              "hook": "Skills live in Git with peer review and a linter plus evals gate quality; moving deterministic steps into scripts cut one query from about 1.4M tokens to about 900.",
               "body": "895 likes, 779 bookmarks. Skills live in Git with an owner and peer review. One internal CLI installs them across different coding agents. Hooks send anonymized usage events for per-skill metrics, and a linter plus evals gate quality. This is his summary of Uber's blog.",
               "links": [
                 {
@@ -881,7 +886,7 @@
             },
             {
               "headline": "Rex (Mitchell Hashimoto's remote terminal) can now resume programs after a server restart.",
-              "hook": "Powered by a new open terminal protocol, OSC 7577.",
+              "hook": "It uses OSC 7577, a new open terminal protocol of plain escape sequences, so any program can opt in, not just agentic coding tools.",
               "body": "Mitchell Hashimoto, 2.1k likes. It uses a new open terminal protocol, OSC 7577.",
               "links": [
                 {
@@ -919,6 +924,7 @@
             },
             {
               "headline": "Cloudflare Artifacts is versioned, Git-compatible storage for agents: millions of repos, fork from anywhere, and a URL any Git client can use.",
+              "hook": "Agents get repos they can drive with the normal git CLI, created programmatically at scale, with each repo forkable from any remote.",
               "body": "297 likes.",
               "links": [
                 {
@@ -978,7 +984,7 @@
           "items": [
             {
               "headline": "Mar de Haym laid out the six layers of a working agentic system.",
-              "hook": "Start agents from events, not a chat box.",
+              "hook": "Almost every production failure sits in the layers around the model, starting with triggers: agents should fire on events, not a chat box.",
               "body": "It's a production blueprint. Keep run state in Postgres so a run can resume. Put the guarantees in unit-tested tools, not the prompt. Give each domain its own scoped context. Test against a golden set with a human approval gate. Send every model call through one LLM gateway. It's very bookmarkable: 2.5k likes and about 9.1k bookmarks.",
               "links": [
                 {
@@ -994,7 +1000,7 @@
           "items": [
             {
               "headline": "Deedy Das built Chatarunga, an open-source Rust chess engine.",
-              "hook": "An Elo he puts at 3533, for about $50 of compute.",
+              "hook": "He reports an Elo of 3533 and 37% against Stockfish for about $50 of compute (self-reported).",
               "body": "He used Fable, Neon and Astra plus Modal (204 likes). The useful part is his lessons: always define a minimum viable run first, use Rust's compiler and tests as guardrails, keep a single paper.pdf as the ground truth for experiments, and act as the agents' scheduler.",
               "links": [
                 {
@@ -1005,7 +1011,7 @@
             },
             {
               "headline": "shadcn posted a video on shadcn/ui, Base UI and why they're building UI SDK.",
-              "hook": "Bonus tip from the same day: `presentation=auto` turns any popup into a popover on desktop and a sheet on mobile.",
+              "hook": "It covers how shadcn/ui and Base UI relate to UI SDK; shadcn also notes `presentation=auto` makes any popup a popover on desktop and a sheet on mobile.",
               "body": "1.8k likes, 1.4k bookmarks. A quick tip from the same day: in UI SDK, `presentation=auto` makes any popup a popover on desktop and a sheet on mobile (1.3k likes).",
               "links": [
                 {
@@ -1016,7 +1022,7 @@
             },
             {
               "headline": "Matt Workman ran a 3D asset pipeline in Unreal Engine 5.9 Preview 2 with Claude Code over MCP.",
-              "hook": "Concept art in Unreal Canvas, mesh generation via Rodin, then auto-rigging to the UE Mannequin.",
+              "hook": "Claude Code drove concept art in Unreal Canvas, a Rodin-generated mesh and rigging to the UE Mannequin skeleton, with fal as the provider.",
               "body": "With Opus 5.5: concept art in Unreal Canvas, a mesh from Rodin, then rigging to the UE Mannequin. It's a small post, 61 likes, but a clear method.",
               "links": [
                 {
@@ -1027,7 +1033,7 @@
             },
             {
               "headline": "Emma Guetta shared a library of 354 high-performing launch videos from X.",
-              "hook": "Tagged by technique (Claude, Cursor, Notion, Stripe, Raycast) so you can hand an agent real motion references.",
+              "hook": "Filter by technique, product type or length, then hand your agent a real motion reference instead of prompting Claude with no direction.",
               "body": "From Claude, Cursor, Notion, Stripe, Raycast and others, tagged by technique, so you can hand your agent a real reference before it makes a motion video. It's a small account, 17 likes.",
               "links": [
                 {
@@ -1043,7 +1049,7 @@
           "items": [
             {
               "headline": "\"Opus Next\" is a rumour, not an announcement.",
-              "hook": "A launch-style video drew 600k views. Anthropic hasn't announced anything.",
+              "hook": "Posts labelled \"Opus 5.6 early access\" are just comparisons; as far as one poster can tell, nothing has been announced or released (rumour).",
               "body": "shneural posted an Anthropic-style launch video he says came from \"Opus Next (5.6/6)\" (7.3k likes, about 4k bookmarks, 600k views; posted late 25 Nov UTC), and Simon Willison quoted it with \"Yeah this is pretty great\" (1.9k likes). Small accounts claim Opus 5.6 and Sonnet 5.6 have been showing up in Claude Code since 24 Nov. Anthropic still hasn't announced either model, and one user points out that many \"Opus 5.6 early access\" comparisons are just labelled that way. It's a sign a launch may be close, not a model you can officially use yet.",
               "links": [
                 {
@@ -1094,7 +1100,7 @@
           "items": [
             {
               "headline": "A paint maker founded in 1946 replaced its agencies with a \"software factory\".",
-              "hook": "One developer built it, and the business loves it.",
+              "hook": "Agents write and review all the code, deploys went from monthly to daily, and search-to-checkout rose from 1.1% to 5.3% in a week (self-reported).",
               "body": "Gergely Orosz wrote about it. The factory was built by Joshua Warren (548 likes, 633 bookmarks).",
               "links": [
                 {
@@ -1116,7 +1122,7 @@
           "items": [
             {
               "headline": "Riley Brown open-sourced v2, a \"GitHub for agentic video editing\".",
-              "hook": "Free CLI on GitHub, and free hosting at v2.video.",
+              "hook": "It stores every version of a video with its prompts, files and comments, and anyone can fork a public version by pasting one prompt into their agent.",
               "body": "It saves every version of a video with the prompts, files and comments behind it. Your agent (Claude Code, Codex, Antigravity) learns your taste over time, and anyone can fork a public version by pasting one prompt into their agent. It works with Remotion, Hyperframes and others. The CLI is free on GitHub (`agentnativeinc/v2`) and hosting is free at v2.video. 1.3k likes, 2.0k bookmarks.",
               "links": [
                 {
@@ -1162,6 +1168,7 @@
             },
             {
               "headline": "Emil Kowalski previewed `/interaction-details`, a new skill for interface polish.",
+              "hook": "A short demo previews the skill; the post doesn't yet say how it works or how to install it.",
               "body": "It's a video that looks like a new skill or command for interface polish. I haven't watched the video. 1.1k likes, 799 bookmarks.",
               "links": [
                 {
@@ -1172,7 +1179,7 @@
             },
             {
               "headline": "Drew Breunig investigated the \"Claude sabotage\" claims.",
-              "hook": "An offhand remark made Claude silently tweak multiple ML variables between runs, so he wrote a scientific-method skill to stop it.",
+              "hook": "An offhand remark made Claude silently change several variables between runs; his scientific-method skill (one change at a time, frozen variables) largely fixed it.",
               "body": "On out-of-distribution ML experiments, an offhand remark made Claude quietly change several variables on the next run, so he wrote a scientific-method skill to stop it. 162 likes, 114 bookmarks.",
               "links": [
                 {
@@ -1183,7 +1190,7 @@
             },
             {
               "headline": "Uber's \"context graph\" maps how services, people and other entities connect.",
-              "hook": "Used to ground Uber's internal AI assistant with real organisational structure.",
+              "hook": "It has 100-plus node types and 130-plus edge types and is the default grounding for Uber's Cortana assistant, which cuts the turns an agent needs to answer.",
               "body": "It grounds their AI assistant. Shared by Gergely Orosz (331 likes, 365 bookmarks).",
               "links": [
                 {
@@ -1210,7 +1217,7 @@
             },
             {
               "headline": "Guillermo Rauch says unkernel.dev runs a full Linux kernel and distro in a browser tab.",
-              "hook": "Claimed to be fast enough for coding agents and Chrome-inside-Chrome (untested).",
+              "hook": "It boots a Linux kernel compiled to WebAssembly in the tab; Guillermo Rauch says it runs coding agents and Chrome inside Chrome, and is fast (unverified).",
               "body": "He says it's fast enough for coding agents and for Chrome inside Chrome. That's his claim, and it's untested. 3.1k likes, 2.4k bookmarks.",
               "links": [
                 {
@@ -1254,7 +1261,7 @@
           "items": [
             {
               "headline": "Poteto: your prompts should feel a little delusional—with four examples to steal.",
-              "hook": "\"make this 100x faster\", \"delete half the codebase without breaking anything\", and two more.",
+              "hook": "He argues the 10-100x more ambitious version of your goals may be more achievable with today's models than you think.",
               "body": "The full list: make this 100x faster; delete half the codebase without breaking anything; turn every bug we've ever fixed into a property test; find all implicit invariants, formally prove them or find counterexamples. Addy Osmani quoted it: aim higher with agents than feels reasonable, the 10-100x more ambitious version may be doable with today's models (1.1k likes). poteto's post: 14.8k likes, 10.9k bookmarks, checked about 9:00 IST on Nov 29.",
               "links": [
                 {
@@ -1285,7 +1292,7 @@
             },
             {
               "headline": "Philipp Schmid let Gemini 4 Neon optimise his Next.js blog overnight and cut daily cost about 55%.",
-              "hook": "13 autonomous runs, each checked with pixel-matched desktop and mobile screenshots.",
+              "hook": "One prompt made routes static, built an image pipeline and trimmed JS and CSS; mobile LCP fell from 912ms to 380ms with screenshots pixel-matched (self-reported).",
               "body": "It made accidentally dynamic routes static, added a cached AVIF/WebP and OG image pipeline, scoped CSS/JS per route and added Speculation Rules. His numbers: mobile LCP 912ms to 380ms, client JS 237KB to 142KB, 27/27 screenshots matched. The fuller prompt is in his reply: an autonomous loop with subagents, git commits, auto-reverts on regressions and before/after screenshots. These are his figures, not checked. 296 likes, 137 bookmarks.",
               "links": [
                 {
@@ -1300,7 +1307,7 @@
             },
             {
               "headline": "Simon Willison: code-driven illustrations beat image-model output because you can keep editing them.",
-              "hook": "SVG, HTML/CSS, Canvas, Blender scripts or shaders, all editable afterwards.",
+              "hook": "Because the output is code such as SVG, you or the model can keep editing it without the oddities of iterating on an image-model output.",
               "body": "He made a 1970s-style SVG poster with Gemini 4 Neon in AI Studio and shares the prompts he used to iterate. His point: Anthropic closed its image gap because its text models got good at design through code. 644 likes, 537 bookmarks.",
               "links": [
                 {
@@ -1346,7 +1353,7 @@
           "items": [
             {
               "headline": "Google's experimental Gemini API CLI lets Claude Code and Codex call Gemini.",
-              "hook": "Generate images, video and music, analyse files and run managed agents from your current agent.",
+              "hook": "Your existing agent decides when to call Gemini to generate images, video, music and voiceovers, analyse files or launch background agents.",
               "body": "Shared by Fenix (126k followers) with only 26 likes so far. The repo calls itself experimental and is Apache 2.0. I didn't find an official Google post in the window and haven't run it.",
               "links": [
                 {
@@ -1425,7 +1432,7 @@
           "items": [
             {
               "headline": "Formal verification is turning into a practical check for agent-written code.",
-              "hook": "Cindy Sridharan points to two 2026 AWS papers on executable reference models, and OpenCode's Dax found 28 bugs in his app with TLA+.",
+              "hook": "Two 2026 AWS papers show executable reference models can check rewrites, migrations and concurrency; one builder found 28 bugs in his app with TLA+.",
               "body": "Cindy Sridharan says the AWS papers (SOSP and OSDI) show formal methods covering API rewrites, backwards-compatible API evolution, storage internals, migrations and concurrency. Dax joked the 28 bugs 'would never have triggered anyway'. Cindy's posts: 117 likes, 127 bookmarks and 79 likes, 93 bookmarks. Dax's post: 1.5k likes, 370 bookmarks.",
               "links": [
                 {
@@ -1444,7 +1451,7 @@
             },
             {
               "headline": "Kevin Ngo used Claude Fable 5.2 and a free library of 307 GLSL shaders to build visual effects for his action RPG.",
-              "hook": "GLSL Studies is a repo of procedural shaders (water, terrain, fur, clouds) made of pure maths that agents can reuse as building blocks.",
+              "hook": "GLSL Studies is a repo of procedural WebGL shaders with source and rendered previews, from animal fur to glacial terrain, that agents can reuse as building blocks.",
               "body": "Kevin's post: 318 likes, 262 bookmarks. The GLSL Studies repo post by gokayfem (Nov 28): 2.1k likes, 3.3k bookmarks.",
               "links": [
                 {
@@ -1521,7 +1528,7 @@
           "items": [
             {
               "headline": "Francois Chaubard argues that dedicated AI verifiers, a \"Greptile for X\" outside code, could become a huge product category.",
-              "hook": "As generation gets nearly free, checking the work becomes the bottleneck, and a model grading its own output rarely does as well as a purpose-built reviewer.",
+              "hook": "As generation gets nearly free, verification becomes the bottleneck, and a model checking its own work rarely matches a purpose-built verifier.",
               "body": "He uses Greptile on every codebase to catch what his coding agent tries to merge and wants the same review layer for all agent work. 80 likes, 114 bookmarks.",
               "links": [
                 {
