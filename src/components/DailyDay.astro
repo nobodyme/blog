@@ -1143,6 +1143,145 @@ const dayLink = (dir: "prev" | "next") => {
     transform: scale(0.98);
   }
 
+  /* ---- List view prompts: Prompt Block (matches Cards' Prompt Reading Card) ----
+     Gist leads as the bullet so you immediately know what the prompt does; the
+     prompt text sits in a calm bordered surface at regular weight; the footer
+     pairs @handle with an unmistakable Copy prompt pill (green ✓ Copied on click).
+     Zero extra HTML: h3 (top) and .daily-item-src (footer) fuse into one box. */
+  .daily[data-view="list"] .daily-item.prompt {
+    --daily-copied: #1a7f37;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: var(--spacing-3) var(--spacing-2) var(--spacing-4) 1.5rem;
+  }
+
+  :root[data-theme="dark"] .daily[data-view="list"] .daily-item.prompt {
+    --daily-copied: #3fb950;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .daily[data-view="list"] .daily-item.prompt {
+      --daily-copied: #3fb950;
+    }
+  }
+
+  .daily[data-view="list"] .daily-item.prompt::before {
+    top: calc(var(--spacing-3) + 0.78em - 3px);
+  }
+
+  @media (hover: hover) {
+    .daily[data-view="list"] .daily-item.prompt:hover {
+      background-color: transparent;
+    }
+  }
+
+  .daily[data-view="list"] .daily-item.prompt:active:not(:has(.daily-copy:active)) {
+    transform: none;
+  }
+
+  .daily[data-view="list"] .daily-item.prompt .daily-item-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .daily[data-view="list"] .daily-item.prompt .daily-item-gist {
+    order: -1;
+    display: block;
+    margin: 0;
+    color: var(--color-heading);
+    font-weight: var(--fontWeight-medium);
+    line-height: 1.5;
+  }
+
+  .daily[data-view="list"] .daily-item.prompt h3 {
+    display: block;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--color-accent);
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    background: var(--color-background-secondary);
+    font-size: 0.9375rem;
+    font-weight: var(--fontWeight-normal);
+    line-height: 1.55;
+    letter-spacing: 0;
+  }
+
+  .daily[data-view="list"] .daily-item.prompt .daily-item-link {
+    color: var(--color-text);
+  }
+
+  .daily[data-view="list"] .daily-item.prompt .daily-item-src {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 8px 14px;
+    border: 1px solid var(--color-accent);
+    border-top: 1px solid color-mix(in srgb, var(--color-accent) 70%, transparent);
+    border-radius: 0 0 10px 10px;
+    background: var(--color-background-secondary);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .daily[data-view="list"] .daily-item.prompt .daily-item-src b::after {
+    content: " \2197\FE0E";
+    opacity: 0.75;
+  }
+
+  .daily[data-view="list"] .daily-item.prompt .daily-copy-sep {
+    display: none;
+  }
+
+  .daily[data-js][data-view="list"] .daily-item.prompt .daily-copy {
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    margin-left: auto;
+    padding: 0 12px;
+    border: 1px solid var(--color-accent);
+    border-radius: 99px;
+    background: var(--color-background);
+    color: var(--color-heading);
+    font-size: 0.8125rem;
+    font-weight: var(--fontWeight-semibold);
+    line-height: 1;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .daily[data-js][data-view="list"] .daily-item.prompt .daily-copy::before {
+    inset: -7px -4px;
+  }
+
+  @media (hover: hover) {
+    .daily[data-js][data-view="list"] .daily-item.prompt .daily-copy:hover {
+      background: var(--color-background-secondary);
+      color: var(--color-heading);
+      text-decoration: none;
+    }
+  }
+
+  .daily[data-js][data-view="list"] .daily-item.prompt .daily-copy[data-copied] {
+    border-color: color-mix(in srgb, var(--daily-copied) 45%, transparent);
+    background: color-mix(in srgb, var(--daily-copied) 12%, transparent);
+    color: var(--daily-copied);
+  }
+
+  /* On narrow phones, give the prompt box full column width */
+  @media (max-width: 42rem) {
+    .daily[data-view="list"] .daily-item.prompt h3,
+    .daily[data-view="list"] .daily-item.prompt .daily-item-src {
+      margin-left: -1rem;
+    }
+  }
+
   /* ---- Cards view: one poster per screen ----
      The feed fills the screen below the day nav (--feed-above is set by the
      script from the nav's real height; svh is the height with Safari's toolbars
