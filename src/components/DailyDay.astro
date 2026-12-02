@@ -21,6 +21,16 @@ interface Props {
 const { day, older, newer, showToday = false } = Astro.props
 const todayUrl = url("daily/")
 const pad = (n: number) => String(n).padStart(2, "0")
+// Shared thresholds with the SkySlip Mac app (CardLayout.swift): short prompts stay
+// bold quote posters; long prompts (> 180 chars) switch to the Prompt Reading Card
+// (gist leads, scrollable inset prompt surface, Copy prompt pill); unusually long
+// story headlines step down so header and footer never clip off the card.
+const cardLayout = (item: { kind: string; title: string }) => {
+  if (item.kind === "prompt") return item.title.length > 180 ? "long-prompt" : undefined
+  if (item.title.length > 300) return "dense"
+  if (item.title.length > 180) return "compact"
+  return undefined
+}
 const items = entries(day)
 // Each item's place in the whole day (1 to items.length), counted across
 // sections, for its #item-n anchor and the count on its poster
@@ -97,7 +107,7 @@ const dayLink = (dir: "prev" | "next") => {
         <section class="daily-section" style={sectionStyle(section.heading)}>
           <h2 class="daily-sec">{section.heading}</h2>
           {section.items.map(item => (
-            <article class:list={["daily-item", item.kind]} id={`item-${item.n}`}>
+            <article class:list={["daily-item", item.kind]} id={`item-${item.n}`} data-card={cardLayout(item)}>
               <p class="daily-item-meta" aria-hidden="true">
                 <span>{item.heading}</span>
                 <span>
@@ -511,14 +521,20 @@ const dayLink = (dir: "prev" | "next") => {
     // poster on the way. A press that doesn't move is still a click.
     let drag: { id: number; y: number; scroll: number; from: number; last: number[]; prev: number[] } | null = null
     let dragged = false
-    // No text selection or link dragging from a poster: a press may become a drag
+    const overflowingPromptBox = (target: EventTarget | null) => {
+      const box = (target as Element | null)?.closest<HTMLElement>('[data-card="long-prompt"] h3')
+      return box && box.scrollHeight > box.clientHeight + 1 ? box : null
+    }
+    // No text selection or link dragging from a poster: a press may become a drag.
+    // Inside an overflowing prompt box, leave mouse interactions alone so the
+    // native scrollbar can be dragged.
     feed.addEventListener("mousedown", e => {
-      if (root.dataset.view === "cards" && e.button === 0) e.preventDefault()
+      if (root.dataset.view === "cards" && e.button === 0 && !overflowingPromptBox(e.target)) e.preventDefault()
     })
     feed.addEventListener("pointerdown", e => {
       dragged = false
       if (root.dataset.view !== "cards" || e.pointerType !== "mouse" || e.button !== 0) return
-      if (feed.hasAttribute("data-loose")) return
+      if (feed.hasAttribute("data-loose") || overflowingPromptBox(e.target)) return
       const at = [e.clientY, e.timeStamp]
       drag = { id: e.pointerId, y: e.clientY, scroll: feed.scrollTop, from: current(), last: at, prev: at }
     })
@@ -1296,14 +1312,32 @@ const dayLink = (dir: "prev" | "next") => {
     gap: var(--spacing-3);
   }
 
-  /* color: inherit beats the site's heading colour, so it takes the poster's text colour */
+  /* Balanced editorial hierarchy (~1.45x title-to-gist ratio in the body system
+     font, matching List and SkySlip): weight and subtle opacity separate the
+     headline from the gist so both read as partners rather than billboard vs
+     fine print. color: inherit beats the site's heading colour. */
   .daily[data-view="cards"] .daily-item h3 {
     color: inherit;
-    font-size: clamp(1.75rem, 7vw, 2.3rem);
-    font-weight: var(--fontWeight-extrabold);
-    line-height: 1.1;
-    letter-spacing: -0.035em;
+    font-family: var(--font-body);
+    font-size: clamp(1.4rem, 4.2vw, 1.75rem);
+    font-weight: var(--fontWeight-bold);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
     text-wrap: balance;
+  }
+
+  .daily[data-view="cards"] .daily-item[data-card="compact"] h3 {
+    font-size: clamp(1.2rem, 3.4vw, 1.45rem);
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+  }
+
+  .daily[data-view="cards"] .daily-item[data-card="dense"] h3 {
+    font-size: clamp(1.05rem, 2.8vw, 1.2rem);
+    font-weight: var(--fontWeight-semibold);
+    line-height: 1.34;
+    letter-spacing: -0.012em;
+    text-wrap: pretty;
   }
 
   .daily[data-view="cards"] .daily-item-link {
@@ -1313,11 +1347,11 @@ const dayLink = (dir: "prev" | "next") => {
   .daily[data-view="cards"] .daily-item-gist {
     display: block;
     color: inherit;
-    font-family: var(--font-heading);
-    font-size: 1.05rem;
-    font-weight: var(--fontWeight-semibold);
-    line-height: 1.4;
-    opacity: 0.92;
+    font-family: var(--font-body);
+    font-size: clamp(1.05rem, 2.4vw, 1.1875rem);
+    font-weight: var(--fontWeight-normal);
+    line-height: 1.5;
+    opacity: 0.88;
   }
 
   /* Right under the gist, a row gap (16px) below it */
@@ -1326,16 +1360,26 @@ const dayLink = (dir: "prev" | "next") => {
     position: relative;
     z-index: 1;
     color: inherit;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+  }
+
+  .daily[data-view="cards"] .daily-item-src b,
+  .daily[data-view="cards"] .daily-item-src a,
+  .daily[data-view="cards"] .daily-item-src .daily-item-sep {
+    opacity: 0.78;
   }
 
   .daily[data-view="cards"] .daily-item-src b {
     color: inherit;
+    font-weight: var(--fontWeight-medium);
   }
 
   /* z-index: auto, as the source line already sits above the poster's link */
   .daily[data-view="cards"] .daily-item-src a {
     z-index: auto;
     color: inherit;
+    font-weight: var(--fontWeight-medium);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -1373,6 +1417,89 @@ const dayLink = (dir: "prev" | "next") => {
 
   .daily[data-view="cards"] .daily-copy::before {
     content: none;
+  }
+
+  /* Long prompt (> 180 chars): Prompt Reading Card. Header and footer stay
+     pinned so nothing clips; the gist leads as a bold summary above a subtle
+     inset prompt surface that hugs its text when it fits and scrolls cleanly
+     when an even bigger prompt overflows; Copy becomes an explicit pill. */
+  .daily[data-view="cards"] .daily-item[data-card="long-prompt"] {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: var(--spacing-3);
+  }
+
+  .daily[data-view="cards"] .daily-item[data-card="long-prompt"] .daily-item-main {
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: var(--spacing-3);
+  }
+
+  .daily[data-view="cards"] .daily-item[data-card="long-prompt"] .daily-item-gist {
+    order: -1;
+    flex: none;
+    font-size: clamp(1rem, 2.8vw, 1.125rem);
+    font-weight: var(--fontWeight-bold);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    opacity: 1;
+  }
+
+  .daily[data-view="cards"] .daily-item[data-card="long-prompt"] h3 {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--ci) 16%, transparent);
+    background: color-mix(in srgb, var(--ci) 10%, transparent);
+    font-size: clamp(0.875rem, 2.1vw, 0.9375rem);
+    font-weight: var(--fontWeight-medium);
+    line-height: 1.48;
+    letter-spacing: -0.005em;
+    text-wrap: pretty;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--ci) 35%, transparent) transparent;
+  }
+
+  .daily[data-view="cards"] .daily-item[data-card="long-prompt"] .daily-item-src {
+    grid-row: 3;
+    margin-top: 0;
+  }
+
+  .daily[data-view="cards"] .daily-item[data-card="long-prompt"] .daily-copy-label {
+    display: inline;
+  }
+
+  .daily[data-js][data-view="cards"] .daily-item[data-card="long-prompt"] .daily-copy {
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    height: 32px;
+    margin: -6px 0 -6px auto;
+    padding: 0 12px;
+    border: 1px solid color-mix(in srgb, var(--ci) 24%, transparent);
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--ci) 15%, transparent);
+    font-size: 0.78rem;
+    font-weight: var(--fontWeight-semibold);
+    opacity: 1;
+  }
+
+  /* Keep a 44px vertical tap target on touch screens without growing the pill */
+  .daily[data-js][data-view="cards"] .daily-item[data-card="long-prompt"] .daily-copy::before {
+    content: "";
+    position: absolute;
+    inset: -6px -4px;
+  }
+
+  .daily[data-view="cards"] .daily-item[data-card="long-prompt"] .daily-item-num,
+  .daily[data-view="cards"] .daily-item[data-card="dense"] .daily-item-num {
+    opacity: 0.08;
   }
 
   /* A big faint number for the item's place in the day */
@@ -1448,6 +1575,7 @@ const dayLink = (dir: "prev" | "next") => {
     /* The section and count start just below the nav, where the poster used to */
     .daily[data-view="cards"] .daily-item {
       padding-top: calc(var(--feed-above, 92px) - var(--spacing-4));
+      padding-bottom: max(var(--spacing-6), env(safe-area-inset-bottom));
     }
 
     /* The poster is one link to the post, so a thumb that missed a day link by
