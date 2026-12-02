@@ -176,6 +176,169 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-02",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Amazon released Ergo, a 1.1-trillion-parameter open-weights model with 55 billion active parameters and a 1-million-token context.",
+              "hook": "You can fine-tune, self-host or use it commercially. Bedrock is $1 in / $3 out per million tokens; hosted providers over $20 million need a separate deal.",
+              "body": "Weights are on Hugging Face. Bezos says it ranks number one or two among open models on benchmarks (self-reported) and runs at 2,200 tokens per second on Trainium3, Amazon's own AI chip. The licence catch applies to hosted model-as-a-service providers making over $20 million. 108k likes, 31k bookmarks.",
+              "links": [
+                {
+                  "label": "Jeff Bezos's post",
+                  "url": "https://x.com/JeffBezos/status/2127828099622695164"
+                },
+                {
+                  "label": "Model card",
+                  "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Shikhar published \"How It's Made: Pixel Metroidvania\", a walkthrough of a game built with Fable 5.2 and the fal MCP server.",
+              "hook": "He shares the prompt and full workflow as a reusable template, with a playable demo in the thread.",
+              "body": "Kevin Ngo told game builders to bookmark it. 832 likes, 1.6k bookmarks, about two bookmarks per like. The post includes a video that was not reviewed in full.",
+              "links": [
+                {
+                  "label": "Shikhar's post",
+                  "url": "https://x.com/xikhar/status/2127886539103609325"
+                }
+              ]
+            },
+            {
+              "headline": "fofr shared GEMINI.md instructions for building focused agents with built-in self-review.",
+              "hook": "Start with who the work is for, list the domains it touches, define what good looks like for each, and constrain with 'minimalism without loss'.",
+              "body": "Viv adds that telling Neon it owns the code, not the user, cuts bloat and sloppy fixes. fofr's post is about 36 hours old but was picked up again. 1.1k likes, 2.4k bookmarks.",
+              "links": [
+                {
+                  "label": "fofr's post",
+                  "url": "https://x.com/fofrAI/status/2127434026243805392"
+                },
+                {
+                  "label": "Viv's post",
+                  "url": "https://x.com/Vtrivedy10/status/2127876496819736678"
+                }
+              ]
+            },
+            {
+              "headline": "Guillermo Rauch argues that the mainframe era of AI is ending, and that agent swarms need a shared coordination layer.",
+              "hook": "Without one, Vercel engineers' agents solved the same problem three or four times. Vercel Board now lets you bring your own backend and storage.",
+              "body": "He compares the missing layer to the consensus cloud systems needed. 345 likes, 423 bookmarks.",
+              "links": [
+                {
+                  "label": "Guillermo Rauch's post",
+                  "url": "https://x.com/rauchg/status/2127907745345229302"
+                }
+              ]
+            },
+            {
+              "headline": "OpenAI released a Codex SVG and 3D Design plugin, demoed by Craig Dennis.",
+              "hook": "It can make editable illustrations, interactive graphics and 3D models, with no Blender experience required.",
+              "body": "The post includes a video that was not reviewed in full. 968 likes, 763 bookmarks.",
+              "links": [
+                {
+                  "label": "OpenAI Devs' post",
+                  "url": "https://x.com/OpenAIDevs/status/2127908766104621540"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "OpenAI announced GPT-6.2 Cyber, a cybersecurity model now in early access and not generally available.",
+              "hook": "Eligible customers can use it through the API, Codex and Bedrock, with up to $25 million in AWS credits for security work in essential-services sectors.",
+              "body": "OpenAI says the model uses tokens more efficiently. 2.4k likes.",
+              "links": [
+                {
+                  "label": "OpenAI's post",
+                  "url": "https://x.com/OpenAI/status/2127923202923860274"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Vercel launched Security Review Deep Scans that review a whole repository or project.",
+              "hook": "Each agent reviews a slice of the code and its history, so they can catch a removed auth check. It only reads source, never runs it, and shows a cost first.",
+              "body": "Start with `vercel security scan`, which shows a cost estimate before the scan begins. Rauch: 'you will most likely be shocked.' Low engagement so far: 95 likes for Vercel, 116 for Rauch.",
+              "links": [
+                {
+                  "label": "Vercel's post",
+                  "url": "https://x.com/vercel_dev/status/2127881504772817312"
+                },
+                {
+                  "label": "The changelog",
+                  "url": "https://vercel.com/changelog/vercel-security-deep-scans"
+                }
+              ]
+            },
+            {
+              "headline": "Grok Bot can now start work from event triggers instead of only checking on a schedule.",
+              "hook": "A reply, a paid invoice or a Slack message can start a routine as soon as it happens, instead of waiting for a scheduled check.",
+              "body": "Poteto suggests asking your bot to switch routines to event-based. 8.8k likes, 3.5k bookmarks.",
+              "links": [
+                {
+                  "label": "Grok Bot's post",
+                  "url": "https://x.com/bot/status/2127825509849743636"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "At Ramp, most AI-generated code now comes from automations rather than from developers.",
+              "hook": "Agents start on their own from errors, alerts and on-call investigations, and often fix the problem in one go.",
+              "body": "99% of Ramp's developers use its Inspect tool. From The Pragmatic Engineer's deep dive. 106 likes.",
+              "links": [
+                {
+                  "label": "Gergely Orosz's post",
+                  "url": "https://x.com/GergelyOrosz/status/2127850323104719063"
+                },
+                {
+                  "label": "The write-up",
+                  "url": "https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Emil Kowalski",
+              "likes": 2700,
+              "prompt": "Load every page in my app with a slow connection and cache disabled, at mobile and desktop widths. Record every layout shift: content that jumps when fonts, images, or data arrive, buttons that move right before you click them, text that changes width when a number updates. Then click through the main flows and check for shifts after interaction too, not just on load. Fix the cause of each one, not the symptom. Reserve space, set dimensions, use tabular numbers, and keep skeletons the same size as the content they stand in for. Record a before and after video of every fix so I can see the jump is gone, and send me a list of what you changed and why.",
+              "why": "Finds and fixes layout shift across an app, and asks for a before-and-after video of each fix.",
+              "links": [
+                {
+                  "label": "Emil Kowalski's post",
+                  "url": "https://x.com/emilkowalski/status/2127799873571336547"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
