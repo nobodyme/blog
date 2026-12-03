@@ -205,32 +205,6 @@
           "heading": "Builders",
           "items": [
             {
-              "headline": "Shikhar published \"How It's Made: Pixel Metroidvania\", a walkthrough of a game built with Fable 5.2 and the fal MCP server.",
-              "hook": "He shares the prompt and full workflow as a reusable template, with a playable demo in the thread.",
-              "body": "Kevin Ngo told game builders to bookmark it. 832 likes, 1.6k bookmarks, about two bookmarks per like. The post includes a video that was not reviewed in full.",
-              "links": [
-                {
-                  "label": "Shikhar's post",
-                  "url": "https://x.com/xikhar/status/2127886539103609325"
-                }
-              ]
-            },
-            {
-              "headline": "fofr shared GEMINI.md instructions for building focused agents with built-in self-review.",
-              "hook": "Start with who the work is for, list the domains it touches, define what good looks like for each, and constrain with 'minimalism without loss'.",
-              "body": "Viv adds that telling Neon it owns the code, not the user, cuts bloat and sloppy fixes. fofr's post is about 36 hours old but was picked up again. 1.1k likes, 2.4k bookmarks.",
-              "links": [
-                {
-                  "label": "fofr's post",
-                  "url": "https://x.com/fofrAI/status/2127434026243805392"
-                },
-                {
-                  "label": "Viv's post",
-                  "url": "https://x.com/Vtrivedy10/status/2127876496819736678"
-                }
-              ]
-            },
-            {
               "headline": "Guillermo Rauch argues that the mainframe era of AI is ending, and that agent swarms need a shared coordination layer.",
               "hook": "Without one, Vercel engineers' agents solved the same problem three or four times. Vercel Board now lets you bring your own backend and storage.",
               "body": "He compares the missing layer to the consensus cloud systems needed. 345 likes, 423 bookmarks.",
@@ -333,6 +307,40 @@
                 {
                   "label": "Emil Kowalski's post",
                   "url": "https://x.com/emilkowalski/status/2127799873571336547"
+                }
+              ]
+            },
+            {
+              "author": "Shikhar",
+              "likes": 1704,
+              "prompt": "Build a high quality complete pixel style metroidvania game in the browser.\n\nPlatform and constraints: It should run in the browser. Graphics drawn using webgl. Gameplay engine built on top of webgl as well, no external libraries. you need to invent all the code to make and run the game great.\n\nFirst part: Research. It needs to be a Metroidvania, so research on how they look like and what are the gameplay mechanisms, camera movements, world design, Techniques to build it. Webgl things to understand. study the existing games for some references. Read ENGINE section below for what more to research on that.\n\nSecond part: reference & Design. Use PIXELGAME.jpg in main-ref folder as the source of truth. Use available models on FAL MCP to generate more reference images as you need, or any video that you need. The first part of the process is to explore reference ideas and have a concrete plan of what to build, along with what it should look like. And the entire theme should be consistent across the game. generate more levels and different interconnected places, different lighting environemnts, enemies and gameplay constructs and beautiful parts as well. generate player design, generate player animation using video models for example to create each animation in motion, then using those frames to code that animaiton procedurally into the engine's character. same for animating other characters in game,  enemies, game world objects etc. TO MAKE THE REFERENCES correctly, first design the game theme and story and characters, enemies, locations,  and the whole world. build concrete ideas, generate refrences for them mulitple, select the ones which fit the theme of the world and lock them. use the locked references as input guides to generate any further ones and so on.\n\nENGINE: As said, naive browser engine on top of webgl, lightweight and extendable.  It needs to be render the game as stylized pixels like in the PIXELGAME.jpg reference. Game is supposed to not be fixed sprites but everthing rendered as pixel elements. build tools to make the process easier and flexible. for example building assets and game parts exactly the same as relevant reference image, and making them able to have physics, motion, animation, colors, lights, etc. build a high quality and performant lighting/shadow system (so the refrence image lighting looks can be rendered rasterized and not fully hard coded). same for physics, animation, and whatever is needed for such games.\n\nBuilding phase:\n\nfan out subagents and ultracode. split the work among subagents. use builder agents to make things, specialist critic agents to verity exactness strictly against the references across metrics like style, design, motion, performance etc.\n\nbuild tools to handle things, and upgrade/fix tools if they are not performing correctly perhaps.\n\nDo multiple rounds of build -> review loops. After each round, diagnose what needs to be fixed and fix that in the next round along with other things which the critics have mentioned. Revert any changes which make things bad. Maintain a global status markdown file along with other relevant logging and tracking systems. So the entire history of what changes have been done by different agents is tracked. After every compaction or long rounds, read and write to the tracking files to maintain context.\n\nGo back to research phase again, if builders are stuck with bad refrences or guides or some information is lacking to progress.",
+              "setup": "It expects a reference image named PIXELGAME.jpg in a main-ref folder and the fal MCP server for generating more references.",
+              "why": "A complete prompt for having an agent research, design and build a pixel-style Metroidvania that runs in the browser on WebGL.",
+              "links": [
+                {
+                  "label": "Shikhar's post",
+                  "url": "https://x.com/xikhar/status/2127886539103609325"
+                },
+                {
+                  "label": "Prompt gist",
+                  "url": "https://gist.github.com/xikhar/4ebdb9a8e5d01f2ada942dedaefcf525"
+                }
+              ]
+            },
+            {
+              "author": "fofr",
+              "likes": 1312,
+              "prompt": "1. Start with who the work is for and what they need, then identify the domains the task touches—such as systems engineering, algorithms, data analysis, formal verification, writing, audio or visual media, or interface design.\n\n2. For each domain, ask what good looks like for that user need, what decisions you need to make so the output is high quality, and what constraints will prevent you and any subagents from making bad decisions. A constraint is a limit or prohibition, never a feature to add.\n\n3. Ground those constraints in minimalism without loss: keep the irreducible core, cut the chaff, and provide one clear path rather than duplicate abstractions, redundant flags or configuration knobs, repeated explanations, or unnecessary UI chrome.\n\n4. Always use the right tool for the job—whether that is a data structure, a compiler or solver, a system service, a statistical test, an interface control, or an agent skill—and share those tool choices with the user.\n\n5. Verify that the raw inputs and their semantics actually support the question you are asking: before building on an API, log stream, dataset, sensor catalog, or benchmark, check what it was designed to record, how its pipeline transforms or filters signals (such as sampling windows, timeouts, resolution limits, upper limits, or quality flags), and where using it outside its contract will manufacture artifacts or blind spots.\n\n6. Aim for a minimum error surface across code, data, prose, and presentation: write down in your working plan what you will intentionally leave out because it does not serve the user need, instead of exposing every parameter, intermediate metric, inventory count, or workspace detail just because you have it. Every extra knob, exported field, or repeated number is a surface that can break, go stale, or contradict another section; include only what is needed and state each load-bearing fact once.\n\n7. Plan what you are going to do, apply your constraints to the plan, and iterate until only the essential work remains.\n\n8. Within those constraints, focus on craft and execution finesse rather than extra features: get the load-bearing details right—such as clean failure boundaries and resource cleanup in systems code, tight invariants and edge-case coverage in proofs and solvers, calibrated null controls in experiments, natural cadence in prose and audio, and balanced typography and alignment in interfaces.\n\n9. Share the plan, the tool choices, the constraints, and what was intentionally left out with the user in the chat, and pass them along with the user need to any subagents you delegate to.\n\n10. Pause at mid-work review gates to check that the direction still serves the user need, the output meets the standard for each domain, and you and any subagents are sticking to the constraints you set.",
+              "setup": "An extract from fofr's own GEMINI.md; add it to your agent's instructions file.",
+              "why": "Ten standing instructions that keep an agent focused on what the user needs, cut bloat and build in self-review checkpoints.",
+              "links": [
+                {
+                  "label": "fofr's post",
+                  "url": "https://x.com/fofrAI/status/2127434026243805392"
+                },
+                {
+                  "label": "Viv's post",
+                  "url": "https://x.com/Vtrivedy10/status/2127876496819736678"
                 }
               ]
             }

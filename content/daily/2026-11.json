@@ -509,26 +509,6 @@
       "source": "Curated from X",
       "sections": [
         {
-          "heading": "Top story",
-          "items": [
-            {
-              "headline": "Make your repo's repeated mistakes impossible, not just written down.",
-              "hook": "The prompt finds mistakes in git history and review comments, then fixes each by architecture first, then types, then a lint that names the fix, then a test.",
-              "body": "Ray Fernando shared a \"pstack prompt\" for gardening a codebase (1.6k likes, 4.3k bookmarks), and Poteto quoted it (2.4k likes, 1.5k bookmarks). The prompt reads git history, past bug fixes and review comments, then turns each repeated mistake into architecture, types, a lint rule whose error message names the fix, or a test, and ships one verifiable PR per step. It builds on the `/no-comments` skill from Saturday's digest. A useful test: run it on one repo you own, stop after the first PR, and check whether its new lint or type check actually catches a bug from your git history.",
-              "links": [
-                {
-                  "label": "Ray Fernando's post",
-                  "url": "https://x.com/RayFernando1337/status/2124222002076733869"
-                },
-                {
-                  "label": "Poteto's quote",
-                  "url": "https://x.com/poteto/status/2124525336994177412"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "heading": "Builders",
           "items": [
             {
@@ -602,6 +582,28 @@
                 {
                   "label": "Mar de Haym's post",
                   "url": "https://x.com/mardehaym/status/2124553244362035615"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Ray Fernando",
+              "likes": 2071,
+              "prompt": "Use /poteto-mode on this repo. First, find the mistakes agents and humans keep repeating here: read the git log, past bug fixes and review comments. Then make each one impossible instead of documenting it. Try architecture first, then types, then a lint whose error names the fix, then a test. Delete comments that restate code, and encode the constraint behind any comment that matters (/no-comments). Where concurrency, retries or state machines cause real bugs, write a formal model that replays a past bug and fails on it (/create-formal-verification-skill), and run it in CI. Replace unit tests that pin implementation with those models plus real DB and e2e tests, but keep every test that guards security or legal behavior. Ship one verifiable PR per step, and prove each check catches a real past mistake before you trust it.",
+              "setup": "The prompt calls pstack commands (/poteto-mode, /no-comments, /create-formal-verification-skill), so install pstack first or edit those references out.",
+              "why": "Makes an agent find the mistakes a repo keeps repeating and make each one impossible with architecture, types, lints or tests.",
+              "links": [
+                {
+                  "label": "Ray Fernando's post",
+                  "url": "https://x.com/RayFernando1337/status/2124222002076733869"
+                },
+                {
+                  "label": "Poteto's quote",
+                  "url": "https://x.com/poteto/status/2124525336994177412"
                 }
               ]
             }
