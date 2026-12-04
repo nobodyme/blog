@@ -543,6 +543,204 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle and SpaceX jointly urged a faster move to post-quantum cryptography, after US agencies said frontier AI discoveries affect some encryption in use.",
+              "hook": "Guillermo Rauch's guide says the risk centres on 256-bit elliptic curves, not AES-encrypted stored data, and he open-sourced a site checker.",
+              "body": "Matthew Prince (Cloudflare) said they were briefed, it is a big deal, details can't be shared yet, and encrypted systems should move to post-quantum ('post-AI') standards urgently. Rauch quotes ONCD/NSA/CISA saying the discoveries 'do not present an immediate and widespread threat', and lists what to do for the web, data, auth and crypto. Prince: 40.3k likes, 18.6k bookmarks, 15.2M views. Rauch: 1.4k likes, 1.1k bookmarks.",
+              "links": [
+                {
+                  "label": "Matthew Prince's post",
+                  "url": "https://x.com/eastdakota/status/2128329678633287903"
+                },
+                {
+                  "label": "Joint statement",
+                  "url": "https://x.com/Cloudflare/status/2128329287031800088"
+                },
+                {
+                  "label": "Guillermo Rauch's field guide",
+                  "url": "https://x.com/rauchg/status/2128588951602811012"
+                },
+                {
+                  "label": "Post-quantum checker",
+                  "url": "https://ismywebsitepostquantum.vercel.app"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Arjun Kumar argues that the best agent memory is simply letting the agent run SQL over its own raw event log.",
+              "hook": "His team reports this matches or beats specialised memory systems on all major memory benchmarks, and gets better as models get smarter.",
+              "body": "Compression into a memory store loses task-relevant detail; searching an immutable event log defers compression to query time. He also found 'dreaming' adds little over raw logs as models improve, and proposes memory as a hierarchy of derived views over the log. Self-reported results. 5.0k likes, 8.0k bookmarks.",
+              "links": [
+                {
+                  "label": "Arjun Kumar's post",
+                  "url": "https://x.com/arjunkmrm/status/2128150195246661867"
+                },
+                {
+                  "label": "The essay",
+                  "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+                }
+              ]
+            },
+            {
+              "headline": "Kit Langton shared his method for making good videos with AI.",
+              "hook": "Start with an idea that works even in its crudest form, then fix the AI's broken sense of timing yourself and build tension before each surprise.",
+              "body": "AI can help brainstorm, but probably won't find the core idea for you yet; once you have it, iterate freely. 2.3k likes, 3.1k bookmarks.",
+              "links": [
+                {
+                  "label": "Kit Langton's post",
+                  "url": "https://x.com/kitlangton/status/2128243598760284608"
+                }
+              ]
+            },
+            {
+              "headline": "swyx published a list of backend terms to use when asking agents for better backend work.",
+              "hook": "It includes audit logs, event sourcing, control plane versus data plane, explicit state machines and PII redaction, a backend take on Poteto's list.",
+              "body": "Other entries include effect-ts, local-first, Durable Objects, chaos engineering, schema versioning, batching database queries and NSA CNSA Suite 2.0. 1.6k likes, 2.1k bookmarks.",
+              "links": [
+                {
+                  "label": "swyx's post",
+                  "url": "https://x.com/swyx/status/2128495811449491895"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Qwen released Qwen4-35B-A3B as open weights under Apache 2.0.",
+              "hook": "A natively multimodal mixture-of-experts model with 3B active parameters and 1M-token context, which Qwen says matches Qwen3.8-Flash-Next at a third the size.",
+              "body": "Day-one support from vLLM, SGLang, Unsloth and Ollama. Artificial Analysis ranks it the most intelligent model under 150B parameters. 6.8k likes, 1.7k bookmarks.",
+              "links": [
+                {
+                  "label": "Qwen's post",
+                  "url": "https://x.com/Alibaba_Qwen/status/2128672205282435077"
+                },
+                {
+                  "label": "Hugging Face",
+                  "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Mitchell Hashimoto released Rex publicly, a tool that makes any remote machine feel like localhost.",
+              "hook": "Clients are out for macOS and iOS, with servers for Linux, FreeBSD and Windows; Windows and Linux clients are still in testing.",
+              "body": "8.8k likes, 3.4k bookmarks.",
+              "links": [
+                {
+                  "label": "Mitchell Hashimoto's post",
+                  "url": "https://x.com/mitchellh/status/2128542537535365125"
+                },
+                {
+                  "label": "Rex",
+                  "url": "https://www.superlogical.com/rex"
+                }
+              ]
+            },
+            {
+              "headline": "Anthropic's Terraform provider is now in public beta.",
+              "hook": "Claude Managed Agents, workspaces, skills, memory stores and service accounts can now be defined as code and reviewed with terraform plan.",
+              "body": "Provider: anthropics/anthropic. It also manages environments, vaults, deployments, Workload Identity Federation and customer-managed encryption keys. Anthropic also launched a single Claude changelog page the same day. 3.7k likes, 2.3k bookmarks.",
+              "links": [
+                {
+                  "label": "ClaudeDevs' post",
+                  "url": "https://x.com/ClaudeDevs/status/2128621163396088106"
+                },
+                {
+                  "label": "Terraform docs",
+                  "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform"
+                },
+                {
+                  "label": "Claude changelog",
+                  "url": "https://claude.com/changelog"
+                }
+              ]
+            },
+            {
+              "headline": "Cloudflare's open-source workerd runtime can now run a self-hosted cluster of Durable Objects.",
+              "hook": "It adds experimental Durable Object clustering backed by R2, S3 or GCS buckets, direct wrangler.json support and an official Docker image.",
+              "body": "Comes from the celld project, whose team joined Cloudflare from Deno in October. 607 likes, 308 bookmarks.",
+              "links": [
+                {
+                  "label": "Cloudflare Developers' post",
+                  "url": "https://x.com/CloudflareDev/status/2128601536767152188"
+                },
+                {
+                  "label": "workerd",
+                  "url": "https://workerd.dev"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Postiz founder Nevo David says getting listed inside AI assistants is one of the biggest drivers of its subscriptions, as it reaches $6m ARR (self-reported).",
+              "hook": "He lists where to submit, including ChatGPT, Claude, Grok Bot and Perplexity, plus smaller app directories, and links a tool to check your ranking.",
+              "body": "Video chapters cover getting listed everywhere, submitting first, showing up inside other tools and a self-hosting trick. 621 likes, 1.3k bookmarks.",
+              "links": [
+                {
+                  "label": "Nevo David's post",
+                  "url": "https://x.com/wickedguro/status/2128458618349760786"
+                },
+                {
+                  "label": "Ranking checker",
+                  "url": "https://mcptop.com"
+                }
+              ]
+            },
+            {
+              "headline": "Mark Ajzenstadt listed 20 AI agent use cases he says pay off inside Fortune 500 companies.",
+              "hook": "Most target manual back-office work, from month-end close across acquisitions to prior authorisations and an audit-logged gateway for every AI call.",
+              "body": "Written by a consultancy founder who sells these builds (Limestone), so treat it as a vendor view. 102 likes, 190 bookmarks.",
+              "links": [
+                {
+                  "label": "Mark Ajzenstadt's post",
+                  "url": "https://x.com/mardehaym/status/2128403379693191248"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Poteto",
+              "likes": 5027,
+              "prompt": "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.\n\n1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:\n   - Restates code or types (delete)\n   - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)\n   - Irreducible judgment call (candidate to keep, only if concise)\n\n2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.\n\n3. Run a blinded ablation eval before keeping any remaining instructions/skills:\n   - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.\n   - Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).\n   - Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:\n     - A: full current instructions/skills\n     - B: domain-only instructions\n     - C: minimal root instructions only (0 skills/extra docs)\n   - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).\n   - Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests.\n\n4. Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose.",
+              "why": "It turns AGENTS.md files, skills and rules into lints and tests, then runs a blinded ablation to prove which remaining instructions actually help the agent.",
+              "links": [
+                {
+                  "label": "Poteto's post",
+                  "url": "https://x.com/poteto/status/2128595523787431957"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
