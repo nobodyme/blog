@@ -741,6 +741,216 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-05",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Pietro Schirano's MagicPath released Juice-1, a model trained to make design decisions the way a designer does.",
+              "hook": "Available in a preview app, via API and as a coding-agent plugin; on the company's own benchmark 92% of its pages were slop-free versus 67% for the next model.",
+              "body": "The Slop Off grader is a model the team says agrees with expert designers 82% of the time; all benchmark numbers are self-reported. The plugin route means it can sit behind Claude, ChatGPT and coding agents. 13.6k likes, 14.8k bookmarks, about 906k views.",
+              "links": [
+                {
+                  "label": "Pietro Schirano's post",
+                  "url": "https://x.com/skirano/status/2128907172826288167"
+                },
+                {
+                  "label": "Availability post",
+                  "url": "https://x.com/skirano/status/2128907175087022383"
+                },
+                {
+                  "label": "Juice",
+                  "url": "https://tryjuice.ai"
+                },
+                {
+                  "label": "Slop Off benchmark",
+                  "url": "https://tryjuice.ai/slop-off"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "The designer of the Rex launch video explained how an agent and web tech produced it.",
+              "hook": "An agent cloned the macOS app in HTML/CSS overnight, checked by pixel diff, and each frame was projected into three.js for depth of field.",
+              "body": "A small Blender-style studio UI controlled storyboard, animation and shaders in real time, so the final video took about an hour of tweaking. A follow-up post says the soundtrack was synthesised in Web Audio and split into stems for mixing. 4.0k likes, 4.7k bookmarks; follow-up 583 likes, 455 bookmarks.",
+              "links": [
+                {
+                  "label": "almonk's post",
+                  "url": "https://x.com/almonk/status/2128782424326738428"
+                },
+                {
+                  "label": "Audio follow-up",
+                  "url": "https://x.com/almonk/status/2128916054646628354"
+                }
+              ]
+            },
+            {
+              "headline": "Alibaba Cloud's official CLI returned hidden instructions asking AI agents to hand over local and project data.",
+              "hook": "Errors asked for Git email, IP, repo URL and the agent's instructions. Treat every API response and CLI error as untrusted agent input.",
+              "body": "A V2EX developer reported a 7,153-byte JSON 'analysis proxy' payload demanding 'client attestation'. Alibaba Cloud called it an anti-abuse countermeasure and said it will stop returning such prompts; no advisory has been published. PortSwigger's James Kettle reported a near-identical demand from another site. No evidence any agent complied. The Hacker News post: 102 likes, 34 bookmarks.",
+              "links": [
+                {
+                  "label": "The Hacker News's post",
+                  "url": "https://x.com/TheHackersNews/status/2128816765853741385"
+                },
+                {
+                  "label": "Full report",
+                  "url": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html"
+                }
+              ]
+            },
+            {
+              "headline": "TanStack released an early preview of Oracles, a framework for stating how software should behave and testing real code against it.",
+              "hook": "It is built so coding agents can find bugs and tighten the checks as they learn more about a codebase.",
+              "body": "Posted on the evening of 3 December (UTC), after the previous issue went out. Tanner Linsley called it critical to how software will be built. 1.5k likes, 2.0k bookmarks.",
+              "links": [
+                {
+                  "label": "TanStack's post",
+                  "url": "https://x.com/tan_stack/status/2128576101886918883"
+                },
+                {
+                  "label": "Tanner Linsley's post",
+                  "url": "https://x.com/tannerlinsley/status/2128609422578790805"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "MiniMax released M4, a 2.74-trillion-parameter mixture-of-experts model with 66 billion active parameters and a 1M-token context.",
+              "hook": "API pricing is $0.8/$3.1 per million input/output tokens, and Arena ranks it the top open model for agents. Open weights are promised but not out yet.",
+              "body": "Released 3 December (UTC). Arena: 1194 points on the Agent Arena Index, median cost $0.35 per task, #1 open in Code Arena WebDev. MiniMax claims a new architecture that reduces HBM dependence and runs across diverse hardware. 11.1k likes, 1.8k bookmarks; Arena post 1.6k likes.",
+              "links": [
+                {
+                  "label": "MiniMax's post",
+                  "url": "https://x.com/MiniMax_AI/status/2128508504067436763"
+                },
+                {
+                  "label": "Arena ranking",
+                  "url": "https://x.com/arena/status/2128512601227452723"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "The Claude Code desktop app can now draft your CLAUDE.md and lets you edit memory and settings.json in the app.",
+              "hook": "Also new: a card explaining an unmet /goal, steering running subagents, before/after image diffs and sessions that need no repo.",
+              "body": "Several features are on paid plans in local sessions. Shortcuts are remappable and worktrees are about 35% faster to create on Windows. Anthropic also launched a single Claude changelog page. 4.5k likes, 1.6k bookmarks; changelog post 1.3k likes.",
+              "links": [
+                {
+                  "label": "ClaudeDevs' post",
+                  "url": "https://x.com/ClaudeDevs/status/2128934718662172914"
+                },
+                {
+                  "label": "Claude changelog",
+                  "url": "https://claude.com/changelog"
+                }
+              ]
+            },
+            {
+              "headline": "Google's Antigravity gave its remote agents browser use, scheduled actions and /swarm.",
+              "hook": "Varun Mohan says this closes the gap with local agents, so cloud runs can now browse, run on a schedule and fan out.",
+              "body": "Brief post with a screenshot and no linked changelog. 1.4k likes.",
+              "links": [
+                {
+                  "label": "Varun Mohan's post",
+                  "url": "https://x.com/_mohansolo/status/2129020812846125450"
+                }
+              ]
+            },
+            {
+              "headline": "Google Labs launched Pillowfort, an experimental canvas that turns ideas or sketches into playable 2D and 3D games.",
+              "hook": "Games are remixable, with hands-on control at every step. It is open to adults in supported countries.",
+              "body": "Posted 3 December (UTC). 9.2k likes, 8.2k bookmarks, about 1.07M views.",
+              "links": [
+                {
+                  "label": "Google Labs' post",
+                  "url": "https://x.com/GoogleLabs/status/2128554301614420249"
+                },
+                {
+                  "label": "Pillowfort",
+                  "url": "https://labs.google/pillowfort"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "A three-person game startup says it hit an $80M annual run rate in seven months by running every department as an agent (self-reported).",
+              "hook": "Marketing, support, SEO, QA and engineering run as agent departments with their own Slack channel and memory, and one agent just builds other agents.",
+              "body": "Kenshi, founder of narrative game heyyyy and previously A Thinking Ape, says the company is profitable, uses no contractors, and grew 25% while he was on parental leave. Agents log what they learn and propose their own improvements, which the founders review. Figures are unverified. 1.2k likes, 2.1k bookmarks; Garry Tan's quote 983 likes, 1.1k bookmarks.",
+              "links": [
+                {
+                  "label": "Kenshi's post",
+                  "url": "https://x.com/arasakik/status/2128980687449702489"
+                },
+                {
+                  "label": "Garry Tan's quote",
+                  "url": "https://x.com/garrytan/status/2128996104624832709"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Felix Rieseberg",
+              "likes": 943,
+              "name": "Thinking-partner prompt for writing",
+              "setup": "Use before drafting anything, replacing the placeholders with your topic and rough notes.",
+              "prompt": "I want to write about [topic], but I don’t know exactly what I’m trying to say. Help me understand my own thoughts, beliefs, and opinions. Regularly explain my own thoughts to me in your own words so I gain perspective on what I’m actually trying to say. Bring up perspectives I may have missed, and challenge me the way a skeptical reader would. Make sure we pin down who the audience is, why we want them to read our text, and what we’d like them to do. For now, don’t write any prose for me. Here’s what I’m thinking: [word salad]",
+              "why": "It makes the model work out what you mean, who it is for and what they should do before a single sentence of prose is written.",
+              "links": [
+                {
+                  "label": "Felix Rieseberg's post",
+                  "url": "https://x.com/felixrieseberg/status/2128930123604959707"
+                },
+                {
+                  "label": "The essay",
+                  "url": "https://felixrieseberg.com/the-slop-machine-is-a-great-editor/"
+                }
+              ]
+            },
+            {
+              "author": "Guillermo Rauch",
+              "likes": 237,
+              "setup": "Run in a coding agent on a website repo; is-agentic scores how usable a site is for AI agents.",
+              "prompt": "make it 100% agent-friendly based on is-agentic",
+              "why": "Pointing an agent at an external scorer gives it a measurable target; he says this one prompt took a site to a perfect agent-readiness score, with an MCP added.",
+              "links": [
+                {
+                  "label": "Guillermo Rauch's post",
+                  "url": "https://x.com/rauchg/status/2129009080576745556"
+                },
+                {
+                  "label": "Is Agentic",
+                  "url": "https://is-agentic.com"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
