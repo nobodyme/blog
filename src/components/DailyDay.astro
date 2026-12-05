@@ -119,11 +119,19 @@ const dayLink = (dir: "prev" | "next") => {
                   <div class="daily-prompt-head">
                     {item.gist && (
                       <p class="daily-item-gist">
-                        {codeSpans(item.gist).map(part => (part.code ? <code>{part.text}</code> : part.text))}
+                        <a class="daily-item-link" href={item.url} target="_blank" rel="noopener noreferrer">
+                          {codeSpans(item.gist).map(part => (part.code ? <code>{part.text}</code> : part.text))}
+                        </a>
                       </p>
                     )}
                     <p class="daily-item-src">
-                      <b>@{item.handle}</b>
+                      {item.gist ? (
+                        <b>@{item.handle}</b>
+                      ) : (
+                        <a class="daily-item-link" href={item.url} target="_blank" rel="noopener noreferrer">
+                          <b>@{item.handle}</b>
+                        </a>
+                      )}
                       {item.extras.map(extra => (
                         <>
                           <span class="daily-item-sep" aria-hidden="true">
@@ -138,9 +146,7 @@ const dayLink = (dir: "prev" | "next") => {
                   </div>
                   <div class="daily-prompt-box">
                     <h3>
-                      <a class="daily-item-link" href={item.url} target="_blank" rel="noopener noreferrer">
-                        “<span data-prompt>{codeSpans(item.title).map(part => (part.code ? <code>{part.text}</code> : part.text))}</span>”
-                      </a>
+                      “<span data-prompt>{codeSpans(item.title).map(part => (part.code ? <code>{part.text}</code> : part.text))}</span>”
                     </h3>
                     <button type="button" class="daily-copy" aria-label="Copy prompt" title="Copy prompt">
                       <span class="daily-copy-icon" aria-hidden="true" />
@@ -1199,10 +1205,23 @@ const dayLink = (dir: "prev" | "next") => {
     transform: none;
   }
 
+  /* Positioned so the title's stretched link covers only the title + @author
+     header, leaving the prompt box below selectable and non-navigating. */
   .daily[data-view="list"] .daily-prompt-head {
+    position: relative;
     display: block;
     margin-bottom: var(--spacing-2);
     line-height: 1.55;
+  }
+
+  .daily[data-view="list"] .daily-item.prompt:has(.daily-item-link:focus-visible) {
+    outline: none;
+  }
+
+  .daily[data-view="list"] .daily-prompt-head:has(.daily-item-link:focus-visible) {
+    outline: 2px solid var(--color-link);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 
   .daily[data-view="list"] .daily-item.prompt .daily-item-gist {
@@ -1239,6 +1258,7 @@ const dayLink = (dir: "prev" | "next") => {
     flex: 1 0 auto;
     max-width: 100%;
     margin: 0;
+    color: var(--color-text);
     font-size: 0.9375rem;
     font-weight: var(--fontWeight-normal);
     line-height: 1.55;
@@ -1246,7 +1266,14 @@ const dayLink = (dir: "prev" | "next") => {
   }
 
   .daily[data-view="list"] .daily-item.prompt .daily-item-link {
-    color: var(--color-text);
+    color: inherit;
+  }
+
+  @media (hover: hover) {
+    .daily[data-view="list"] .daily-item.prompt .daily-item-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   }
 
   .daily[data-js][data-view="list"] .daily-item.prompt .daily-copy {
