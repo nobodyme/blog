@@ -114,48 +114,69 @@ const dayLink = (dir: "prev" | "next") => {
                   {item.n} / {items.length}
                 </span>
               </p>
-              <div class="daily-item-main">
-                <h3>
-                  <a class="daily-item-link" href={item.url} target="_blank" rel="noopener noreferrer">
-                    {item.kind === "prompt" ? (
-                      <>
-                        “<span data-prompt>{codeSpans(item.title).map(part => (part.code ? <code>{part.text}</code> : part.text))}</span>”
-                      </>
-                    ) : (
-                      codeSpans(item.title).map(part => (part.code ? <code>{part.text}</code> : part.text))
+              {item.kind === "prompt" ? (
+                <>
+                  <div class="daily-prompt-head">
+                    {item.gist && (
+                      <p class="daily-item-gist">
+                        {codeSpans(item.gist).map(part => (part.code ? <code>{part.text}</code> : part.text))}
+                      </p>
                     )}
-                  </a>
-                </h3>
-                {item.gist && (
-                  <p class="daily-item-gist">
-                    {codeSpans(item.gist).map(part => (part.code ? <code>{part.text}</code> : part.text))}
-                  </p>
-                )}
-              </div>
-              <p class="daily-item-src">
-                <b>@{item.handle}</b>
-                {item.extras.map(extra => (
-                  <>
-                    <span class="daily-item-sep" aria-hidden="true">
-                      ·
-                    </span>
-                    <a href={extra.url} target="_blank" rel="noopener noreferrer">
-                      {extra.label} {"\u2197\uFE0E"}
-                    </a>
-                  </>
-                ))}
-                {item.kind === "prompt" && (
-                  <>
-                    <span class="daily-item-sep daily-copy-sep" aria-hidden="true">
-                      ·
-                    </span>
+                    <p class="daily-item-src">
+                      <b>@{item.handle}</b>
+                      {item.extras.map(extra => (
+                        <>
+                          <span class="daily-item-sep" aria-hidden="true">
+                            ·
+                          </span>
+                          <a href={extra.url} target="_blank" rel="noopener noreferrer">
+                            {extra.label} {"\u2197\uFE0E"}
+                          </a>
+                        </>
+                      ))}
+                    </p>
+                  </div>
+                  <div class="daily-prompt-box">
+                    <h3>
+                      <a class="daily-item-link" href={item.url} target="_blank" rel="noopener noreferrer">
+                        “<span data-prompt>{codeSpans(item.title).map(part => (part.code ? <code>{part.text}</code> : part.text))}</span>”
+                      </a>
+                    </h3>
                     <button type="button" class="daily-copy" aria-label="Copy prompt" title="Copy prompt">
                       <span class="daily-copy-icon" aria-hidden="true" />
                       <span class="daily-copy-label">Copy prompt</span>
                     </button>
-                  </>
-                )}
-              </p>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div class="daily-item-main">
+                    <h3>
+                      <a class="daily-item-link" href={item.url} target="_blank" rel="noopener noreferrer">
+                        {codeSpans(item.title).map(part => (part.code ? <code>{part.text}</code> : part.text))}
+                      </a>
+                    </h3>
+                    {item.gist && (
+                      <p class="daily-item-gist">
+                        {codeSpans(item.gist).map(part => (part.code ? <code>{part.text}</code> : part.text))}
+                      </p>
+                    )}
+                  </div>
+                  <p class="daily-item-src">
+                    <b>@{item.handle}</b>
+                    {item.extras.map(extra => (
+                      <>
+                        <span class="daily-item-sep" aria-hidden="true">
+                          ·
+                        </span>
+                        <a href={extra.url} target="_blank" rel="noopener noreferrer">
+                          {extra.label} {"\u2197\uFE0E"}
+                        </a>
+                      </>
+                    ))}
+                  </p>
+                </>
+              )}
               <span class="daily-item-num" aria-hidden="true">
                 {pad(item.n)}
               </span>
@@ -1143,6 +1164,137 @@ const dayLink = (dir: "prev" | "next") => {
     transform: scale(0.98);
   }
 
+  /* ---- List view prompts: Prompt Block (matches Cards' Prompt Reading Card) ----
+     Gist + @author lead inline as the bullet (matching every news bullet above);
+     the prompt sits in one clean bordered box with Copy prompt inline on the
+     same row for 1-line prompts and wrapping cleanly to bottom-right on longer
+     prompts or narrow phones. */
+  .daily[data-view="list"] .daily-item.prompt {
+    --daily-copied: #1a7f37;
+    display: block;
+    padding: var(--spacing-3) var(--spacing-2) var(--spacing-4) 1.5rem;
+  }
+
+  :root[data-theme="dark"] .daily[data-view="list"] .daily-item.prompt {
+    --daily-copied: #3fb950;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .daily[data-view="list"] .daily-item.prompt {
+      --daily-copied: #3fb950;
+    }
+  }
+
+  .daily[data-view="list"] .daily-item.prompt::before {
+    top: calc(var(--spacing-3) + 0.78em - 3px);
+  }
+
+  @media (hover: hover) {
+    .daily[data-view="list"] .daily-item.prompt:hover {
+      background-color: transparent;
+    }
+  }
+
+  .daily[data-view="list"] .daily-item.prompt:active:not(:has(.daily-copy:active)) {
+    transform: none;
+  }
+
+  .daily[data-view="list"] .daily-prompt-head {
+    display: block;
+    margin-bottom: var(--spacing-2);
+    line-height: 1.55;
+  }
+
+  .daily[data-view="list"] .daily-item.prompt .daily-item-gist {
+    display: inline;
+    margin: 0;
+    color: var(--color-heading);
+    font-weight: var(--fontWeight-medium);
+  }
+
+  .daily[data-view="list"] .daily-item.prompt .daily-item-src {
+    display: inline;
+    margin: 0 0 0 6px;
+    font-size: 0.875rem;
+  }
+
+  .daily[data-view="list"] .daily-item.prompt .daily-item-src b::after {
+    content: " \2197\FE0E";
+    opacity: 0.75;
+  }
+
+  .daily[data-view="list"] .daily-prompt-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-accent);
+    border-radius: 10px;
+    background: var(--color-background-secondary);
+  }
+
+  .daily[data-view="list"] .daily-item.prompt h3 {
+    display: block;
+    flex: 1 0 auto;
+    max-width: 100%;
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: var(--fontWeight-normal);
+    line-height: 1.55;
+    letter-spacing: 0;
+  }
+
+  .daily[data-view="list"] .daily-item.prompt .daily-item-link {
+    color: var(--color-text);
+  }
+
+  .daily[data-js][data-view="list"] .daily-item.prompt .daily-copy {
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    margin-left: auto;
+    padding: 0 12px;
+    border: 1px solid var(--color-accent);
+    border-radius: 99px;
+    background: var(--color-background);
+    color: var(--color-heading);
+    font-size: 0.8125rem;
+    font-weight: var(--fontWeight-semibold);
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .daily[data-js][data-view="list"] .daily-item.prompt .daily-copy::before {
+    inset: -7px -4px;
+  }
+
+  @media (hover: hover) {
+    .daily[data-js][data-view="list"] .daily-item.prompt .daily-copy:hover {
+      background: var(--color-background-secondary);
+      color: var(--color-heading);
+      text-decoration: none;
+    }
+  }
+
+  .daily[data-js][data-view="list"] .daily-item.prompt .daily-copy[data-copied] {
+    border-color: color-mix(in srgb, var(--daily-copied) 45%, transparent);
+    background: color-mix(in srgb, var(--daily-copied) 12%, transparent);
+    color: var(--daily-copied);
+  }
+
+  /* On narrow phones, give the prompt box full column width */
+  @media (max-width: 42rem) {
+    .daily[data-view="list"] .daily-prompt-box {
+      margin-left: -1rem;
+    }
+  }
+
   /* ---- Cards view: one poster per screen ----
      The feed fills the screen below the day nav (--feed-above is set by the
      script from the nav's real height; svh is the height with Safari's toolbars
@@ -1405,12 +1557,53 @@ const dayLink = (dir: "prev" | "next") => {
     display: none;
   }
 
-  .daily[data-js][data-view="cards"] .daily-copy {
-    z-index: auto;
+  /* Prompts use .daily-prompt-head and .daily-prompt-box for List view; in Cards
+     those wrappers disappear so each part lands cleanly on the poster grid. */
+  .daily[data-view="cards"] .daily-prompt-head,
+  .daily[data-view="cards"] .daily-prompt-box {
+    display: contents;
+  }
+
+  .daily[data-view="cards"] .daily-item.prompt {
+    grid-template-rows: auto 1fr auto auto auto 1fr;
+    gap: var(--spacing-3);
+  }
+
+  .daily[data-view="cards"] .daily-item.prompt .daily-item-meta {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .daily[data-view="cards"] .daily-item.prompt h3 {
+    grid-row: 3;
+    grid-column: 1;
+  }
+
+  .daily[data-view="cards"] .daily-item.prompt .daily-item-gist {
+    grid-row: 4;
+    grid-column: 1;
+  }
+
+  .daily[data-view="cards"] .daily-item.prompt .daily-item-src {
+    grid-row: 5;
+    grid-column: 1;
+    justify-self: start;
+    align-self: center;
+    padding-right: 44px;
+  }
+
+  .daily[data-js][data-view="cards"] .daily-item.prompt .daily-copy {
+    grid-row: 5;
+    grid-column: 1;
+    justify-self: end;
+    align-self: center;
+    position: relative;
+    z-index: 1;
     justify-content: center;
     width: 44px;
     height: 44px;
-    margin: -12px -13px -12px auto;
+    margin: -12px -13px -12px 0;
+    color: inherit;
     font-size: 1.125rem;
     opacity: 0.92;
   }
@@ -1424,21 +1617,13 @@ const dayLink = (dir: "prev" | "next") => {
      inset prompt surface that hugs its text when it fits and scrolls cleanly
      when an even bigger prompt overflows; Copy becomes an explicit pill. */
   .daily[data-view="cards"] .daily-item[data-card="long-prompt"] {
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    gap: var(--spacing-3);
-  }
-
-  .daily[data-view="cards"] .daily-item[data-card="long-prompt"] .daily-item-main {
-    grid-row: 2;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
     gap: var(--spacing-3);
   }
 
   .daily[data-view="cards"] .daily-item[data-card="long-prompt"] .daily-item-gist {
-    order: -1;
-    flex: none;
+    grid-row: 2;
+    grid-column: 1;
     font-size: clamp(1rem, 2.8vw, 1.125rem);
     font-weight: var(--fontWeight-bold);
     line-height: 1.3;
@@ -1447,9 +1632,12 @@ const dayLink = (dir: "prev" | "next") => {
   }
 
   .daily[data-view="cards"] .daily-item[data-card="long-prompt"] h3 {
+    grid-row: 3;
+    grid-column: 1;
+    align-self: start;
     position: relative;
     z-index: 1;
-    flex: 0 1 auto;
+    max-height: 100%;
     min-height: 0;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -1467,8 +1655,10 @@ const dayLink = (dir: "prev" | "next") => {
   }
 
   .daily[data-view="cards"] .daily-item[data-card="long-prompt"] .daily-item-src {
-    grid-row: 3;
+    grid-row: 4;
+    grid-column: 1;
     margin-top: 0;
+    padding-right: 132px;
   }
 
   .daily[data-view="cards"] .daily-item[data-card="long-prompt"] .daily-copy-label {
@@ -1476,11 +1666,13 @@ const dayLink = (dir: "prev" | "next") => {
   }
 
   .daily[data-js][data-view="cards"] .daily-item[data-card="long-prompt"] .daily-copy {
+    grid-row: 4;
+    grid-column: 1;
     align-items: center;
     gap: 6px;
     width: auto;
     height: 32px;
-    margin: -6px 0 -6px auto;
+    margin: -6px 0;
     padding: 0 12px;
     border: 1px solid color-mix(in srgb, var(--ci) 24%, transparent);
     border-radius: 99px;
