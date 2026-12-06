@@ -21,12 +21,11 @@ interface Props {
 const { day, older, newer, showToday = false } = Astro.props
 const todayUrl = url("daily/")
 const pad = (n: number) => String(n).padStart(2, "0")
-// Shared thresholds with the SkySlip Mac app (CardLayout.swift): short prompts stay
-// bold quote posters; long prompts (> 180 chars) switch to the Prompt Reading Card
-// (gist leads, scrollable inset prompt surface, Copy prompt pill); unusually long
-// story headlines step down so header and footer never clip off the card.
+// Every prompt is a Prompt Reading Card (styled by .prompt, whatever its length);
+// unusually long story headlines step down so header and footer never clip off
+// the card. Story thresholds are shared with the SkySlip Mac app (CardLayout.swift).
 const cardLayout = (item: { kind: string; title: string }) => {
-  if (item.kind === "prompt") return item.title.length > 180 ? "long-prompt" : undefined
+  if (item.kind === "prompt") return undefined
   if (item.title.length > 300) return "dense"
   if (item.title.length > 180) return "compact"
   return undefined
@@ -549,7 +548,7 @@ const dayLink = (dir: "prev" | "next") => {
     let drag: { id: number; y: number; scroll: number; from: number; last: number[]; prev: number[] } | null = null
     let dragged = false
     const overflowingPromptBox = (target: EventTarget | null) => {
-      const box = (target as Element | null)?.closest<HTMLElement>('[data-card="long-prompt"] h3')
+      const box = (target as Element | null)?.closest<HTMLElement>('.daily-item.prompt h3')
       return box && box.scrollHeight > box.clientHeight + 1 ? box : null
     }
     // No text selection or link dragging from a poster: a press may become a drag.
@@ -1592,8 +1591,12 @@ const dayLink = (dir: "prev" | "next") => {
     display: contents;
   }
 
+  /* Prompt Reading Card, for every prompt. Header and footer stay pinned so
+     nothing clips; the gist leads as a bold summary above a subtle inset
+     prompt surface that hugs its text when it fits and scrolls cleanly when a
+     big prompt overflows; Copy is an explicit pill. */
   .daily[data-view="cards"] .daily-item.prompt {
-    grid-template-rows: auto 1fr auto auto auto 1fr;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
     gap: var(--spacing-3);
   }
 
@@ -1602,54 +1605,7 @@ const dayLink = (dir: "prev" | "next") => {
     grid-column: 1;
   }
 
-  .daily[data-view="cards"] .daily-item.prompt h3 {
-    grid-row: 3;
-    grid-column: 1;
-  }
-
   .daily[data-view="cards"] .daily-item.prompt .daily-item-gist {
-    grid-row: 4;
-    grid-column: 1;
-  }
-
-  .daily[data-view="cards"] .daily-item.prompt .daily-item-src {
-    grid-row: 5;
-    grid-column: 1;
-    justify-self: start;
-    align-self: center;
-    padding-right: 44px;
-  }
-
-  .daily[data-js][data-view="cards"] .daily-item.prompt .daily-copy {
-    grid-row: 5;
-    grid-column: 1;
-    justify-self: end;
-    align-self: center;
-    position: relative;
-    z-index: 1;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    margin: -12px -13px -12px 0;
-    color: inherit;
-    font-size: 1.125rem;
-    opacity: 0.92;
-  }
-
-  .daily[data-view="cards"] .daily-copy::before {
-    content: none;
-  }
-
-  /* Long prompt (> 180 chars): Prompt Reading Card. Header and footer stay
-     pinned so nothing clips; the gist leads as a bold summary above a subtle
-     inset prompt surface that hugs its text when it fits and scrolls cleanly
-     when an even bigger prompt overflows; Copy becomes an explicit pill. */
-  .daily[data-view="cards"] .daily-item[data-card="long-prompt"] {
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
-    gap: var(--spacing-3);
-  }
-
-  .daily[data-view="cards"] .daily-item[data-card="long-prompt"] .daily-item-gist {
     grid-row: 2;
     grid-column: 1;
     font-size: clamp(1rem, 2.8vw, 1.125rem);
@@ -1659,7 +1615,7 @@ const dayLink = (dir: "prev" | "next") => {
     opacity: 1;
   }
 
-  .daily[data-view="cards"] .daily-item[data-card="long-prompt"] h3 {
+  .daily[data-view="cards"] .daily-item.prompt h3 {
     grid-row: 3;
     grid-column: 1;
     align-self: start;
@@ -1682,42 +1638,48 @@ const dayLink = (dir: "prev" | "next") => {
     scrollbar-color: color-mix(in srgb, var(--ci) 35%, transparent) transparent;
   }
 
-  .daily[data-view="cards"] .daily-item[data-card="long-prompt"] .daily-item-src {
+  .daily[data-view="cards"] .daily-item.prompt .daily-item-src {
     grid-row: 4;
     grid-column: 1;
+    justify-self: start;
+    align-self: center;
     margin-top: 0;
     padding-right: 132px;
   }
 
-  .daily[data-view="cards"] .daily-item[data-card="long-prompt"] .daily-copy-label {
+  .daily[data-view="cards"] .daily-item.prompt .daily-copy-label {
     display: inline;
   }
 
-  .daily[data-js][data-view="cards"] .daily-item[data-card="long-prompt"] .daily-copy {
+  .daily[data-js][data-view="cards"] .daily-item.prompt .daily-copy {
     grid-row: 4;
     grid-column: 1;
+    justify-self: end;
+    align-self: center;
+    position: relative;
+    z-index: 1;
+    justify-content: center;
     align-items: center;
     gap: 6px;
-    width: auto;
     height: 32px;
     margin: -6px 0;
     padding: 0 12px;
     border: 1px solid color-mix(in srgb, var(--ci) 24%, transparent);
     border-radius: 99px;
     background: color-mix(in srgb, var(--ci) 15%, transparent);
+    color: inherit;
     font-size: 0.78rem;
     font-weight: var(--fontWeight-semibold);
-    opacity: 1;
   }
 
   /* Keep a 44px vertical tap target on touch screens without growing the pill */
-  .daily[data-js][data-view="cards"] .daily-item[data-card="long-prompt"] .daily-copy::before {
+  .daily[data-js][data-view="cards"] .daily-item.prompt .daily-copy::before {
     content: "";
     position: absolute;
     inset: -6px -4px;
   }
 
-  .daily[data-view="cards"] .daily-item[data-card="long-prompt"] .daily-item-num,
+  .daily[data-view="cards"] .daily-item.prompt .daily-item-num,
   .daily[data-view="cards"] .daily-item[data-card="dense"] .daily-item-num {
     opacity: 0.08;
   }
