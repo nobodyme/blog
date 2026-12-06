@@ -72,21 +72,28 @@ export const entries = (day: Day): Entry[] =>
  * Each section's colour as four shades (base, lighter, deeper, then palest or
  * deepest), and the text colour that reads on all of them at 4.5:1 or more.
  * The base is from the World of AI design; Cards cycles a long section through
- * the shades.
+ * the shades. Builders has no deeper shade, as dark text on deeper orange is
+ * hard to read: its third poster takes the base again.
  */
 export const SECTION_COLOURS: Record<Heading, [[string, string, string, string], string]> = {
   "Top story": [["#2C47D8", "#4C63DE", "#2339AD", "#1B2C86"], "#FFFFFF"],
-  Builders: [["#F06A24", "#F59A5C", "#D9611F", "#FBBF8A"], "#1E0D03"],
+  Builders: [["#F06A24", "#F59A5C", "#F06A24", "#FBBF8A"], "#1E0D03"],
   "Model launches": [["#5D2E86", "#754D98", "#4A256B", "#3A1D53"], "#FFFFFF"],
   "Product launches": [["#F3C53A", "#F7D675", "#DBB134", "#F9E29D"], "#231A00"],
   Business: [["#34475E", "#526376", "#2A394B", "#202C3A"], "#FFFFFF"],
   "Prompts of the day": [["#5A5F6B", "#717580", "#484C56", "#383B42"], "#FFFFFF"],
 }
 
-/** Inline style setting a section's shades as --c (base) and --c2 to --c4, and --ci (text on them). */
+/**
+ * Inline style setting a section's shades as --c (base) and --c2 to --c4, and --ci (text on them).
+ * Posters with dark text (orange, yellow) also set --poster-fm and --text-fade: in dark mode
+ * they stay bright rather than darkening, and their gist and source line are solid, not
+ * faded, as darkening or fading would take dark text on them below 4.5:1.
+ */
 export const sectionStyle = (heading: Heading) => {
   const [[c, c2, c3, c4], ci] = SECTION_COLOURS[heading]
-  return `--c:${c};--c2:${c2};--c3:${c3};--c4:${c4};--ci:${ci}`
+  const darkText = ci !== "#FFFFFF" ? ";--poster-fm:100%;--text-fade:1" : ""
+  return `--c:${c};--c2:${c2};--c3:${c3};--c4:${c4};--ci:${ci}${darkText}`
 }
 
 // Dates are calendar days, so format them at noon UTC: the same day everywhere.
