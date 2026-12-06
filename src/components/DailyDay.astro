@@ -666,7 +666,8 @@ const dayLink = (dir: "prev" | "next") => {
   }
 
   /* Daily. Colours come from the blog's tokens, except each section's colour:
-     --c is the poster, --ci the text on it, mixed with black in dark mode (--daily-fm). */
+     --c is the poster, --ci the text on it, mixed with black in dark mode (--daily-fm)
+     unless the section sets --poster-fm (see sectionStyle). */
   .daily {
     display: grid;
     gap: var(--spacing-5);
@@ -1447,7 +1448,7 @@ const dayLink = (dir: "prev" | "next") => {
     border: 0;
     border-radius: 0;
     background: var(--tone);
-    background: color-mix(in oklab, var(--tone) var(--daily-fm), #000);
+    background: color-mix(in oklab, var(--tone) var(--poster-fm, var(--daily-fm)), #000);
     color: var(--ci);
     scroll-snap-align: start;
     scroll-snap-stop: always;
@@ -1530,7 +1531,7 @@ const dayLink = (dir: "prev" | "next") => {
     font-size: clamp(1.05rem, 2.4vw, 1.1875rem);
     font-weight: var(--fontWeight-normal);
     line-height: 1.5;
-    opacity: 0.88;
+    opacity: var(--text-fade, 0.88);
   }
 
   /* Right under the gist, a row gap (16px) below it */
@@ -1546,7 +1547,7 @@ const dayLink = (dir: "prev" | "next") => {
   .daily[data-view="cards"] .daily-item-src b,
   .daily[data-view="cards"] .daily-item-src a,
   .daily[data-view="cards"] .daily-item-src .daily-item-sep {
-    opacity: 0.78;
+    opacity: var(--text-fade, 0.78);
   }
 
   .daily[data-view="cards"] .daily-item-src b {
@@ -1747,19 +1748,19 @@ const dayLink = (dir: "prev" | "next") => {
       position: relative;
       z-index: 1;
       --ink: var(--ci, var(--color-text-light));
-      --tone: color-mix(in oklab, var(--c, var(--color-background)) var(--daily-fm), #000);
+      --tone: color-mix(in oklab, var(--c, var(--color-background)) var(--poster-fm, var(--daily-fm)), #000);
     }
 
     .daily[data-view="cards"] .daily-nav[data-tone="1"] {
-      --tone: color-mix(in oklab, var(--c2) var(--daily-fm), #000);
+      --tone: color-mix(in oklab, var(--c2) var(--poster-fm, var(--daily-fm)), #000);
     }
 
     .daily[data-view="cards"] .daily-nav[data-tone="2"] {
-      --tone: color-mix(in oklab, var(--c3) var(--daily-fm), #000);
+      --tone: color-mix(in oklab, var(--c3) var(--poster-fm, var(--daily-fm)), #000);
     }
 
     .daily[data-view="cards"] .daily-nav[data-tone="3"] {
-      --tone: color-mix(in oklab, var(--c4) var(--daily-fm), #000);
+      --tone: color-mix(in oklab, var(--c4) var(--poster-fm, var(--daily-fm)), #000);
     }
 
     .daily[data-view="cards"] .daily-daylink,
