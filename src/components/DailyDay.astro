@@ -1586,8 +1586,20 @@ const dayLink = (dir: "prev" | "next") => {
 
   /* Prompts use .daily-prompt-head and .daily-prompt-box for List view; in Cards
      those wrappers disappear so each part lands cleanly on the poster grid. */
+  /* Above the poster's link, so a tap in the box doesn't open the post */
   .daily[data-view="cards"] .daily-prompt-box {
-    display: contents;
+    grid-row: 4;
+    grid-column: 1;
+    align-self: start;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    min-height: 0;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--ci) 16%, transparent);
+    background: color-mix(in srgb, var(--ci) 10%, transparent);
   }
 
   /* Gist and source share one block, so the source follows the gist's last
@@ -1599,13 +1611,14 @@ const dayLink = (dir: "prev" | "next") => {
 
   /* Prompt Reading Card, for every prompt: the gist leads as a bold summary,
      with the @handle and links running on after it as in List, then a subtle
-     inset prompt surface and a Copy pill under it. Like
+     inset prompt surface with the Copy pill in its bottom-right corner. Like
      a story, the group sits in the middle of the poster when it fits. The box
      row grows to its content before the two 1fr spacers get any space, so a
      prompt too big to fit takes all the room (the spacers go to zero, the
-     group runs top to bottom) and its box scrolls; nothing clips. */
+     group runs top to bottom) and its text scrolls inside the box, under a
+     pill that stays put; nothing clips. */
   .daily[data-view="cards"] .daily-item.prompt {
-    grid-template-rows: auto 1fr auto minmax(0, max-content) auto 1fr;
+    grid-template-rows: auto 1fr auto minmax(0, max-content) 1fr;
     gap: var(--spacing-3);
   }
 
@@ -1624,20 +1637,13 @@ const dayLink = (dir: "prev" | "next") => {
     opacity: 1;
   }
 
+  /* Only the prompt text scrolls; the Copy pill below it stays in view */
   .daily[data-view="cards"] .daily-item.prompt h3 {
-    grid-row: 4;
-    grid-column: 1;
-    align-self: start;
-    position: relative;
-    z-index: 1;
-    max-height: 100%;
+    flex: 0 1 auto;
     min-height: 0;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     padding: 14px 16px;
-    border-radius: 10px;
-    border: 1px solid color-mix(in srgb, var(--ci) 16%, transparent);
-    background: color-mix(in srgb, var(--ci) 10%, transparent);
     font-size: clamp(0.875rem, 2.1vw, 0.9375rem);
     font-weight: var(--fontWeight-medium);
     line-height: 1.48;
@@ -1671,17 +1677,15 @@ const dayLink = (dir: "prev" | "next") => {
   }
 
   .daily[data-js][data-view="cards"] .daily-item.prompt .daily-copy {
-    grid-row: 5;
-    grid-column: 1;
-    justify-self: end;
-    align-self: center;
+    flex: none;
+    align-self: flex-end;
     position: relative;
     z-index: 1;
     justify-content: center;
     align-items: center;
     gap: 6px;
     height: 32px;
-    margin: 0;
+    margin: 0 10px 10px;
     padding: 0 12px;
     border: 1px solid color-mix(in srgb, var(--ci) 24%, transparent);
     border-radius: 99px;
