@@ -1591,12 +1591,14 @@ const dayLink = (dir: "prev" | "next") => {
     display: contents;
   }
 
-  /* Prompt Reading Card, for every prompt. Header and footer stay pinned so
-     nothing clips; the gist leads as a bold summary above a subtle inset
-     prompt surface that hugs its text when it fits and scrolls cleanly when a
-     big prompt overflows; Copy is an explicit pill. */
+  /* Prompt Reading Card, for every prompt: the gist leads as a bold summary
+     above a subtle inset prompt surface, then the handle and a Copy pill. Like
+     a story, the group sits in the middle of the poster when it fits. The box
+     row grows to its content before the two 1fr spacers get any space, so a
+     prompt too big to fit takes all the room (the spacers go to zero, the
+     group runs top to bottom) and its box scrolls; nothing clips. */
   .daily[data-view="cards"] .daily-item.prompt {
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr auto minmax(0, max-content) auto 1fr;
     gap: var(--spacing-3);
   }
 
@@ -1606,7 +1608,7 @@ const dayLink = (dir: "prev" | "next") => {
   }
 
   .daily[data-view="cards"] .daily-item.prompt .daily-item-gist {
-    grid-row: 2;
+    grid-row: 3;
     grid-column: 1;
     font-size: clamp(1rem, 2.8vw, 1.125rem);
     font-weight: var(--fontWeight-bold);
@@ -1616,7 +1618,7 @@ const dayLink = (dir: "prev" | "next") => {
   }
 
   .daily[data-view="cards"] .daily-item.prompt h3 {
-    grid-row: 3;
+    grid-row: 4;
     grid-column: 1;
     align-self: start;
     position: relative;
@@ -1639,7 +1641,7 @@ const dayLink = (dir: "prev" | "next") => {
   }
 
   .daily[data-view="cards"] .daily-item.prompt .daily-item-src {
-    grid-row: 4;
+    grid-row: 5;
     grid-column: 1;
     justify-self: start;
     align-self: center;
@@ -1652,7 +1654,7 @@ const dayLink = (dir: "prev" | "next") => {
   }
 
   .daily[data-js][data-view="cards"] .daily-item.prompt .daily-copy {
-    grid-row: 4;
+    grid-row: 5;
     grid-column: 1;
     justify-self: end;
     align-self: center;
