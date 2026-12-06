@@ -1586,13 +1586,20 @@ const dayLink = (dir: "prev" | "next") => {
 
   /* Prompts use .daily-prompt-head and .daily-prompt-box for List view; in Cards
      those wrappers disappear so each part lands cleanly on the poster grid. */
-  .daily[data-view="cards"] .daily-prompt-head,
   .daily[data-view="cards"] .daily-prompt-box {
     display: contents;
   }
 
-  /* Prompt Reading Card, for every prompt: the gist leads as a bold summary
-     above a subtle inset prompt surface, then the handle and a Copy pill. Like
+  /* Gist and source share one block, so the source follows the gist's last
+     line. Not positioned: the gist's link still covers the whole poster. */
+  .daily[data-view="cards"] .daily-prompt-head {
+    grid-row: 3;
+    grid-column: 1;    line-height: 1.3;
+  }
+
+  /* Prompt Reading Card, for every prompt: the gist leads as a bold summary,
+     with the @handle and links running on after it as in List, then a subtle
+     inset prompt surface and a Copy pill under it. Like
      a story, the group sits in the middle of the poster when it fits. The box
      row grows to its content before the two 1fr spacers get any space, so a
      prompt too big to fit takes all the room (the spacers go to zero, the
@@ -1608,8 +1615,8 @@ const dayLink = (dir: "prev" | "next") => {
   }
 
   .daily[data-view="cards"] .daily-item.prompt .daily-item-gist {
-    grid-row: 3;
-    grid-column: 1;
+    display: inline;
+    margin: 0;
     font-size: clamp(1rem, 2.8vw, 1.125rem);
     font-weight: var(--fontWeight-bold);
     line-height: 1.3;
@@ -1640,13 +1647,23 @@ const dayLink = (dir: "prev" | "next") => {
     scrollbar-color: color-mix(in srgb, var(--ci) 35%, transparent) transparent;
   }
 
+  /* The leading space lets the line break between the gist and the @handle */
   .daily[data-view="cards"] .daily-item.prompt .daily-item-src {
-    grid-row: 5;
-    grid-column: 1;
-    justify-self: start;
-    align-self: center;
-    margin-top: 0;
-    padding-right: 132px;
+    display: inline;
+    margin: 0 0 0 2px;
+  }
+
+  .daily[data-view="cards"] .daily-item.prompt .daily-item-src::before {
+    content: " ";
+  }
+
+  .daily[data-view="cards"] .daily-item.prompt .daily-item-sep {
+    margin: 0 6px;
+  }
+
+  /* A link and its ↗ move to the next line together, as in List */
+  .daily[data-view="cards"] .daily-item.prompt .daily-item-src a {
+    display: inline-block;
   }
 
   .daily[data-view="cards"] .daily-item.prompt .daily-copy-label {
@@ -1664,7 +1681,7 @@ const dayLink = (dir: "prev" | "next") => {
     align-items: center;
     gap: 6px;
     height: 32px;
-    margin: -6px 0;
+    margin: 0;
     padding: 0 12px;
     border: 1px solid color-mix(in srgb, var(--ci) 24%, transparent);
     border-radius: 99px;
