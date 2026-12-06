@@ -951,6 +951,195 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-06",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Anthropic and OpenAI said their unreleased models separately found long-standing weaknesses in some of the cryptography that protects the internet.",
+              "hook": "Both are moving their own systems to post-quantum cryptography by mid-2027, and Chrome will stop trusting P-256 CA keys from 15 March 2027.",
+              "body": "The labs say the flaws are in the underlying maths, do not affect NIST's post-quantum standards and are not an immediate public threat; they reported them to the US government, which referred to them in its 2 December announcement, and are not publishing methods. Chrome's 3 December post says sites whose certificates chain to an ECDSA P-256 CA need a replacement certificate before 15 March 2027 and should adopt hybrid ML-KEM (X25519MLKEM768). Anthropic's post: 20.3k likes, 6.3k bookmarks; OpenAI's: 10.9k likes, 3.2k bookmarks.",
+              "links": [
+                {
+                  "label": "Anthropic's post",
+                  "url": "https://x.com/AnthropicAI/status/2129264898932899987"
+                },
+                {
+                  "label": "Joint statement",
+                  "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+                },
+                {
+                  "label": "OpenAI's post",
+                  "url": "https://x.com/OpenAI/status/2129265016436334731"
+                },
+                {
+                  "label": "Chrome's announcement",
+                  "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Poteto released samwise, a Grok Bot that gives your codebase a regular gardening routine.",
+              "hook": "It finds weeds in incoming PRs or a whole repo and turns each fix into a rule, making code more deterministic and token-efficient for agents.",
+              "body": "Built on Poteto's pstack setup. 4.1k likes, 4.0k bookmarks.",
+              "links": [
+                {
+                  "label": "Poteto's post",
+                  "url": "https://x.com/poteto/status/2129302748898484386"
+                },
+                {
+                  "label": "Bot page",
+                  "url": "https://x.ai/bot/XVhPCRTLUKviN4Lr4-AlP"
+                }
+              ]
+            },
+            {
+              "headline": "Harrison Chase argues that ticketing systems solve three of the hardest problems in agent engineering.",
+              "hook": "Human-made tickets give agents specs and evals, agent-made tickets handle async approvals, and agent-to-agent tickets hold long-horizon state.",
+              "body": "X article drawing on LangChain's internal GTM agent (reps see a dashboard of tasks the agent is blocked on), a chat with Databricks' Ali Ghodsi on enterprise adoption, and Factory's workstreams, where agents keep tickets for themselves and their subagents. 552 likes, 1.1k bookmarks.",
+              "links": [
+                {
+                  "label": "Harrison Chase's post",
+                  "url": "https://x.com/hwchase17/status/2129260263098679585"
+                }
+              ]
+            },
+            {
+              "headline": "GitHub explained how Copilot code review now runs several independent AI reviewers and merges their findings into one review.",
+              "hook": "On GitHub's own benchmark, mixing GPT and Claude reviewers at $3 per PR caught 66.2% of critical bugs versus 61.3% for a single model.",
+              "body": "Findings are merged by voting (cheap, fast) or agentic aggregation (slower, higher quality). Lite uses 4 GPT-5.6 Luna reviewers with voting; Balanced uses 3 GPT-6.1 Sol reviewers aggregated by GPT-6 Astra; the new Max tier uses 8 reviewers across GPT and Claude. Tiers were tuned on 1.4M PRs. 156 likes, 69 bookmarks.",
+              "links": [
+                {
+                  "label": "GitHub's post",
+                  "url": "https://x.com/github/status/2129279641105883283"
+                },
+                {
+                  "label": "The write-up",
+                  "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
+                }
+              ]
+            },
+            {
+              "headline": "Viv found that banning private messages between agents cut the time and cost of multi-agent research tasks by about 30%.",
+              "hook": "With all talk in public channels, agents stopped retrying failed strategies and built on each other's partial wins, at similar quality (informal experiment).",
+              "body": "Shared while researching multi-agent harness design with evals; a quick review, not a paper. 46 likes, 25 bookmarks.",
+              "links": [
+                {
+                  "label": "Viv's post",
+                  "url": "https://x.com/Vtrivedy10/status/2129272065056251953"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "A stealth model called Tinsel Alpha is free for a limited time on OpenCode and Vercel's AI Gateway.",
+              "hook": "It is a small 1M-context model for coding subtasks and tool calls from an unnamed lab, and Vercel notes it does not support zero data retention.",
+              "body": "Stealth preview, lab not confirmed. OpenCode says it is multimodal, not trained on user data and available in limited regions. On AI Gateway the model name is stealth/tinsel-alpha and it works from Claude Code via npx vercel@latest ai-gateway setup. OpenCode: 2.7k likes, 360 bookmarks.",
+              "links": [
+                {
+                  "label": "OpenCode's post",
+                  "url": "https://x.com/opencode/status/2129061559817076877"
+                },
+                {
+                  "label": "Vercel's post",
+                  "url": "https://x.com/vercel_dev/status/2129056611050070019"
+                },
+                {
+                  "label": "Vercel changelog",
+                  "url": "https://vercel.com/changelog/tinsel-alpha-is-now-available-in-stealth-for-free-on-ai-gateway"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Google published a getting-started guide for the Gemini Decisions API, which returns calibrated yes/no, choice and rubric scores instead of generated text.",
+              "hook": "One call scores up to 1,000 questions in about 50–100 ms of compute, at $0.10 per million input tokens and nothing for output.",
+              "body": "Powered by gemini-decision-1 at POST /v1beta/decisions with a 262k-token shared input across text, images, audio, video and PDFs; each answer carries a confidence score for automate-or-escalate logic. Useful for routing, policy checks and rubric grading. 2.5k likes, 2.3k bookmarks.",
+              "links": [
+                {
+                  "label": "Google AI Studio's post",
+                  "url": "https://x.com/GoogleAIStudio/status/2128941754313269431"
+                },
+                {
+                  "label": "The guide",
+                  "url": "https://ai.studio/learn/getting-started-with-gemini-decisions-api"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Mark Ajzenstadt laid out ten steps for growing an enterprise with AI without adding headcount.",
+              "hook": "Start with the workflow that forces a hire for every new customer, keep code for exact rules and AI for messy work, and measure throughput per person.",
+              "body": "Other steps: decide where freed capacity goes before building, keep humans at approval gates, feed corrections into golden-set evals, plan how juniors build judgment, and move automations off laptops into a hosted, observable runtime with an owner. 84 likes, 106 bookmarks.",
+              "links": [
+                {
+                  "label": "Mark Ajzenstadt's post",
+                  "url": "https://x.com/mardehaym/status/2129208277003329640"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Jalal Ashrafi",
+              "likes": 10,
+              "prompt": "walk me through a slack workflow with a webhook trigger that DMs me the text it receives. then write a script: notify done|ask|fail \"<one line>\". it posts to the webhook and adds a link to resume this session. keep the webhook url in a secret file. rule: one ping per milestone, when you are done, blocked or need a decision. a decision comes with a default and a time.",
+              "why": "Sets up Slack pings so a long-running agent tells you when it is done, blocked or needs a decision, with a default and a deadline.",
+              "links": [
+                {
+                  "label": "Jalal Ashrafi's post",
+                  "url": "https://x.com/jalalash/status/2129028060347511050"
+                }
+              ]
+            },
+            {
+              "author": "Peter Steinberger",
+              "likes": 1451,
+              "prompt": "check my messages every 10 minutes and help me be a better friend",
+              "setup": "Install imsgcrawl or wacrawl first so the agent can read iMessage or WhatsApp without computer use.",
+              "why": "Turns a proactive assistant into a gentle nudge to reply to the friends you keep forgetting to answer.",
+              "links": [
+                {
+                  "label": "Peter Steinberger's post",
+                  "url": "https://x.com/steipete/status/2129329840520339954"
+                },
+                {
+                  "label": "GitHub repo (iMessage)",
+                  "url": "https://github.com/openclaw/imsgcrawl"
+                },
+                {
+                  "label": "GitHub repo (WhatsApp)",
+                  "url": "https://github.com/openclaw/wacrawl"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
