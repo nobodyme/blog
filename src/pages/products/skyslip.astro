@@ -4,11 +4,19 @@ import ButtonLink from "../../components/ButtonLink.astro"
 import NotchDemo from "../../components/NotchDemo.astro"
 import SkySlipIcon from "../../components/SkySlipIcon.astro"
 import Layout from "../../layouts/Layout.astro"
-import { getDays } from "../../lib/daily"
+import { DAILY_SECTIONS, PROMPTS_SECTION } from "../../content.config"
+import { getDays, sectionStyle } from "../../lib/daily"
 import { skyslip } from "../../lib/products"
 import { site, url } from "../../site.js"
 
 const [latestDay] = await getDays()
+
+// What a day has in it: the Daily's sections in the app's order, each with its
+// colour. "Prompts of the day" is shortened so the row fits one line on desktop.
+const sections = DAILY_SECTIONS.map(heading => ({
+  label: heading === PROMPTS_SECTION ? "Prompts" : heading,
+  style: sectionStyle(heading),
+}))
 
 // The install command wraps only after a slash, so a line never breaks inside a
 // path segment. The text stays exact: Copy reads the command from data-command.
@@ -48,9 +56,9 @@ const features = [
     <SkySlipIcon size={72} />
     <h1>{skyslip.name}</h1>
     <p class="skyslip-tagline">Your morning AI news, dropped from the top of the screen.</p>
-    <p class="skyslip-includes">
-      The top story, what builders shipped, model and product launches, business, and prompts worth copying.
-    </p>
+    <ul class="skyslip-sections" aria-label="In each morning's Daily">
+      {sections.map(({ label, style }) => <li style={style}>{label}</li>)}
+    </ul>
     <div class="skyslip-actions">
       <details class="skyslip-install">
         <summary class="skyslip-install-button">
@@ -163,14 +171,34 @@ const features = [
     font-size: var(--fontSize-2);
   }
 
-  /* What a day has in it, quieter than the tagline it explains: the app's
-     sections, in the order it shows them */
-  .skyslip-includes {
-    max-width: 36rem;
+  /* What a day has in it, quieter than the tagline it explains: each section with
+     its colour from the app and the Daily's cards. One line on desktop, two on phones. */
+  .skyslip-sections {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-1) var(--spacing-4);
+    margin: var(--spacing-1) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skyslip-sections li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     margin: 0;
     color: var(--color-text-lighter);
-    font-size: var(--fontSize-1);
-    text-wrap: balance;
+    font-size: var(--fontSize-0);
+    white-space: nowrap;
+  }
+
+  .skyslip-sections li::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--c);
   }
 
   .skyslip-actions {
