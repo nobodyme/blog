@@ -48,6 +48,9 @@ const features = [
     <SkySlipIcon size={72} />
     <h1>{skyslip.name}</h1>
     <p class="skyslip-tagline">Your morning AI news, dropped from the top of the screen.</p>
+    <p class="skyslip-includes">
+      The top story, what builders shipped, model and product launches, business, and prompts worth copying.
+    </p>
     <div class="skyslip-actions">
       <details class="skyslip-install">
         <summary class="skyslip-install-button">
@@ -158,6 +161,16 @@ const features = [
     margin: 0;
     color: var(--color-text-light);
     font-size: var(--fontSize-2);
+  }
+
+  /* What a day has in it, quieter than the tagline it explains: the app's
+     sections, in the order it shows them */
+  .skyslip-includes {
+    max-width: 36rem;
+    margin: 0;
+    color: var(--color-text-lighter);
+    font-size: var(--fontSize-1);
+    text-wrap: balance;
   }
 
   .skyslip-actions {
