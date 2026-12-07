@@ -1140,6 +1140,186 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Microsoft Research released Freehand, a coding-agent harness with one bash tool, a roughly 200-word prompt and no preset workflow.",
+              "hook": "It beat Codex, Claude Code and Gemini CLI on frontier models in all 11 settings, by 5.1 points on average at 49% lower cost.",
+              "body": "Weaker models still did better with their first-party harnesses, by 5.1 to 6.7 points. The model sets its own command timeouts, edits its own conversation history instead of relying on automatic compaction, and sees a running meter of tokens, cost and time. The paper also reports it beat OpenCode, Pi and DeepSeek Harness, and that the other harnesses took 17–62% longer in a side-by-side rerun. Rohan Paul's summary had 1.1k likes and 1.0k bookmarks.",
+              "links": [
+                {
+                  "label": "Rohan Paul's summary",
+                  "url": "https://x.com/rohanpaul_ai/status/2129429322507436078"
+                },
+                {
+                  "label": "Freehand project page",
+                  "url": "https://microsoft.github.io/FreeHand/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Ibelick's extract-taste skill recreates the design language of any visual reference as editable code on a canvas.",
+              "hook": "Point it at a site, an album cover or video footage and it rebuilds the typography, components, layouts and motion, so you can study and remix them.",
+              "body": "First posted on 4 December (8.4k likes, 16.9k bookmarks); Poteto's repost on 6 December drew another 7.2k likes and 8.0k bookmarks. Ibelick linked the skill from the ibelick/skills repo.",
+              "links": [
+                {
+                  "label": "Ibelick's post",
+                  "url": "https://x.com/Ibelick/status/2128766346716500384"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/ibelick/skills"
+                },
+                {
+                  "label": "Poteto's post",
+                  "url": "https://x.com/poteto/status/2129499522242146793"
+                }
+              ]
+            },
+            {
+              "headline": "GitHub explained how it built the open Agent Host Protocol that lets Copilot agent sessions continue across editors, apps, phones and the cloud.",
+              "hook": "Agents used to die when a VS Code window closed. A shared, independently versioned protocol now lets any client attach to the same sessions, history and state.",
+              "body": "The write-up covers why one integration per client stopped working and how the protocol handles reconnections and concurrent clients while staying out of agent behaviour. The engineering post is dated 17 November and was promoted on X on 6 December.",
+              "links": [
+                {
+                  "label": "GitHub's post",
+                  "url": "https://x.com/github/status/2129647061729468802"
+                },
+                {
+                  "label": "The write-up",
+                  "url": "https://github.blog/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/"
+                }
+              ]
+            },
+            {
+              "headline": "The 8bitcn component library reports agents build UI more cheaply after it added UI SDK support (self-reported).",
+              "hook": "Agents used 33% fewer tokens, 32% fewer turns and 37% fewer tool calls, at 17% lower cost, once they could test how each component behaves.",
+              "body": "Every 8bitcn component and block now has a Test button in the docs that agents can read and drive. Small account; the numbers post had 33 likes, and shadcn reposted it.",
+              "links": [
+                {
+                  "label": "orcdev's post",
+                  "url": "https://x.com/orcdev/status/2129615075837132822"
+                },
+                {
+                  "label": "8bitcn UI SDK announcement",
+                  "url": "https://x.com/orcdev/status/2129572934457172149"
+                }
+              ]
+            },
+            {
+              "headline": "An open-source honeypot called ArtexPot hacks back attackers who use the ARTEX AI attack framework.",
+              "hook": "NebuSec found three design flaws in ARTEX 0.3.15 that its seven honeypots exploit to get root code execution, in under three minutes on average.",
+              "body": "ARTEX began as an AI pentesting tool and is now used by multiple threat actors; the FBI urged defenders to automate incident response to match machine-speed attacks. BleepingComputer's post had 52 likes.",
+              "links": [
+                {
+                  "label": "BleepingComputer's post",
+                  "url": "https://x.com/BleepinComputer/status/2129689374690341306"
+                },
+                {
+                  "label": "The article",
+                  "url": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Subquadratic's SubQ Savant 1.4, a reasoning model that reads up to 4 million tokens, is free on OpenCode for a few days.",
+              "hook": "It reasons before every answer, and API pricing is $0.10 per million input tokens and $0.50 per million output tokens.",
+              "body": "Released in public preview on 2 December with text and image input, function calling and always-on reasoning; OpenCode says data isn't used for training. OpenCode's post had 3.9k likes and 821 bookmarks.",
+              "links": [
+                {
+                  "label": "OpenCode's post",
+                  "url": "https://x.com/opencode/status/2129650503659483168"
+                },
+                {
+                  "label": "SubQ release notes",
+                  "url": "https://docs.subq.ai/using-the-api/release-notes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Grok Build's cloud agents became multiplayer: teammates can now steer the same running agent from Slack, Teams, Linear, GitHub or Jira by mentioning @Build.",
+              "hook": "Agents run under team-owned service accounts, so personal secrets and files never reach the VM, and the work is billed to whoever is steering.",
+              "body": "Pull requests and commits are credited to the steering teammate, and approval prompts go privately to them. Personal skills no longer load in multiplayer agents, so workflows that depend on them need team-level setup. The X link is a small changelog-tracking account; the changelog is the primary source.",
+              "links": [
+                {
+                  "label": "Changelog summary post",
+                  "url": "https://x.com/cursorlog/status/2129727917911331217"
+                },
+                {
+                  "label": "The changelog",
+                  "url": "https://cursor.com/changelog"
+                }
+              ]
+            },
+            {
+              "headline": "Google's Antigravity can now show context window usage and quota in the app.",
+              "hook": "Turn it on in settings to watch context and quota use. Varun Mohan notes a larger context can burn quota without improving quality.",
+              "body": "Varun Mohan's post had 2.7k likes.",
+              "links": [
+                {
+                  "label": "Varun Mohan's post",
+                  "url": "https://x.com/_mohansolo/status/2129671417801441444"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Mar de Haym lists seven questions to answer before replacing a SaaS tool with something built on AI.",
+              "hook": "Count the real cost, name who runs it, check data export fees, and plan tests for model changes. If a contractor owns the code, you've just swapped vendors.",
+              "body": "He also says to build what makes you different and keep paying for plumbing that already works. 100 likes, 86 bookmarks.",
+              "links": [
+                {
+                  "label": "Mar de Haym's post",
+                  "url": "https://x.com/mardehaym/status/2129523997952147467"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Patrick Toulme",
+              "likes": 793,
+              "prompt": "Use a swarm to go through my entire application. I want you to deeply analyze architecture. Calculate all my server costs etc. Then propose me architecture redesigns and any possible improvements to lower the running costs of my application. Do not compromise the integrity of my application but any valid cost savings are in scope.",
+              "setup": "Run it in Antigravity with Gemini Neon, then tell it to make a stack of PRs implementing its design.",
+              "why": "Turns an agent swarm into a cost review that proposes architecture changes to cut your hosting bill without breaking the app.",
+              "links": [
+                {
+                  "label": "Patrick Toulme's post",
+                  "url": "https://x.com/PatrickToulme/status/2129640319289372769"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
