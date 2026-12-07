@@ -15,7 +15,7 @@ This folder holds the daily AI news shown at `/daily/` on the blog. Each day bec
 
 A day is a list of `sections`, each a `heading` and its `items`, in the order they appear on the page.
 
-**Every item shows the same four things**, in List and in Cards: its section, the `headline` (what happened or shipped), the `hook` as a one-line gist, and who posted it (the @handle from its x.com link). The whole item is a link to that post. The `body` isn't shown on the site; keep it as internal notes. Write for public blog readers—not a private chat digest—and put the real takeaway in `headline` and `hook` (or `why` for prompts) so nothing important is stranded in `body`.
+**Every item shows the same four things**, in List and in Cards: its section, the `headline` (what happened or shipped), the `hook`, and who posted it (the @handle from its x.com link). The whole item is a link to that post. The `body` isn't shown on the site; keep it as internal notes. Write for public blog readers—not a private chat digest—and put what readers should see in `headline` and `hook` (or `why` for prompts) so it isn't left only in `body`.
 
 ```json
 {
@@ -70,12 +70,12 @@ Use these headings, in this order, and leave out any section with nothing in it.
 
 | Heading | What goes in it |
 |---|---|
-| `Top story` | The one story that matters most today. |
-| `Builders` | What people built or shared: projects, skills, techniques. |
-| `Model launches` | New models, or rumours about them (say which). |
+| `Top story` | Opening stories. |
+| `Builders` | Projects, skills and techniques. |
+| `Model launches` | New models, previews or sightings. |
 | `Product launches` | New releases and features of tools and apps. |
-| `Business` | Product opportunities, market gaps, incumbent disruption, and AI-native engineering playbooks (not funding rounds or IPOs). |
-| `Prompts of the day` | Prompts worth copying, only from respected builders. Leave the section out on days with none. |
+| `Business` | Product opportunities, markets and engineering playbooks. |
+| `Prompts of the day` | Prompts, quoted complete and verbatim. The only section a prompt appears in. |
 
 A day needs at least one story outside `Prompts of the day`.
 
@@ -89,12 +89,12 @@ A story (every section except `Prompts of the day`):
 
 | Field | Required | What it is |
 |---|---|---|
-| `headline` | yes | One complete, standalone sentence saying what happened or shipped. The item's title; the first story's headline is also the page's description in search and link previews. Never a vague teaser (`"X on Y"`) or fragment. |
-| `hook` | no | One short line adding the payoff, method or catch that would otherwise be hidden in `body`. In List view it runs inline right after `headline`, so keep it short and never repeat or rephrase `headline`. Leave it out only when `headline` carries the full takeaway. |
+| `headline` | yes | One complete, standalone sentence saying what happened or shipped. The item's title; the first story's headline is also the page's description in search and link previews. |
+| `hook` | no | Shown inline right after the headline in List view, and as the gist in Cards. Keep it to about 160 characters so it doesn't clip. Never repeat or rephrase the headline. |
 | `body` | no | A few sentences of detail, context and like/bookmark counts, kept as internal notes. Not shown on the site. |
 | `links` | yes | Sources, each `{ "label", "url" }`. The first x.com post is what the item opens; extra links show after the `@handle` as standalone links (`Label ↗`), so use clean capitalised labels like `"The write-up"`, `"GitHub repo"`, or `"Simon's post"`—not `"link"` or lowercase fragments meant to follow `"Read more at"`. |
 
-A prompt (in `Prompts of the day`): `author`, `prompt` and `links` (with the x.com post the prompt came from) are required; optionally `name`, `credit`, `likes` (a number), `setup` (when to use it) and `why`. The `prompt` is shown in quotes as the title and `why` as the gist; the other fields are kept as notes. Write `why` as one plain-English sentence on what the prompt is good for—never just a bookmark count or meta-commentary like `"presented as prompt of the day"`.
+A prompt (in `Prompts of the day` only): `author`, `prompt` and `links` (with the x.com post the prompt came from) are required; optionally `name`, `credit`, `likes` (a number), `setup` (when to use it) and `why`. The `prompt` is quoted complete and verbatim, shown in quotes as the title; `why` is the gist. The other fields are kept as notes.
 
 Only these fields are allowed. Anything else, such as the old `tag` or `subitems`, fails the build: split a group of small stories into separate items instead.
 
