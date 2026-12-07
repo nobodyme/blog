@@ -48,6 +48,21 @@ const features = [
       {skyslip.download && <ButtonLink href={skyslip.download}>Download for Mac</ButtonLink>}
       <ButtonLink href={url("daily/")} variant={skyslip.download ? "secondary" : "primary"}>Read today's Daily</ButtonLink>
     </div>
+    {
+      skyslip.install && (
+        <div class="skyslip-install">
+          <p class="skyslip-install-label" id="skyslip-install-label">Or install from Terminal</p>
+          <div class="skyslip-install-box">
+            <code aria-labelledby="skyslip-install-label">{skyslip.install}</code>
+            <button type="button" class="code-copy" aria-label="Copy command" title="Copy command">
+              <span class="code-copy-icon" aria-hidden="true" />
+              <span class="code-copy-label">Copy</span>
+            </button>
+          </div>
+          <p class="visually-hidden" role="status" data-install-copy-status />
+        </div>
+      )
+    }
     <small class="skyslip-meta">
       {skyslip.download ? skyslip.requires : `Mac app coming soon · ${skyslip.requires}`}
     </small>
@@ -65,9 +80,50 @@ const features = [
   </ul>
 </Layout>
 
+<script>
+  // Copies the Terminal install. Calls clipboard.writeText directly inside the
+  // tap handler (required by iOS Safari) and falls back to selecting the command.
+  {
+    const button = document.querySelector<HTMLButtonElement>(".skyslip-install .code-copy")
+    const code = document.querySelector<HTMLElement>(".skyslip-install code")
+    const label = button?.querySelector(".code-copy-label")
+    const status = document.querySelector<HTMLElement>("[data-install-copy-status]")
+    let timer = 0
+
+    const show = (copied: boolean) => {
+      if (!button) return
+      if (copied) button.dataset.copied = ""
+      else delete button.dataset.copied
+      const text = copied ? "Copied" : "Copy command"
+      button.setAttribute("aria-label", text)
+      button.title = text
+      if (label) label.textContent = copied ? "Copied" : "Copy"
+      if (status) status.textContent = copied ? "Copied" : ""
+    }
+
+    button?.addEventListener("click", () => {
+      if (!code) return
+      const done = () => {
+        clearTimeout(timer)
+        show(true)
+        timer = window.setTimeout(() => show(false), 2000)
+      }
+      const select = () => getSelection()?.selectAllChildren(code)
+      try {
+        navigator.clipboard.writeText(code.textContent ?? "").then(done, select)
+      } catch {
+        select()
+      }
+    })
+  }
+</script>
+
 <style>
   .skyslip-hero {
     display: grid;
+    /* minmax(0, …) lets the column be narrower than the one-line install
+       command, which then scrolls inside its box instead of widening the page. */
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: var(--spacing-2);
     margin: var(--spacing-10) 0 var(--spacing-12);
@@ -92,6 +148,51 @@ const features = [
     justify-content: center;
     gap: var(--spacing-3);
     margin-top: var(--spacing-3);
+  }
+
+  /* The command is long: it stays on one line and scrolls sideways inside its
+     box (on phones, and by its last few characters on desktop), so it never
+     wraps mid-URL. Copy is always in reach. */
+  .skyslip-install {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--spacing-1);
+    width: 100%;
+    margin-top: var(--spacing-3);
+  }
+
+  .skyslip-install-label {
+    margin: 0;
+    color: var(--color-text-light);
+    font-size: var(--fontSize-0);
+  }
+
+  .skyslip-install-box {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    width: 100%;
+    padding: 0.35rem 0.35rem 0.35rem 0.85rem;
+    border-radius: 10px;
+    background: var(--color-inline-code);
+  }
+
+  .skyslip-install-box code {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    padding: 0.3rem 0;
+    background: none;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    text-align: left;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .skyslip-install-box code::-webkit-scrollbar {
+    display: none;
   }
 
   .skyslip-meta {
