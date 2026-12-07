@@ -7,10 +7,8 @@ export const skyslip = {
   /** The Terminal install, the one way the pages offer to get SkySlip. It puts
    *  the latest release in Applications and opens it, without the "Open Anyway"
    *  step macOS asks for when an app Apple hasn't notarized is downloaded in a
-   *  browser. Unset until the first public release: the pages then say the Mac
-   *  app is coming soon instead. At launch, set it to
-   *  curl -fsSL https://github.com/nobodyme/skyslip/releases/latest/download/install.sh | sh */
-  install: undefined as string | undefined,
+   *  browser. */
+  install: "curl -fsSL https://github.com/nobodyme/skyslip/releases/latest/download/install.sh | sh",
   requires: "macOS 14 or later",
   /** The one line on SkySlip's card on the Products page. */
   pitch: "Keeping up with AI shouldn't be a full-time job.",

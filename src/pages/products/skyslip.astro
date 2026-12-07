@@ -12,7 +12,7 @@ const [latestDay] = await getDays()
 
 // The install command wraps only after a slash, so a line never breaks inside a
 // path segment. The text stays exact: Copy reads the command from data-command.
-const commandParts = skyslip.install?.split(/(?<=\/)(?!\/)/) ?? []
+const commandParts = skyslip.install.split(/(?<=\/)(?!\/)/)
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -48,44 +48,31 @@ const features = [
     <SkySlipIcon size={72} />
     <h1>{skyslip.name}</h1>
     <p class="skyslip-tagline">Your morning AI news, dropped from the top of the screen.</p>
-    {
-      skyslip.install ? (
-        <>
-          <div class="skyslip-actions">
-            <details class="skyslip-install">
-              <summary class="skyslip-install-button">
-                Install <span class="skyslip-chevron" aria-hidden="true" />
-              </summary>
-              <div class="skyslip-terminal">
-                <div class="skyslip-terminal-bar">
-                  <span class="skyslip-terminal-lights" aria-hidden="true"><span /><span /><span /></span>
-                  <span class="skyslip-terminal-title">Terminal</span>
-                  <button type="button" class="code-copy" data-command={skyslip.install} aria-label="Copy command" title="Copy command">
-                    <span class="code-copy-icon" aria-hidden="true" />
-                    <span class="code-copy-label">Copy</span>
-                  </button>
-                </div>
-                <p class="skyslip-terminal-body">
-                  <span class="skyslip-terminal-prompt" aria-hidden="true">$ </span>
-                  <code>{commandParts.map((part, i) => (i ? <><wbr />{part}</> : part))}</code>
-                  <span class="skyslip-terminal-hint">Open Terminal with ⌘ Space, paste this and press Return.</span>
-                </p>
-                <p class="visually-hidden" role="status" data-install-copy-status />
-              </div>
-            </details>
-            <ButtonLink href={url("daily/")} variant="secondary">Read today's Daily</ButtonLink>
+    <div class="skyslip-actions">
+      <details class="skyslip-install">
+        <summary class="skyslip-install-button">
+          Install <span class="skyslip-chevron" aria-hidden="true" />
+        </summary>
+        <div class="skyslip-terminal">
+          <div class="skyslip-terminal-bar">
+            <span class="skyslip-terminal-lights" aria-hidden="true"><span /><span /><span /></span>
+            <span class="skyslip-terminal-title">Terminal</span>
+            <button type="button" class="code-copy" data-command={skyslip.install} aria-label="Copy command" title="Copy command">
+              <span class="code-copy-icon" aria-hidden="true" />
+              <span class="code-copy-label">Copy</span>
+            </button>
           </div>
-          <small class="skyslip-meta">{skyslip.requires}</small>
-        </>
-      ) : (
-        <>
-          <div class="skyslip-actions">
-            <ButtonLink href={url("daily/")}>Read today's Daily</ButtonLink>
-          </div>
-          <small class="skyslip-meta">Mac app coming soon · {skyslip.requires}</small>
-        </>
-      )
-    }
+          <p class="skyslip-terminal-body">
+            <span class="skyslip-terminal-prompt" aria-hidden="true">$ </span>
+            <code>{commandParts.map((part, i) => (i ? <><wbr />{part}</> : part))}</code>
+            <span class="skyslip-terminal-hint">Open Terminal with ⌘ Space, paste this and press Return.</span>
+          </p>
+          <p class="visually-hidden" role="status" data-install-copy-status />
+        </div>
+      </details>
+      <ButtonLink href={url("daily/")} variant="secondary">Read today's Daily</ButtonLink>
+    </div>
+    <small class="skyslip-meta">{skyslip.requires}</small>
   </header>
 
   <ul class="skyslip-features">
