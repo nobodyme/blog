@@ -46,7 +46,7 @@ const plain = (text: string) => text.replaceAll("`", "")
       <p class="nd-story" style={sectionStyle(top.heading)}>
         <b>{plain(top.title)}</b>
         {top.gist && ` ${plain(top.gist)}`}
-        <span>@{top.handle}</span>
+        <span>@{top.handle}{top.extras.map(extra => ` · ${extra.label} ↗`).join("")}</span>
       </p>
       <div class="nd-buttons"><span>Hide for today</span><span>See all {items.length}</span></div>
     </div>
@@ -198,6 +198,7 @@ const plain = (text: string) => text.replaceAll("`", "")
     padding-left: 14px;
     overflow: hidden;
     -webkit-box-orient: vertical;
+    /* Up to 4 lines, then an ellipsis, as in the app's peek. */
     -webkit-line-clamp: 4;
     font-family: var(--font-body);
     font-size: 12.5px;
@@ -245,12 +246,6 @@ const plain = (text: string) => text.replaceAll("`", "")
     color: #0d1117;
     font-weight: var(--fontWeight-semibold);
     box-shadow: none;
-  }
-
-  @container (min-width: 480px) {
-    .nd-story {
-      -webkit-line-clamp: 3;
-    }
   }
 
   /* The loop: 12s, most of it with the story down so there's time to read it.
