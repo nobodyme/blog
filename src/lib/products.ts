@@ -4,13 +4,11 @@ import { url } from "../site.js"
 export const skyslip = {
   name: "SkySlip",
   href: url("products/skyslip/"),
-  /** The latest release's zip. Unset until the first public release: the pages
-   *  then say the Mac app is coming soon instead of offering a download. */
-  download: undefined as string | undefined,
-  /** The Terminal install, shown under the download button. It installs the
-   *  latest release into Applications, and macOS opens it without the "Open
-   *  Anyway" step a browser download needs. Unset until the first public
-   *  release, like download:
+  /** The Terminal install, the one way the pages offer to get SkySlip. It puts
+   *  the latest release in Applications and opens it, without the "Open Anyway"
+   *  step macOS asks for when an app Apple hasn't notarized is downloaded in a
+   *  browser. Unset until the first public release: the pages then say the Mac
+   *  app is coming soon instead. At launch, set it to
    *  curl -fsSL https://github.com/nobodyme/skyslip/releases/latest/download/install.sh | sh */
   install: undefined as string | undefined,
   requires: "macOS 14 or later",

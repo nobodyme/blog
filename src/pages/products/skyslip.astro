@@ -44,14 +44,10 @@ const features = [
     <SkySlipIcon size={72} />
     <h1>{skyslip.name}</h1>
     <p class="skyslip-tagline">Your morning AI news, dropped from the top of the screen.</p>
-    <div class="skyslip-actions">
-      {skyslip.download && <ButtonLink href={skyslip.download}>Download for Mac</ButtonLink>}
-      <ButtonLink href={url("daily/")} variant={skyslip.download ? "secondary" : "primary"}>Read today's Daily</ButtonLink>
-    </div>
     {
       skyslip.install && (
         <div class="skyslip-install">
-          <p class="skyslip-install-label" id="skyslip-install-label">Or install from Terminal</p>
+          <p class="skyslip-install-label" id="skyslip-install-label">Paste this in Terminal to install</p>
           <div class="skyslip-install-box">
             <code aria-labelledby="skyslip-install-label">{skyslip.install}</code>
             <button type="button" class="code-copy" aria-label="Copy command" title="Copy command">
@@ -59,13 +55,15 @@ const features = [
               <span class="code-copy-label">Copy</span>
             </button>
           </div>
+          <small class="skyslip-meta">{skyslip.requires}</small>
           <p class="visually-hidden" role="status" data-install-copy-status />
         </div>
       )
     }
-    <small class="skyslip-meta">
-      {skyslip.download ? skyslip.requires : `Mac app coming soon · ${skyslip.requires}`}
-    </small>
+    <div class="skyslip-actions">
+      <ButtonLink href={url("daily/")} variant={skyslip.install ? "secondary" : "primary"}>Read today's Daily</ButtonLink>
+    </div>
+    {!skyslip.install && <small class="skyslip-meta">Mac app coming soon · {skyslip.requires}</small>}
   </header>
 
   <ul class="skyslip-features">
