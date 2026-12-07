@@ -41,7 +41,6 @@ const [latestDay] = await getDays()
           <ButtonLink href={skyslip.href}>Learn more</ButtonLink>
           <ButtonLink href={url("daily/")} variant="secondary">Read today's Daily</ButtonLink>
         </div>
-        {!skyslip.download && <small class="product-note">The Mac app is coming soon. Daily is on the web now.</small>}
       </div>
     </article>
 
@@ -138,11 +137,6 @@ const [latestDay] = await getDays()
     flex-wrap: wrap;
     gap: var(--spacing-2) var(--spacing-3);
     margin-top: var(--spacing-1);
-  }
-
-  .product-note {
-    color: var(--color-text-lighter);
-    font-size: var(--fontSize-0);
   }
 
   .product-soon {
