@@ -51,19 +51,31 @@ const iconSizes = [48, 72, 96, 144, 192, 256, 384, 512]
     <Seo {...Astro.props} />
     {
       import.meta.env.PROD && (
-        <>
-          <link rel="preconnect" href="https://www.googletagmanager.com" />
-          <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.gtagId}`} />
-          <script is:inline define:vars={{ id: site.gtagId }}>
+        // Analytics count readers of the live site only. It is skipped on any
+        // other host (a local `npm run preview`, a LAN address), in browsers
+        // driven by automation (Playwright, Puppeteer), and in browsers that
+        // opted out: `?notrack=1` opts this browser out, `?notrack=0` back in.
+        // Skipped means nothing is fetched from or sent to Google at all.
+        <script is:inline define:vars={{ id: site.gtagId, host: new URL(site.siteUrl).hostname }}>
+          try {
+            var notrack = new URLSearchParams(location.search).get("notrack")
+            if (notrack === "1") localStorage.setItem("notrack", "1")
+            if (notrack === "0") localStorage.removeItem("notrack")
+            var optedOut = localStorage.getItem("notrack") === "1"
+          } catch (e) {}
+          if (location.hostname === host && !navigator.webdriver && !optedOut) {
+            var s = document.createElement("script")
+            s.async = true
+            s.src = "https://www.googletagmanager.com/gtag/js?id=" + id
+            document.head.appendChild(s)
             window.dataLayer = window.dataLayer || []
-            function gtag() {
+            window.gtag = function () {
               dataLayer.push(arguments)
             }
             gtag("js", new Date())
             gtag("config", id)
-          </script>
-        </>
+          }
+        </script>
       )
     }
     {
