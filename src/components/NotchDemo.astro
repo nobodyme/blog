@@ -7,7 +7,8 @@
 // `animate` loops notch → wings → top story → wings → notch. For people who turn
 // on Reduce Motion it dissolves notch → wings → top story once, with nothing
 // moving or changing size, and the story stays down. Without `animate` the top
-// story is down from the start.
+// story is down from the start. The dropped-down story is as tall as the
+// story, up to 4 lines, as in the app.
 import { PROMPTS_SECTION } from "../content.config"
 import { entries, sectionStyle, weekdayShort, type Day } from "../lib/daily"
 
@@ -53,11 +54,33 @@ const plain = (text: string) => text.replaceAll("`", "")
   </div>
 </div>
 
+<script>
+  // The peek is as tall as its story (up to 4 lines), like the app's, so the
+  // buttons sit the same distance below a short story as below a long one.
+  // Measured again when the demo's width changes, since that rewraps the story.
+  {
+    const fit = (demo: HTMLElement) => {
+      const peek = demo.querySelector<HTMLElement>(".nd-peek")
+      if (!peek) return
+      peek.style.height = "auto"
+      const height = peek.offsetHeight
+      peek.style.height = ""
+      demo.style.setProperty("--peek-h", `${height}px`)
+    }
+    const fitAll = new ResizeObserver(entries => {
+      for (const entry of entries) fit(entry.target as HTMLElement)
+    })
+    for (const demo of document.querySelectorAll<HTMLElement>(".notch-demo")) fitAll.observe(demo)
+  }
+</script>
+
 <style>
   /* The screen. Widths inside are in cqw (percent of the screen's width), up to
      a cap, so the same drawing works in a phone column and on a desktop page. */
   .notch-demo {
     --notch-h: 24px;
+    /* The dropped-down story's height. The script sets it to fit the story,
+       up to 4 lines, as the app's peek does; this is the 4-line height. */
     --peek-h: 200px;
     /* The notch, the notch with wings, and the dropped-down story */
     --w-notch: min(24cqw, 120px);
@@ -231,7 +254,7 @@ const plain = (text: string) => text.replaceAll("`", "")
     display: flex;
     justify-content: flex-end;
     gap: 6px;
-    margin-top: auto;
+    margin-top: 12px;
     font-size: 11px;
   }
 
