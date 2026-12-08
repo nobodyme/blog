@@ -172,13 +172,14 @@ const features = [
   }
 
   /* What a day has in it, quieter than the tagline it explains: each section with
-     its colour from the app and the Daily's cards. One line on desktop, two on phones. */
+     its colour from the app and the Daily's cards. One line on desktop, two on phones.
+     It sits right under the tagline, the two reading as one block. */
   .skyslip-sections {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--spacing-1) var(--spacing-4);
-    margin: var(--spacing-1) 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
@@ -206,7 +207,8 @@ const features = [
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--spacing-3);
-    margin-top: var(--spacing-3);
+    /* 40px under the sections row with the hero's gap, so Install stands apart. */
+    margin-top: var(--spacing-8);
   }
 
   /* Install drops down a small Terminal window holding the command, over the
