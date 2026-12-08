@@ -1320,6 +1320,138 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Poteto published a concrete checklist of engineering techniques that make coding agents more reliable, as an alternative to vague \"software factory\" talk.",
+              "hook": "Most items push agent judgement into deterministic code: types, lint rules, property and mutation tests, TLA+, simulation testing and CI gates.",
+              "body": "Seven layers extracted from Poteto's AI Engineer talk: codebase shape, static analysis, testing, formal methods, runtime checks, the feedback loop, and agent judgement (rules, skills, prompts and review) only for what no tool can decide. The post argues these are vendor-neutral, cut token use, and that any rules or skills should be eval-ed. 6.0k likes, 8.9k bookmarks, 521k views.",
+              "links": [
+                { "label": "Poteto's post", "url": "https://x.com/poteto/status/2130046873268334977" }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "CrowdStrike detailed an attacker who used a human-guided LLM agent to break into three Apereo CAS single sign-on deployments in five days.",
+              "hook": "The likely way in was an unauthenticated SpEL injection with no CVE. Fixes: upgrade CAS to 7.3.8.3+, allowlist egress and watch for odd child processes.",
+              "body": "The intrusions ran from 4 to 9 October 2026 and got faster each time; in the third, the agent reverse-engineered a proprietary encryption class in under six minutes using only tools already on the host. Living off the land made IOC-based detection largely ineffective. CrowdStrike also recommends minimal containers with interpreters such as JShell and Python disabled. Shared on X by a small security account (66 likes).",
+              "links": [
+                { "label": "adam_cyber's post", "url": "https://x.com/Adam_Cyber/status/2129954594071462282" },
+                { "label": "CrowdStrike report", "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/" }
+              ]
+            },
+            {
+              "headline": "Andrew Ng launched Agent Harness Engineering, a short course on the basics of building an agent harness.",
+              "hook": "It comes with a practice environment where you prompt a coding agent to build a harness while a separate AI guide watches and gives suggestions.",
+              "body": "2.7k likes, 3.0k bookmarks.",
+              "links": [
+                { "label": "Andrew Ng's post", "url": "https://x.com/AndrewYNg/status/2130005290460541181" }
+              ]
+            },
+            {
+              "headline": "Viv released research-depth, an open-source skill that makes agents pursue one research idea deeply instead of many shallow ones.",
+              "hook": "It targets a common agent failure: doing more, which leads to half-finished work. The skill is inspired by Matt Might's essay on what a PhD is.",
+              "body": "494 likes, 810 bookmarks.",
+              "links": [
+                { "label": "Viv's post", "url": "https://x.com/Vtrivedy10/status/2130025780650582099" },
+                { "label": "GitHub repo", "url": "https://github.com/vtrivedy/skills/tree/main/skills/research-depth" }
+              ]
+            },
+            {
+              "headline": "Machina open-sourced an AI ad-making pipeline built from four agent skills and a dashboard.",
+              "hook": "Skills break down why winning TikTok and Instagram ads convert, write creator prompts and scripts, and cut footage to match competitors' pacing.",
+              "body": "Runs in Google Antigravity with Gemini 4 Neon or in Claude Code, with Apify for scraping. The post also promotes a paid model API (VidLab). 440 likes, 884 bookmarks.",
+              "links": [
+                { "label": "Machina's post", "url": "https://x.com/EXM7777/status/2130026585709576278" }
+              ]
+            },
+            {
+              "headline": "Simon Willison had Claude build a web app for Cohere's new open-weight Transcribe 2 speech-to-text models, including a live transcription mode.",
+              "hook": "The models don't stream, so the app re-transcribes the growing clip at each pause, up to 20 seconds, to show text as you talk.",
+              "body": "Cohere released a 4.32GB full model and a 933MB Nano model under Apache 2.0. Simon built it mostly from his phone using Claude Code Remote Control. 389 likes, 335 bookmarks.",
+              "links": [
+                { "label": "Simon Willison's post", "url": "https://x.com/simonw/status/2130056958887780487" },
+                { "label": "The write-up", "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/" }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Reflection finished pretraining Beam 2, an 839-billion-parameter open-weight mixture-of-experts model (preview, not yet released).",
+              "hook": "It has 39 billion active parameters and was trained on 30.7 trillion tokens, with about twice the pretraining compute efficiency of Beam 1's base model.",
+              "body": "Reflection shared evals and the pretraining recipe; post-training is still under way. 1.0k likes, 353 bookmarks.",
+              "links": [
+                { "label": "Reflection's post", "url": "https://x.com/reflection_ai/status/2130038467321380880" }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "OpenAI's new Capture plugin lets Codex record your app in action and edit the footage into a shareable demo.",
+              "hook": "Describe what to show and Codex handles the interactions, framing and timing, so a pull request can ship with its own video walkthrough.",
+              "body": "Install the Capture plugin in Codex and mention @Capture in a conversation. 3.9k likes, 1.8k bookmarks.",
+              "links": [
+                { "label": "OpenAI Developers' post", "url": "https://x.com/OpenAIDevs/status/2130036423755780118" },
+                { "label": "Capture plugin", "url": "https://x.com/OpenAIDevs/status/2130036447692689726" }
+              ]
+            },
+            {
+              "headline": "GitHub Copilot Fusion is now generally available and picks the models, workflow and reasoning effort for every turn of a coding task.",
+              "hook": "Routine turns go to cheap models and hard ones get a judge or critics. GitHub reports 71.2% on Terminal-Bench 4.1 at 88% less cost than Fable 5.2.",
+              "body": "You choose Standard, High or Max effort; each turn uses a Single, Cascade (efficient model plus a read-only judge that escalates low scores) or Critique (up to three critics from another model family) plan. Fusion Max ranks first on the Artificial Analysis Coding Agent Index at about a third of the cost per task of Claude Code with Opus 5.5. Benchmark margins are GitHub's own figures. 295 likes, 112 bookmarks.",
+              "links": [
+                { "label": "GitHub's post", "url": "https://x.com/github/status/2129988989159633268" },
+                { "label": "The write-up", "url": "https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "OpenAI, Microsoft, Nvidia and Notion formed Interoperable Context, a working group to let users move their agent context between tools.",
+              "hook": "They commit to adopting and extending MCP, AGENTS.md, Agent Skills and Agent Plugins, which lowers switching costs between agents and products.",
+              "body": "The open letter says businesses should be able to adopt a new agent without recreating instructions, skills, documents and artifacts, while memories and internal state may stay private to each platform. Four companies are listed as collaborators; others are invited to join. Notion's post had 270 likes.",
+              "links": [
+                { "label": "Notion's post", "url": "https://x.com/NotionHQ/status/2130002384978141426" },
+                { "label": "The open letter", "url": "https://interoperable-context.org/letter" }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Dax",
+              "likes": 1794,
+              "prompt": "start 20 deepseek subagents to research everything every written about X and then start a fable 5.2 subagent to make a 15min video on it",
+              "setup": "Replace X with your topic in an agent that can spawn subagents and has a video model available.",
+              "why": "A one-line research-then-produce pattern: fan out cheap subagents for breadth, then hand the findings to one strong model to make a 15-minute explainer.",
+              "links": [
+                { "label": "Dax's post", "url": "https://x.com/thdxr/status/2129801208860680217" }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
