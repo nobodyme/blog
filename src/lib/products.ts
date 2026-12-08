@@ -10,6 +10,8 @@ export const skyslip = {
    *  browser. */
   install: "curl -fsSL https://github.com/nobodyme/skyslip/releases/latest/download/install.sh | sh",
   requires: "macOS 14 or later",
+  /** SkySlip is open source: its code, issues and releases live here. */
+  source: "https://github.com/nobodyme/skyslip",
   /** The one line on SkySlip's card on the Products page. */
   pitch: "Keeping up with AI shouldn't be a full-time job.",
   /** What search engines and link previews show for SkySlip's own page. */
