@@ -1,13 +1,14 @@
 ---
 // Page <title>, canonical URL, social (Open Graph / Twitter) tags and JSON-LD.
-// The site name is appended here, once:
-// "Post title | The Curious Engineer", or just "The Curious Engineer" with no title.
+// The browser tab gets "Post title | The Curious Engineer" (just the site name
+// with no title). Link previews get the bare title instead: WhatsApp and LinkedIn
+// already show the site name or domain under it, so the suffix would repeat it.
 import { site } from "../site.js"
 
 interface Props {
   title?: string
   description?: string
-  /** Absolute URL of a large share image (e.g. a post's first picture). */
+  /** Absolute URL of a large share image, ideally 1200×630 (e.g. a post's first picture). */
   image?: { url: string; width: number; height: number; alt: string }
   /** Set on blog posts: makes the page an Open Graph "article". */
   published?: Date
@@ -20,13 +21,16 @@ interface Props {
 const { title, description, image, published, jsonLd, noindex } = Astro.props
 const metaDescription = description || site.description
 const fullTitle = title ? `${title} | ${site.title}` : site.title
+const shareTitle = title ?? site.title
 // Built from the site URL, not the request, so it is always the public https address.
 const canonical = new URL(Astro.url.pathname, Astro.site).href
-// Without a post image, fall back to the site icon as a small square card.
+// Without a share image, fall back to the site icon. It is kept under 300px wide
+// so WhatsApp draws it as a small thumbnail beside the text: at 300px or more it
+// draws the image full width, and a square one ends up as tall as the bubble.
 const shareImage = image ?? {
-  url: new URL("icons/icon-512x512.png", site.siteUrl).href,
-  width: 512,
-  height: 512,
+  url: new URL("icons/icon-256x256.png", site.siteUrl).href,
+  width: 256,
+  height: 256,
   alt: site.title,
 }
 // "<" is escaped so post text can never close the <script> early.
@@ -36,8 +40,9 @@ const ldJson = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c")
 <title>{fullTitle}</title>
 <meta name="description" content={metaDescription} />
 {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-<meta property="og:site_name" content={site.title} />
-<meta property="og:title" content={fullTitle} />
+{/* On the home page the title is the site name, so naming the site again would repeat it. */}
+{title && <meta property="og:site_name" content={site.title} />}
+<meta property="og:title" content={shareTitle} />
 <meta property="og:description" content={metaDescription} />
 {!noindex && <meta property="og:url" content={canonical} />}
 <meta property="og:type" content={published ? "article" : "website"} />
@@ -49,7 +54,7 @@ const ldJson = jsonLd && JSON.stringify(jsonLd).replace(/</g, "\\u003c")
 {published && <meta property="article:author" content={site.author.name} />}
 <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
 <meta name="twitter:creator" content={site.social.twitter} />
-<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:title" content={shareTitle} />
 <meta name="twitter:description" content={metaDescription} />
 <meta name="twitter:image" content={shareImage.url} />
 <meta name="twitter:image:alt" content={shareImage.alt} />

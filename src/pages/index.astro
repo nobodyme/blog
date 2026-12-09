@@ -9,6 +9,14 @@ import { site, url } from "../site.js"
 const posts = (await getCollection("blog")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 const [latestDay] = await getDays()
 
+// A wide card, so LinkedIn and WhatsApp show the whole binoculars uncropped.
+const shareImage = {
+  url: new URL("share/home.png", site.siteUrl).href,
+  width: 1200,
+  height: 630,
+  alt: "The Curious Engineer's binoculars",
+}
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Blog",
@@ -25,7 +33,7 @@ const jsonLd = {
 }
 ---
 
-<Layout jsonLd={jsonLd}>
+<Layout image={shareImage} jsonLd={jsonLd}>
   {
     posts.length === 0 ? (
       <p>No blog posts found.</p>

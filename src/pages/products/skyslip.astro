@@ -22,6 +22,14 @@ const sections = DAILY_SECTIONS.map(heading => ({
 // path segment. The text stays exact: Copy reads the command from data-command.
 const commandParts = skyslip.install.split(/(?<=\/)(?!\/)/)
 
+// The link-preview card: the app icon, name and tagline on a dark ground.
+const shareImage = {
+  url: new URL("share/skyslip.png", site.siteUrl).href,
+  width: 1200,
+  height: 630,
+  alt: "SkySlip: Your morning AI news, dropped from the top of the screen.",
+}
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -49,7 +57,7 @@ const features = [
 ]
 ---
 
-<Layout title={skyslip.name} description={skyslip.description} jsonLd={jsonLd}>
+<Layout title={skyslip.name} description={skyslip.description} image={shareImage} jsonLd={jsonLd}>
   {latestDay && <NotchDemo day={latestDay} animate />}
 
   <header class="skyslip-hero">
