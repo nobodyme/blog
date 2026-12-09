@@ -8,8 +8,7 @@ import { codeSpans, type Day, dayMonth, entries, sectionStyle, weekday, weekdayS
 import { url } from "../site.js"
 import Comments from "./Comments.astro"
 import FeedLink from "./FeedLink.astro"
-// Off until the SkySlip Mac app ships; uncomment this and <SkySlipBar /> below to bring it back.
-// import SkySlipBar from "./SkySlipBar.astro"
+import SkySlipBar from "./SkySlipBar.astro"
 
 interface Props {
   day: Day
@@ -196,7 +195,7 @@ const dayLink = (dir: "prev" | "next") => {
     <kbd aria-label="Left">←</kbd><kbd aria-label="Right">→</kbd> days
   </p>
 
-  {/* <SkySlipBar /> */}
+  <SkySlipBar />
 
   <!-- Says "Copied" to screen readers when a prompt's Copy button is pressed -->
   <p class="visually-hidden" role="status" data-copy-status></p>
