@@ -1452,6 +1452,209 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Anthropic's Lance Martin listed the harness habits that now hold Claude back, with two commands to find them in your own agent.",
+              "hook": "In one support-desk test, a reviewer on every tool call raised cost 89% with no accuracy gain, and Claude Code cut over 80% of its system prompt with no loss.",
+              "body": "Anti-patterns: verification rituals (~23% extra cost), redundant review steps, reasoning scaffolds, fixed process rules, narrow tools, forced sub-agent delegation (~55% extra cost), undersized token budgets (41% vs 100% late-shift resolution) and no sense of time. New harness-audit and prompt-audit commands in the claude-api skill. Claude Devs' post: 8.3k likes, 15.2k bookmarks; Lance Martin's article: 218 likes, 318 bookmarks.",
+              "links": [
+                {
+                  "label": "Lance Martin's article",
+                  "url": "https://x.com/RLanceMartin/status/2130378291513299171"
+                },
+                {
+                  "label": "Claude Devs' post",
+                  "url": "https://x.com/ClaudeDevs/status/2130377920824877172"
+                },
+                {
+                  "label": "The write-up",
+                  "url": "https://claude.dev/blog/unhobbling-agent-harnesses/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Emil Kowalski introduced /interrupt-ui, a skill that makes interface animations interruptible.",
+              "hook": "When someone interacts with an element mid-animation, it responds smoothly to the new input instead of jumping, restarting or waiting for the animation to end.",
+              "body": "Short demo video. Availability not stated in the post. 1.2k likes, 1.0k bookmarks.",
+              "links": [
+                {
+                  "label": "Emil Kowalski's post",
+                  "url": "https://x.com/emilkowalski/status/2130408379206033658"
+                }
+              ]
+            },
+            {
+              "headline": "Cindy Sridharan published her full workflow for comparing the performance of service implementations with coding agents.",
+              "hook": "Agents build, run and analyse the tests, with a baseline measured in every round, production-fitted traffic, an open-loop load generator and confidence intervals.",
+              "body": "Long gist covering micro benchmarks, Poisson traffic models fitted to 28 days of telemetry, validity gates, equivalence tests, profiling and scripted reports. She cautions she is not a performance authority. 232 likes, 416 bookmarks.",
+              "links": [
+                {
+                  "label": "Cindy Sridharan's post",
+                  "url": "https://x.com/copyconstruct/status/2130169787884122557"
+                },
+                {
+                  "label": "The workflow",
+                  "url": "https://gist.github.com/copyconstruct/0630d812ecb316eca9bdf0aeb8ef4231"
+                }
+              ]
+            },
+            {
+              "headline": "LangChain published a white paper on building persistent agents that stay on and keep working toward a goal.",
+              "hook": "It covers the four traits of such agents, how to build their harness and runtime, and how to run them with traces, evals and deterministic permissions.",
+              "body": "Four traits: goals that outlast a run, always-on, improve over time, multiplayer and multi-surface. Harrison Chase calls it a 42-minute read. 2.3k likes, 5.9k bookmarks.",
+              "links": [
+                {
+                  "label": "LangChain's post",
+                  "url": "https://x.com/LangChain/status/2130360468778999901"
+                },
+                {
+                  "label": "The white paper",
+                  "url": "https://www.langchain.com/blog/building-persistent-agents"
+                },
+                {
+                  "label": "Harrison Chase's post",
+                  "url": "https://x.com/hwchase17/status/2130361704303485210"
+                }
+              ]
+            },
+            {
+              "headline": "Simon Willison shared a demo of Cohere's Transcribe 2 Nano doing live speech-to-text directly in the browser.",
+              "hook": "Quantised to about 265MB, the model transcribed live in the browser and even worked in Mobile Safari on an iPhone.",
+              "body": "Quotes a post by rjwittams; who built the demo isn't clear from Simon's post. Follows Simon's Transcribe 2 web app from the previous day. 373 likes, 303 bookmarks.",
+              "links": [
+                {
+                  "label": "Simon Willison's post",
+                  "url": "https://x.com/simonw/status/2130396474257309968"
+                },
+                {
+                  "label": "The quoted post",
+                  "url": "https://x.com/rjwittams/status/2130394749550924055"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Google released Nano Banana 3, an image model built for precise, step-by-step editing.",
+              "hook": "It can split images into 3 to 6 editable layers or layered SVG, export transparent PNGs, match exact hex colours and upscale to 8K in the API.",
+              "body": "Released. API pricing $0.034 (1K) to $0.34 (8K) per Philipp Schmid. Rolling out in the Gemini app, Search, AI Studio, Flow and Antigravity. Google DeepMind's post: 29k likes, 10.4k bookmarks.",
+              "links": [
+                {
+                  "label": "Google DeepMind's post",
+                  "url": "https://x.com/GoogleDeepMind/status/2130347348953845824"
+                },
+                {
+                  "label": "Philipp Schmid's post",
+                  "url": "https://x.com/_philschmid/status/2130347558979682377"
+                },
+                {
+                  "label": "Sundar Pichai's post",
+                  "url": "https://x.com/sundarpichai/status/2130354457565421885"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Claude Managed Agents and Claude Tag now support Workload Authorization Grant, an open standard for agent identity, in beta.",
+              "hook": "Each agent gets its own short-lived OAuth-based credential instead of a shared API key, so its access can be scoped, traced and revoked on its own.",
+              "body": "Co-authored by Anthropic. Datadog and PostHog MCP servers already accept it. 2.4k likes, 2.1k bookmarks.",
+              "links": [
+                {
+                  "label": "Claude Devs' post",
+                  "url": "https://x.com/ClaudeDevs/status/2130359349377986909"
+                },
+                {
+                  "label": "The announcement",
+                  "url": "https://claude.com/blog/workload-authorization-grant"
+                }
+              ]
+            },
+            {
+              "headline": "ChatGPT's dots can now have their own email address.",
+              "hook": "You can email a dot a task, forward it a message or cc it on a thread, and it does the work and replies from its own address.",
+              "body": "Rolling out to Pro and Business, preview for Enterprise, Plus coming soon. 5.9k likes, 1.9k bookmarks.",
+              "links": [
+                {
+                  "label": "ChatGPT's post",
+                  "url": "https://x.com/ChatGPT/status/2130424188087533570"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Shopify rewrote its storefront renderer from Ruby to Rust in 90 days with a fleet of AI agents, in time for Black Friday.",
+              "hook": "Nearly 20,000 merged pull requests, checked against saved examples of Ruby's behaviour, now serve pages at half the CPU and half the median response time.",
+              "body": "Closed-loop software factory first, then the rewrite; served 80 billion requests on Black Friday. Shopify Engineering's post: 852 likes, 626 bookmarks; Tobi Lütke called it the craziest project of his career.",
+              "links": [
+                {
+                  "label": "Shopify Engineering's post",
+                  "url": "https://x.com/ShopifyEng/status/2130331469528858759"
+                },
+                {
+                  "label": "The write-up",
+                  "url": "https://shopify.engineering/rust"
+                },
+                {
+                  "label": "Tobi Lütke's post",
+                  "url": "https://x.com/tobi/status/2130385079163838547"
+                }
+              ]
+            },
+            {
+              "headline": "Mark Ajzenstadt shared a seven-point checklist for making an agent production-grade.",
+              "hook": "Keep never-do actions as a list in code, leave calculations and permission checks to plain code, and add golden-set evals, spend caps and a named owner.",
+              "body": "Also: zero-retention endpoints or VPC hosting for regulated data, and no AI on auth, keys or payments. 123 likes, 222 bookmarks.",
+              "links": [
+                {
+                  "label": "Mark Ajzenstadt's post",
+                  "url": "https://x.com/mardehaym/status/2130226956516086029"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Greg Isenberg",
+              "likes": 1059,
+              "prompt": "I have a folder of [videos, calls, photos or PDFs]. Use the Gemini Decisions API to answer these 10 yes or no questions about every file: [your questions]. Put the answers in a spreadsheet, and flag anything it isn't sure about so I can check it. Start with 20 files and show me the cost first.",
+              "setup": "The Gemini Decisions API is free to try in Google AI Studio. The same post lists six small businesses built on yes or no checks.",
+              "why": "It turns Google's Decisions API into a cheap batch checker for a pile of files, starting small and showing the cost before you scale up.",
+              "links": [
+                {
+                  "label": "Greg Isenberg's post",
+                  "url": "https://x.com/gregisenberg/status/2130296613776048313"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
