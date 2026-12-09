@@ -124,22 +124,23 @@ const dayLink = (dir: "prev" | "next") => {
                       </p>
                     )}
                     <p class="daily-item-src">
-                      {item.gist ? (
-                        <b>@{item.handle}</b>
-                      ) : (
-                        <a class="daily-item-link" href={item.url} target="_blank" rel="noopener noreferrer">
+                      <span class="daily-item-part">
+                        {item.gist ? (
                           <b>@{item.handle}</b>
-                        </a>
-                      )}
-                      {item.extras.map(extra => (
-                        <>
-                          <span class="daily-item-sep" aria-hidden="true">
-                            ·
-                          </span>
+                        ) : (
+                          <a class="daily-item-link" href={item.url} target="_blank" rel="noopener noreferrer">
+                            <b>@{item.handle}</b>
+                          </a>
+                        )}
+                        {item.extras.length > 0 && <span class="daily-item-sep" aria-hidden="true">·</span>}
+                      </span>
+                      {item.extras.map((extra, i) => (
+                        <span class="daily-item-part">
                           <a href={extra.url} target="_blank" rel="noopener noreferrer">
                             {extra.label} {"\u2197\uFE0E"}
                           </a>
-                        </>
+                          {i < item.extras.length - 1 && <span class="daily-item-sep" aria-hidden="true">·</span>}
+                        </span>
                       ))}
                     </p>
                   </div>
@@ -168,16 +169,17 @@ const dayLink = (dir: "prev" | "next") => {
                     )}
                   </div>
                   <p class="daily-item-src">
-                    <b>@{item.handle}</b>
-                    {item.extras.map(extra => (
-                      <>
-                        <span class="daily-item-sep" aria-hidden="true">
-                          ·
-                        </span>
+                    <span class="daily-item-part">
+                      <b>@{item.handle}</b>
+                      {item.extras.length > 0 && <span class="daily-item-sep" aria-hidden="true">·</span>}
+                    </span>
+                    {item.extras.map((extra, i) => (
+                      <span class="daily-item-part">
                         <a href={extra.url} target="_blank" rel="noopener noreferrer">
                           {extra.label} {"\u2197\uFE0E"}
                         </a>
-                      </>
+                        {i < item.extras.length - 1 && <span class="daily-item-sep" aria-hidden="true">·</span>}
+                      </span>
                     ))}
                   </p>
                 </>
@@ -1007,6 +1009,14 @@ const dayLink = (dir: "prev" | "next") => {
     line-height: 1.4;
   }
 
+  /* Each item carries the dot that follows it, so when the row wraps the dot
+     stays at the end of a line and a line never starts with one */
+  .daily-item-part {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
   .daily-item-src b {
     color: var(--color-text-light);
     font-weight: var(--fontWeight-semibold);
@@ -1150,6 +1160,11 @@ const dayLink = (dir: "prev" | "next") => {
       text-decoration: underline;
       text-underline-offset: 3px;
     }
+  }
+
+  /* An item and its dot move to the next line together */
+  .daily[data-view="list"] .daily-item-part {
+    display: inline-block;
   }
 
   /* Spacing sits on the dot, so a link that wraps starts flush on its new line */
