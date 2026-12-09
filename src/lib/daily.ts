@@ -104,6 +104,4 @@ export const weekdayShort = (date: string) => format(date, { weekday: "short" })
 export const shortDate = (date: string) => format(date, { weekday: "short", day: "numeric", month: "short" })
 export const dayMonth = (date: string) => format(date, { day: "numeric", month: "long" })
 
-/** Splits text on `backticks`, the one formatting daily text allows (see content/daily/AGENTS.md). */
-export const codeSpans = (text: string) =>
-  text.split(/`([^`]+)`/).map((part, i) => ({ code: i % 2 === 1, text: part }))
+export { codeSpans } from "./code-spans"

@@ -1,9 +1,10 @@
 import { getRssString } from "@astrojs/rss"
+import { codeSpans } from "./code-spans.ts"
 import type { Day, Entry } from "./daily"
 import { prune } from "./text.js"
 
-/** Maximum number of days included in /daily/rss.xml (~1 month). */
-export const DAILY_RSS_DAYS = 30
+/** Maximum number of days included in /daily/rss.xml (two weeks). */
+export const DAILY_RSS_DAYS = 14
 
 /** Daily publish time in IST (UTC+05:30), matched deterministically from the day's date. */
 const DAILY_PUBLISH_TIME_IST = "08:45:00+05:30"
@@ -24,7 +25,6 @@ export type DailyFeedConfig = {
   siteTitle: string
   dailyUrl: string
   feedUrl: string
-  iconUrl: string
 }
 
 /** Deterministic UTC Date corresponding to ~8:45 AM IST on `YYYY-MM-DD`. */
@@ -48,23 +48,24 @@ export function escapeHtml(text: string): string {
     .replace(/'/g, "&#39;")
 }
 
-/** Strip matched inline `code` backticks for plain-text titles and descriptions. */
+/** Drop `backticks` for plain-text titles and descriptions. */
 export function plainText(text: string): string {
-  return text.replace(/`([^`]+)`/g, "$1")
+  return codeSpans(text)
+    .map(part => part.text)
+    .join("")
 }
 
-/** Convert matched inline `backticks` to <code>...</code> while escaping HTML. */
+/** Turn `backticks` into <code>, escaping HTML (and line breaks into <br /> for prompts). */
 export function renderInlineHtml(
   text: string,
   preserveNewlines = false,
 ): string {
   const normalized = preserveNewlines ? text.replace(/\r\n?/g, "\n") : text
-  return normalized
-    .split(/`([^`]+)`/)
-    .map((part, i) => {
-      const escaped = escapeHtml(part)
+  return codeSpans(normalized)
+    .map(part => {
+      const escaped = escapeHtml(part.text)
       const html = preserveNewlines ? escaped.replace(/\n/g, "<br />") : escaped
-      return i % 2 === 1 ? `<code>${html}</code>` : html
+      return part.code ? `<code>${html}</code>` : html
     })
     .join("")
 }
@@ -75,7 +76,7 @@ export function dailyItemTitle(day: Day, items: Entry[]): string {
   return lead ? `${label}: ${plainText(lead.title)}` : label
 }
 
-export function dailyItemDescription(day: Day, items: Entry[]): string {
+export function dailyItemDescription(items: Entry[]): string {
   const stories = items.filter(item => item.kind === "story")
   const prompts = items.filter(item => item.kind === "prompt")
   const counts = [
@@ -89,15 +90,9 @@ export function dailyItemDescription(day: Day, items: Entry[]): string {
     .filter(Boolean)
     .join(", ")
 
+  // The lead story's hook, or its headline when it has none (every day has a story).
   const lead = stories[0] ?? items[0]
-  const detail = lead?.gist
-    ? plainText(lead.gist)
-    : stories.length > 1
-      ? stories
-          .slice(1, 4)
-          .map(s => plainText(s.title))
-          .join(" ")
-      : day.sections.map(s => s.heading).join(", ")
+  const detail = lead ? plainText(lead.gist ?? lead.title) : ""
 
   const summary = [counts, detail].filter(Boolean).join(" — ")
   return prune(summary, 280)
@@ -144,10 +139,6 @@ export async function buildDailyRss(
 ): Promise<string> {
   const channelTitle = `${config.siteTitle} · Daily`
   const channelDescription = "Daily AI news, curated by AI from X each morning."
-  const lastBuildDate = (
-    days[0] ? dailyPubDate(days[0].day.date) : new Date()
-  ).toUTCString()
-
   return getRssString({
     title: channelTitle,
     description: channelDescription,
@@ -158,13 +149,10 @@ export async function buildDailyRss(
     },
     customData:
       `<atom:link href="${escapeHtml(config.feedUrl)}" rel="self" type="application/rss+xml" />` +
-      `<language>en</language>` +
-      `<image><url>${escapeHtml(config.iconUrl)}</url><title>${escapeHtml(channelTitle)}</title><link>${escapeHtml(config.dailyUrl)}</link><width>144</width><height>144</height></image>` +
-      `<generator>Astro</generator>` +
-      `<lastBuildDate>${lastBuildDate}</lastBuildDate>`,
+      `<language>en</language>`,
     items: days.map(({ day, items }) => ({
       title: dailyItemTitle(day, items),
-      description: dailyItemDescription(day, items),
+      description: dailyItemDescription(items),
       link: new URL(`${day.date}/`, config.dailyUrl).href,
       pubDate: dailyPubDate(day.date),
       content: renderDailyContentHtml(day, items),

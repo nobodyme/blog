@@ -18,7 +18,6 @@ const sampleConfig = {
   siteTitle: "The Curious Engineer",
   dailyUrl: "https://thecuriousengineer.dev/daily/",
   feedUrl: "https://thecuriousengineer.dev/daily/rss.xml",
-  iconUrl: "https://thecuriousengineer.dev/icons/icon-144x144.png",
 }
 
 const sampleDay = {
@@ -109,7 +108,7 @@ test("dailyItemTitle and dailyItemDescription strip backticks and never leak int
     "Daily AI — 9 Dec 2026: Tool /audit & check > thresholds ]]> safely.",
   )
 
-  const desc = dailyItemDescription(sampleDay, sampleEntries)
+  const desc = dailyItemDescription(sampleEntries)
   assert.equal(
     desc,
     "1 story, 1 prompt — Costs drop by 50% with harness-audit enabled.",
@@ -187,8 +186,8 @@ test("dailyItemTitle and dailyItemDescription handle missing hook and non-Top-st
     "Daily AI — 23 Nov 2026: Lead builder story.",
   )
   assert.equal(
-    dailyItemDescription(noHookDay, noHookEntries),
-    "2 stories — Second builder story.",
+    dailyItemDescription(noHookEntries),
+    "2 stories — Lead builder story.",
   )
 })
 

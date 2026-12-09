@@ -1,4 +1,4 @@
-// RSS feed at /daily/rss.xml: 1 item per day covering the newest 30 days of
+// RSS feed at /daily/rss.xml: 1 item per day covering the newest 14 days of
 // Daily AI news, kept separate from the blog posts feed at /rss.xml.
 import type { APIRoute } from "astro"
 import { entries, getDays } from "../../lib/daily"
@@ -15,7 +15,6 @@ export const GET: APIRoute = async () => {
     siteTitle: site.title,
     dailyUrl: new URL(url("daily/"), site.siteUrl).href,
     feedUrl: new URL(url("daily/rss.xml"), site.siteUrl).href,
-    iconUrl: new URL(url("icons/icon-144x144.png"), site.siteUrl).href,
   })
 
   return new Response(xml, {
