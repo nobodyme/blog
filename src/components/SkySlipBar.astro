@@ -1,9 +1,11 @@
 ---
-// At the end of a day of Daily, in List: SkySlip, the Mac app that brings Daily
-// to the notch. At the end rather than the top, so it never stands between a
-// reader and the news. Only on a Mac, the one place the app runs: it starts
-// hidden, and the script below shows it on a Mac with a mouse or trackpad
-// (an iPad asking for the desktop site also says "Macintosh", but has touch).
+// At the end of a day of Daily, in List: SkySlip, the Mac app that drops Daily
+// from the top of the screen. At the end rather than the top, so it never
+// stands between a reader and the news. Outlined on the page background (like
+// /products/ cards) so it separates cleanly from the shaded Prompt Block above.
+// Only on a Mac, the one place the app runs: it starts hidden, and the script
+// below shows it on a Mac with a mouse or trackpad (an iPad asking for the
+// desktop site also says "Macintosh", but has touch).
 import { skyslip } from "../lib/products"
 import SkySlipIcon from "./SkySlipIcon.astro"
 ---
@@ -11,8 +13,8 @@ import SkySlipIcon from "./SkySlipIcon.astro"
 <aside class="skyslip-bar" aria-label={`${skyslip.name}, the Mac app`} hidden>
   <SkySlipIcon size={40} />
   <p>
-    <b>Get tomorrow's Daily in your notch</b>
-    {skyslip.name}, a small Mac app, drops the top story down from your MacBook's notch every morning.
+    <b>Get tomorrow's Daily on your Mac</b>
+    {skyslip.name} drops each morning's AI news from the top of your screen. Free, open source.
   </p>
   <a href={skyslip.href}>Get {skyslip.name}</a>
 </aside>
@@ -29,10 +31,11 @@ import SkySlipIcon from "./SkySlipIcon.astro"
     flex-wrap: wrap;
     align-items: center;
     gap: var(--spacing-3) 14px;
-    margin-top: var(--spacing-8);
-    padding: var(--spacing-3) 14px;
-    border-radius: 12px;
-    background: var(--color-background-secondary);
+    margin-top: var(--spacing-5);
+    padding: 14px 16px;
+    border: 1px solid var(--color-accent);
+    border-radius: 14px;
+    background: var(--color-background);
     color: var(--color-text-muted);
     font-size: 0.875rem;
     line-height: 1.45;
@@ -46,8 +49,10 @@ import SkySlipIcon from "./SkySlipIcon.astro"
 
   p {
     flex: 1;
-    min-width: 12rem;
+    min-width: 11rem;
     margin: 0;
+    /* No last word alone on its own line (balance: Safari has no "pretty" before 26) */
+    text-wrap: balance;
   }
 
   b {
@@ -65,16 +70,42 @@ import SkySlipIcon from "./SkySlipIcon.astro"
     min-height: 36px;
     padding: 0 14px;
     border-radius: 9px;
-    box-shadow: inset 0 0 0 1px var(--color-accent);
-    color: var(--color-heading);
+    background: var(--color-primary);
+    color: var(--color-background);
     font-family: var(--font-heading);
+    font-size: 0.875rem;
     font-weight: var(--fontWeight-semibold);
     text-decoration: none;
+    transition: transform 160ms var(--ease-out);
+  }
+
+  a:hover,
+  a:focus {
+    text-decoration: none;
+  }
+
+  a:active {
+    transform: scale(0.97);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
   }
 
   @media (hover: hover) {
     a:hover {
-      background: var(--color-background);
+      opacity: 0.88;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a {
+      transition: none;
+    }
+
+    a:active {
+      transform: none;
     }
   }
 </style>
