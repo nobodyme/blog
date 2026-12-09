@@ -6,6 +6,7 @@
 - Images go next to the post (subfolders are fine) and are referenced relatively, e.g. `![](./diagram.png)`. The image title, or else its alt text, becomes the caption. Phone photos are rotated using their EXIF orientation.
 - Other static files (audio, etc.) go in `public/`, e.g. `public/<slug>/song.wav` → `/<slug>/song.wav`.
 - Liked posts: `content/liked-posts/likedPosts.json`.
+- About page: `content/about/index.md`.
 - Drafts in `content/draft` and notes in `content/TIL` are not published.
 
 ## Commands

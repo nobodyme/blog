@@ -4,6 +4,7 @@ import photo from "../assets/images/about-photo.jpg"
 import Github from "../assets/svg/github.svg"
 import LinkedIn from "../assets/svg/linkedin.svg"
 import X from "../assets/svg/x.svg"
+import { Content as AboutContent } from "../../content/about/index.md"
 import Layout from "../layouts/Layout.astro"
 import { site } from "../site.js"
 
@@ -43,7 +44,7 @@ const jsonLd = {
     <h1 class="about-title">Hi, I'm {site.author.name}.</h1>
     <div class="about-body">
       <p class="about-lede">{site.description}.</p>
-      {/* TODO: a few lines about me and what I write about. Left empty for now. */}
+      <AboutContent />
       <ul class="about-links">
         <li>
           <a href={github} target="_blank" rel="noopener noreferrer">
