@@ -92,17 +92,15 @@ const dayLink = (dir: "prev" | "next") => {
     })()
   </script>
   <header class="daily-head">
-    <div class="daily-head-top">
-      <span class="daily-kicker">Daily · AI news</span>
-      <FeedLink href={url("daily/rss.xml")}>Daily RSS</FeedLink>
-    </div>
+    <span class="daily-kicker">Daily · AI news</span>
     <h1>{weekday(day.date)}</h1>
     <p class="daily-date">{dayMonth(day.date)}</p>
   </header>
 
-  <p class="daily-note">
-    Curated by AI from X each morning
-  </p>
+  <div class="daily-note">
+    <span>Curated by AI from X each morning</span>
+    <FeedLink href={url("daily/rss.xml")}><span class="visually-hidden">Daily </span>RSS</FeedLink>
+  </div>
 
   <div class="daily-feed" data-feed>
     {
@@ -869,24 +867,8 @@ const dayLink = (dir: "prev" | "next") => {
     gap: var(--spacing-1) var(--spacing-2);
   }
 
-  .daily-head-top {
+  .daily-head .daily-kicker {
     grid-column: 1 / -1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--spacing-3);
-  }
-
-  .daily-head-top .feed-link {
-    position: relative;
-    font-size: var(--fontSize-0);
-  }
-
-  /* 44px tap area without pushing the heading down */
-  .daily-head-top .feed-link::before {
-    content: "";
-    position: absolute;
-    inset: -12px -8px;
   }
 
   .daily-head h1 {
@@ -903,9 +885,14 @@ const dayLink = (dir: "prev" | "next") => {
     font-size: 1.125rem;
   }
 
-  /* Compact AI-curation note under the day header (List only): matches the
-     surface and radius of the home page's Daily bar. */
+  /* Compact AI-curation note and Daily RSS link under the day header (List only):
+     matches the surface and radius of the home page's Daily bar. */
   .daily-note {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-1) var(--spacing-3);
     margin: calc(-1 * var(--spacing-1)) 0 0;
     padding: 10px 14px;
     border-radius: 10px;
@@ -913,6 +900,18 @@ const dayLink = (dir: "prev" | "next") => {
     color: var(--color-text-muted);
     font-size: var(--fontSize-0);
     line-height: 1.48;
+  }
+
+  .daily-note .feed-link {
+    position: relative;
+    flex: none;
+  }
+
+  /* 44px tap area without changing the bar's height */
+  .daily-note .feed-link::before {
+    content: "";
+    position: absolute;
+    inset: -12px -14px;
   }
 
   /* ---- List view ---- */
