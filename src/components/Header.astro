@@ -81,63 +81,56 @@ const ariaCurrent = (tab: (typeof tabs)[number]) =>
     sync()
   }
 
-  // Tab switching. Pressing a tab moves the underline to it straight away, so the
-  // tap registers even before the next page arrives; style.css turns it into a
-  // loading bar if the page takes a moment. It's marked on press, not on click,
-  // because iOS Safari won't start new CSS animations once the next page has
-  // started loading, so the loading bar has to be running by then. Left alone:
-  // the page you're on, and clicks that open a new tab or window.
+  // Tab switching. Clicking a tab moves the underline to it straight away;
+  // style.css turns it into a sweeping loading bar if the page takes more than
+  // 250ms. Marked on click (never pointerdown) so we don't mutate the DOM
+  // during iOS Safari's tap/hover check or animate on taps that never become
+  // clicks. Once iOS WebKit begins navigating it freezes new CSS animations, so
+  // on iOS we wait two animation frames (~16-32ms) for the animation to commit
+  // before navigating. Left alone: the page you're on, and clicks that open a
+  // new tab or window.
   {
     const nav = document.querySelector<HTMLElement>(".site-nav")
-    type Press = MouseEvent | PointerEvent
-    const tab = (e: Press) => {
+    const iosWebKit = CSS.supports("-webkit-touch-callout", "none")
+    const tab = (e: MouseEvent) => {
       const link = (e.target as Element).closest("a")
       if (!link || link.target || link.getAttribute("aria-current") === "page") return null
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null
       return link
     }
-    // Nothing tells this page when a switch dies: iOS sometimes drops the click
-    // after a press, and a load can be stopped or lose its connection. The
-    // loading bar then swept until a reload. So a press gets a second to become
-    // a click, and a click 10 seconds for the next page to replace this one
-    // (Safari's own progress bar carries on past that); then the underline goes back.
-    let giveUp = 0
+    let frame = 0
+    const cancelFrame = () => {
+      if (!frame) return
+      cancelAnimationFrame(frame)
+      frame = 0
+    }
     const reset = () => {
-      clearTimeout(giveUp)
+      cancelFrame()
       if (!nav) return
       delete nav.dataset.navigating
       nav.querySelector("[data-pending]")?.removeAttribute("data-pending")
     }
-    const expire = (ms: number) => {
-      clearTimeout(giveUp)
-      giveUp = setTimeout(reset, ms)
-    }
     const select = (link: HTMLAnchorElement) => {
-      if (!nav || link.hasAttribute("data-pending")) return
+      if (!nav) return
       reset()
       link.dataset.pending = ""
       nav.dataset.navigating = ""
     }
 
-    nav?.addEventListener("pointerdown", e => {
-      const link = e.isPrimary ? tab(e) : null
-      if (link) select(link)
-    })
-    // A press that turns into a scroll, a long-press menu, or a drag off the tab
-    // never becomes a click: put the underline back.
-    nav?.addEventListener("pointercancel", reset)
-    nav?.addEventListener("pointerup", e => {
-      const link = nav.querySelector("[data-pending]")
-      if (!link) return
-      if (link.contains(document.elementFromPoint(e.clientX, e.clientY))) expire(1000)
-      else reset()
-    })
-    // Keyboard (Enter) clicks come without a press.
     nav?.addEventListener("click", e => {
       const link = e.defaultPrevented ? null : tab(e)
-      if (!link) return reset()
+      if (!link) return
       select(link)
-      expire(10000)
+      if (iosWebKit) {
+        e.preventDefault()
+        const href = link.href
+        frame = requestAnimationFrame(() => {
+          frame = requestAnimationFrame(() => {
+            frame = 0
+            location.href = href
+          })
+        })
+      }
     })
     // Going Back can restore this page as it was left (bfcache), mid-switch, and
     // coming back to the tab or app finds it as it was left: undo it.

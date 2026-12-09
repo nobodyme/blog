@@ -202,7 +202,12 @@ const lenses = [
       )
     }
 
+    // Track mouse pointers only: touch devices have no hover cursor, and
+    // flipping blush opacity on touch/synthetic pointermove can trip iOS
+    // Safari's ContentChangeObserver and drop the first tap on header tabs.
+    // Leaving pointer null on touch also lets scheduleGlance keep running.
     const onPointer = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return
       pointer = { x: e.clientX, y: e.clientY }
       run()
     }
