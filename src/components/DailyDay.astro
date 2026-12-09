@@ -7,6 +7,7 @@
 import { codeSpans, type Day, dayMonth, entries, sectionStyle, weekday, weekdayShort } from "../lib/daily"
 import { url } from "../site.js"
 import Comments from "./Comments.astro"
+import FeedLink from "./FeedLink.astro"
 // Off until the SkySlip Mac app ships; uncomment this and <SkySlipBar /> below to bring it back.
 // import SkySlipBar from "./SkySlipBar.astro"
 
@@ -91,7 +92,10 @@ const dayLink = (dir: "prev" | "next") => {
     })()
   </script>
   <header class="daily-head">
-    <span class="daily-kicker">Daily · AI news</span>
+    <div class="daily-head-top">
+      <span class="daily-kicker">Daily · AI news</span>
+      <FeedLink href={url("daily/rss.xml")}>Daily RSS</FeedLink>
+    </div>
     <h1>{weekday(day.date)}</h1>
     <p class="daily-date">{dayMonth(day.date)}</p>
   </header>
@@ -865,8 +869,24 @@ const dayLink = (dir: "prev" | "next") => {
     gap: var(--spacing-1) var(--spacing-2);
   }
 
-  .daily-head .daily-kicker {
+  .daily-head-top {
     grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-3);
+  }
+
+  .daily-head-top .feed-link {
+    position: relative;
+    font-size: var(--fontSize-0);
+  }
+
+  /* 44px tap area without pushing the heading down */
+  .daily-head-top .feed-link::before {
+    content: "";
+    position: absolute;
+    inset: -12px -8px;
   }
 
   .daily-head h1 {

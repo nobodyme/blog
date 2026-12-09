@@ -79,9 +79,11 @@ const iconSizes = [48, 72, 96, 144, 192, 256, 384, 512]
       )
     }
     {
-      // How feed readers find the feed from a page's URL. It has posts only, so
-      // it says so, and Daily pages don't offer it.
-      !path.startsWith(url("daily")) && (
+      // How feed readers find a section's feed from its URL: Daily pages offer
+      // the Daily feed, and the rest of the site offers the Blog posts feed.
+      section === "daily" ? (
+        <link rel="alternate" type="application/rss+xml" title={`${site.title} · Daily`} href={url("daily/rss.xml")} />
+      ) : (
         <link rel="alternate" type="application/rss+xml" title={`${site.title} · Blog`} href={url("rss.xml")} />
       )
     }

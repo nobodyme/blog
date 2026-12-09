@@ -140,7 +140,7 @@ jobs:
             sleep 10
           done
           failed=0
-          for path in "${assets[@]}" /rss.xml; do
+          for path in "${assets[@]}" /rss.xml /daily/rss.xml; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "${origin}${path}")
             echo "${code} ${path}"
             [ "$code" = 200 ] || failed=1
