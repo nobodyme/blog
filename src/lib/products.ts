@@ -15,5 +15,5 @@ export const skyslip = {
   /** The one line on SkySlip's card on the Products page. */
   pitch: "Keeping up with AI shouldn't be a full-time job.",
   /** What search engines and link previews show for SkySlip's own page. */
-  description: "SkySlip is a small Mac app that drops each morning's AI news, curated by AI, from the top of your screen.",
+  description: "SkySlip is a small Mac app that drops each morning's AI news from the top of your screen.",
 }
