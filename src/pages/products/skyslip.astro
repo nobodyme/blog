@@ -118,6 +118,8 @@ const features = [
 </Layout>
 
 <script>
+  import { track } from "../../lib/track"
+
   // Install is a <details>, so it opens and closes without JavaScript. This adds
   // the rest: Escape and a click outside close it, and Copy copies the command.
   {
@@ -148,9 +150,21 @@ const features = [
       if (status) status.textContent = copied ? "Copied" : ""
     }
 
+    // Tells Google Analytics the install command was copied, at most once per
+    // page view so copying twice doesn't inflate the rate against page views.
+    // Copying by selecting the text counts too, as method "select".
+    let sent = false
+    const copiedOnce = (method: string) => {
+      if (sent) return
+      sent = true
+      track("skyslip_command_copy", { method })
+    }
+    code?.closest("p")?.addEventListener("copy", () => copiedOnce("select"))
+
     // Calls clipboard.writeText directly inside the tap (required by iOS Safari)
     // and falls back to selecting the command.
     button?.addEventListener("click", () => {
+      copiedOnce("button")
       const done = () => {
         clearTimeout(timer)
         show(true)
