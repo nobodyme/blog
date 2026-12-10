@@ -21,9 +21,13 @@ interface Props {
 const { day, older, newer, showToday = false } = Astro.props
 const todayUrl = url("daily/")
 const pad = (n: number) => String(n).padStart(2, "0")
-// Every prompt is a Prompt Reading Card (styled by .prompt, whatever its length);
+// Every prompt card lays out like a story (styled by .prompt, whatever its length);
 // unusually long story headlines step down so header and footer never clip off
 // the card. Story thresholds are shared with the SkySlip Mac app (CardLayout.swift).
+// A prompt's type size in Cards steps down with its length: short (up to 140
+// characters), medium (up to 300) and long.
+const promptSize = (item: { kind: string; title: string }) =>
+  item.kind !== "prompt" ? undefined : item.title.length <= 140 ? "s" : item.title.length <= 300 ? "m" : "l"
 const cardLayout = (item: { kind: string; title: string }) => {
   if (item.kind === "prompt") return undefined
   if (item.title.length > 300) return "dense"
@@ -107,7 +111,7 @@ const dayLink = (dir: "prev" | "next") => {
         <section class="daily-section" style={sectionStyle(section.heading)}>
           <h2 class="daily-sec">{section.heading}</h2>
           {section.items.map(item => (
-            <article class:list={["daily-item", item.kind]} id={`item-${item.n}`} data-card={cardLayout(item)}>
+            <article class:list={["daily-item", item.kind]} id={`item-${item.n}`} data-card={cardLayout(item)} data-prompt-size={promptSize(item)}>
               <p class="daily-item-meta" aria-hidden="true">
                 <span>{item.heading}</span>
                 <span>
@@ -146,6 +150,9 @@ const dayLink = (dir: "prev" | "next") => {
                     <h3>
                       “<span data-prompt>{codeSpans(item.title).map(part => (part.code ? <code>{part.text}</code> : part.text))}</span>”
                     </h3>
+                    <button type="button" class="daily-prompt-more" aria-expanded="false">
+                      Show full prompt
+                    </button>
                     <button type="button" class="daily-copy" aria-label="Copy prompt" title="Copy prompt">
                       <span class="daily-copy-icon" aria-hidden="true" />
                       <span class="daily-copy-label">Copy prompt</span>
@@ -540,12 +547,12 @@ const dayLink = (dir: "prev" | "next") => {
     let drag: { id: number; y: number; scroll: number; from: number; last: number[]; prev: number[] } | null = null
     let dragged = false
     const overflowingPromptBox = (target: EventTarget | null) => {
-      const box = (target as Element | null)?.closest<HTMLElement>('.daily-item.prompt h3')
+      const box = (target as Element | null)?.closest<HTMLElement>(".daily-prompt-sheet-text")
       return box && box.scrollHeight > box.clientHeight + 1 ? box : null
     }
     // No text selection or link dragging from a poster: a press may become a drag.
-    // Inside an overflowing prompt box, leave mouse interactions alone so the
-    // native scrollbar can be dragged.
+    // Inside a prompt's open sheet, leave mouse interactions alone so its text can
+    // be selected and its native scrollbar dragged.
     feed.addEventListener("mousedown", e => {
       if (root.dataset.view === "cards" && e.button === 0 && !overflowingPromptBox(e.target)) e.preventDefault()
     })
@@ -633,6 +640,72 @@ const dayLink = (dir: "prev" | "next") => {
       } catch {
         select()
       }
+    })
+
+    // A long prompt, in Cards: the poster shows its first seven lines (CSS caps
+    // the height) and "Show full prompt" under them. data-clamp marks the posters
+    // whose prompt is cut, so only those show the button and the fade; it's
+    // checked again whenever a prompt's box changes size (a rotation, a resize,
+    // the switch from List).
+    const clamp = (h3: HTMLElement) => {
+      const article = h3.closest<HTMLElement>(".daily-item")!
+      article.toggleAttribute("data-clamp", h3.scrollHeight > h3.clientHeight + 1)
+    }
+    const prompts = root.querySelectorAll<HTMLElement>(".daily-item.prompt h3")
+    const resized = new ResizeObserver(entries => entries.forEach(e => clamp(e.target as HTMLElement)))
+    prompts.forEach(h3 => resized.observe(h3))
+
+    // "Show full prompt" slides the whole prompt up over the poster in a sheet,
+    // with a full-width Copy prompt at its foot. The sheet is built on first use
+    // (one per poster), from the prompt already on the page, so pages carry no
+    // second copy of every prompt. × or Escape closes it. Opened from the
+    // keyboard, focus moves to × and, on closing, back to the button.
+    const sheetFor = (article: HTMLElement) => {
+      let sheet = article.querySelector<HTMLElement>(".daily-prompt-sheet")
+      if (sheet) return sheet
+      sheet = document.createElement("div")
+      sheet.className = "daily-prompt-sheet"
+      sheet.id = `${article.id}-prompt`
+      sheet.setAttribute("role", "dialog")
+      sheet.setAttribute("aria-label", "Prompt")
+      sheet.innerHTML =
+        '<p class="daily-prompt-sheet-head"><span>Prompt</span><button type="button" class="daily-prompt-close" aria-label="Close">×</button></p>' +
+        '<div class="daily-prompt-sheet-text"></div>' +
+        '<button type="button" class="daily-copy" aria-label="Copy prompt"><span class="daily-copy-icon" aria-hidden="true"></span><span class="daily-copy-label">Copy prompt</span></button>'
+      const text = article.querySelector("[data-prompt]")!.cloneNode(true) as HTMLElement
+      text.removeAttribute("data-prompt")
+      sheet.querySelector(".daily-prompt-sheet-text")!.append(text)
+      article.querySelector(".daily-prompt-more")!.setAttribute("aria-controls", sheet.id)
+      article.append(sheet)
+      return sheet
+    }
+    const openSheet = (article: HTMLElement, keyboard: boolean) => {
+      const sheet = sheetFor(article)
+      sheet.querySelector(".daily-prompt-sheet-text")!.scrollTop = 0
+      // Drawn closed first, so the slide up runs from the poster's foot
+      sheet.getBoundingClientRect()
+      article.dataset.sheet = ""
+      article.querySelector(".daily-prompt-more")!.setAttribute("aria-expanded", "true")
+      if (keyboard) sheet.querySelector<HTMLElement>(".daily-prompt-close")!.focus({ preventScroll: true })
+    }
+    const closeSheet = (article: HTMLElement) => {
+      if (!article.hasAttribute("data-sheet")) return
+      delete article.dataset.sheet
+      const more = article.querySelector<HTMLElement>(".daily-prompt-more")!
+      more.setAttribute("aria-expanded", "false")
+      if (article.querySelector(".daily-prompt-sheet")!.contains(document.activeElement)) more.focus({ preventScroll: true })
+    }
+    feed.addEventListener("click", e => {
+      const target = e.target as Element
+      const more = target.closest(".daily-prompt-more")
+      // A click from Enter or Space has no pointer position (detail is 0)
+      if (more) return openSheet(more.closest<HTMLElement>(".daily-item")!, (e as MouseEvent).detail === 0)
+      const close = target.closest(".daily-prompt-close")
+      if (close) closeSheet(close.closest<HTMLElement>(".daily-item")!)
+    })
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return
+      root.querySelectorAll<HTMLElement>(".daily-item[data-sheet]").forEach(closeSheet)
     })
 
     // T goes straight to today, as in Google Calendar, from any older day that offers it
@@ -1619,41 +1692,27 @@ const dayLink = (dir: "prev" | "next") => {
     display: none;
   }
 
-  /* The prompt box is the bordered frame round the prompt and its Copy icon.
-     Above the poster's link, so a tap in the box doesn't open the post. */
+  /* In Cards the prompt has no box: the box's prompt, "Show full prompt" and
+     Copy icon become rows of the poster's grid. */
   .daily[data-view="cards"] .daily-prompt-box {
-    grid-row: 4;
-    grid-column: 1;
-    align-self: start;
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    max-height: 100%;
-    min-height: 0;
-    border-radius: 10px;
-    border: 1px solid color-mix(in srgb, var(--ci) 16%, transparent);
-    background: color-mix(in srgb, var(--ci) 10%, transparent);
+    display: contents;
   }
 
   /* In List the head runs the gist and source on as one line; in Cards it
-     disappears, so the gist sits above the box and the source below it, as
+     disappears, so the gist sits above the prompt and the source below it, as
      on a story. Not positioned: the gist's link still covers the whole poster. */
   .daily[data-view="cards"] .daily-prompt-head {
     display: contents;
   }
 
-  /* Prompt Reading Card, for every prompt: the gist leads as a bold summary,
-     then a subtle inset prompt surface with a Copy icon in its bottom-right
-     corner, then the @handle and links below it, where a story has them. Like
-     a story, the group sits in the middle of the poster when it fits. The box
-     row grows to its content before the two 1fr spacers get any space, so a
-     prompt too big to fit takes all the room (the spacers go to zero, the
-     group runs top to bottom) and its text scrolls inside the box, above an
-     icon that stays put; nothing clips. */
+  /* A prompt poster reads like a story: the gist is the headline, the prompt
+     (in quotes) the body under it, then the @handle and links with the Copy
+     icon at the row's end. Like a story, the group sits in the middle of the
+     poster when it fits. The prompt's row can shrink to nothing, so on a short
+     screen the prompt gives way before anything else clips. */
   .daily[data-view="cards"] .daily-item.prompt {
-    grid-template-rows: auto 1fr auto minmax(0, max-content) auto 1fr;
-    gap: var(--spacing-3);
+    grid-template-rows: auto 1fr auto minmax(0, max-content) auto auto 1fr;
+    gap: var(--spacing-4);
   }
 
   .daily[data-view="cards"] .daily-item.prompt .daily-item-meta {
@@ -1665,46 +1724,109 @@ const dayLink = (dir: "prev" | "next") => {
     grid-row: 3;
     grid-column: 1;
     margin: 0;
-    font-size: clamp(0.96875rem, 2.7vw, 1.0625rem);
+    font-size: clamp(1.15625rem, 3.25vw, 1.375rem);
     font-weight: 650;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
+    line-height: 1.24;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
     opacity: 1;
   }
 
-  /* Only the prompt text scrolls; the Copy icon below it stays in view */
+  /* The prompt's size steps down with its length (data-prompt-size). Above the
+     poster's link, so a tap or a selection in it doesn't open the post. Without
+     script it scrolls inside its row; with script, a long one is cut at seven
+     lines and "Show full prompt" opens the rest. */
   .daily[data-view="cards"] .daily-item.prompt h3 {
-    flex: 0 1 auto;
+    --lh: 1.52;
+    grid-row: 4;
+    grid-column: 1;
+    position: relative;
+    z-index: 1;
     min-height: 0;
     overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: 14px 16px;
-    font-size: clamp(0.84375rem, 2.05vw, 0.90625rem);
-    font-weight: var(--fontWeight-medium);
-    line-height: 1.48;
+    font-size: clamp(0.9375rem, 2.3vw, 1rem);
+    font-weight: var(--fontWeight-normal);
+    line-height: var(--lh);
     letter-spacing: -0.008em;
     text-wrap: pretty;
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--ci) 35%, transparent) transparent;
+    opacity: 0.88;
+  }
+
+  .daily[data-view="cards"] .daily-item.prompt[data-prompt-size="s"] h3 {
+    --lh: 1.4;
+    font-size: clamp(1.1875rem, 3.6vw, 1.375rem);
+  }
+
+  .daily[data-view="cards"] .daily-item.prompt[data-prompt-size="m"] h3 {
+    --lh: 1.45;
+    font-size: clamp(1.0625rem, 2.9vw, 1.1875rem);
+  }
+
+  .daily[data-js][data-view="cards"] .daily-item.prompt h3 {
+    max-height: calc(var(--lh) * 7em);
+    overflow: hidden;
+  }
+
+  /* A cut prompt fades out over its last line */
+  .daily[data-js][data-view="cards"] .daily-item.prompt[data-clamp] h3 {
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 2.5em), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 2.5em), transparent);
+  }
+
+  /* "Show full prompt", under a cut prompt, in the section's accent lifted to
+     read on the dark poster. Only Cards, only cut prompts, only with script. */
+  .daily-prompt-more {
+    display: none;
+  }
+
+  .daily[data-js][data-view="cards"] .daily-item.prompt[data-clamp] .daily-prompt-more {
+    grid-row: 5;
+    grid-column: 1;
+    justify-self: start;
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: calc(-1 * var(--spacing-3)) 0 calc(-1 * var(--spacing-2));
+    padding: 0;
+    border: 0;
+    background: none;
+    color: color-mix(in oklab, var(--ca) 45%, #fff);
+    color: oklch(from var(--ca) 0.82 calc(c * 1.15) h);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: var(--fontWeight-semibold);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .daily-prompt-more:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 
   .daily[data-view="cards"] .daily-item.prompt .daily-item-src {
-    grid-row: 5;
+    grid-row: 6;
     grid-column: 1;
+    padding-right: 44px;
   }
 
-  /* Just the icon, on its own row under the prompt: the box already says what
-     it copies. The label stays for screen readers through aria-label. */
+  /* Copy: just the icon, at the right end of the who-posted row. The label
+     stays for screen readers through aria-label. */
   .daily[data-js][data-view="cards"] .daily-item.prompt .daily-copy {
-    flex: none;
-    align-self: flex-end;
+    grid-row: 6;
+    grid-column: 1;
+    justify-self: end;
+    align-self: center;
     position: relative;
     z-index: 1;
     justify-content: center;
     align-items: center;
     width: 32px;
     height: 32px;
-    margin: 0 6px 6px;
+    margin: -6px -6px -6px 0;
     font-size: 1rem;
     opacity: 0.85;
   }
@@ -1720,6 +1842,127 @@ const dayLink = (dir: "prev" | "next") => {
     content: "";
     position: absolute;
     inset: -6px;
+  }
+
+  /* The whole prompt, in a sheet that slides up over the poster, in the
+     poster's colour and with its padding, so the text lines up with the card's.
+     It scrolls on its own and keeps the scroll to itself, so reaching its end
+     doesn't move to the next poster. */
+  .daily-prompt-sheet {
+    display: none;
+  }
+
+  .daily[data-view="cards"] .daily-prompt-sheet {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    padding: inherit;
+    background: inherit;
+    transform: translateY(100%);
+    visibility: hidden;
+    transition:
+      transform 0.32s var(--ease-out),
+      visibility 0s 0.32s;
+  }
+
+  .daily[data-view="cards"] .daily-item[data-sheet] .daily-prompt-sheet {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.32s var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .daily[data-view="cards"] .daily-prompt-sheet {
+      transition: none !important;
+    }
+  }
+
+  .daily-prompt-sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.6875rem;
+    font-weight: var(--fontWeight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+
+  .daily-prompt-close {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin: -6px -6px -6px 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1.375rem;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .daily-prompt-close::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+
+  .daily-prompt-close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .daily-prompt-sheet-text {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    white-space: pre-line;
+    font-size: clamp(0.9375rem, 2.3vw, 1rem);
+    line-height: 1.55;
+    letter-spacing: -0.008em;
+    text-wrap: pretty;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--ci) 35%, transparent) transparent;
+  }
+
+  /* The sheet's Copy prompt: a full-width button in the lifted accent, with
+     its label, at the sheet's foot */
+  .daily[data-js][data-view="cards"] .daily-item.prompt .daily-prompt-sheet .daily-copy {
+    flex: none;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-2);
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    border-radius: 10px;
+    background: color-mix(in oklab, var(--ca) 45%, #fff);
+    background: oklch(from var(--ca) 0.82 calc(c * 1.15) h);
+    color: color-mix(in oklab, var(--tone) var(--poster-fm, var(--daily-fm)), #000);
+    font-size: 0.875rem;
+    font-weight: var(--fontWeight-semibold);
+    opacity: 1;
+  }
+
+  .daily[data-js][data-view="cards"] .daily-item.prompt .daily-prompt-sheet .daily-copy::before {
+    inset: 0;
+  }
+
+  .daily[data-view="cards"] .daily-prompt-sheet .daily-copy-label {
+    display: inline;
   }
 
   .daily[data-view="cards"] .daily-item.prompt .daily-item-num,
