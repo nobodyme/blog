@@ -405,70 +405,93 @@ a:focus {
   background: var(--color-accent);
 }
 
-/* About page: a photo beside the greeting, with the tagline and links under it.
-   Wide screens: the photo runs down the left of all the text. */
+/* About page: the photo beside the greeting and tagline, then the bio and links
+   at full width, starting from the photo's left edge. Two text sizes only: the
+   site's usual page h1 and body text. The tagline stands apart by colour (heading
+   white) and the bio is a step dimmer, instead of using a third size. */
 .about {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: 96px minmax(0, 1fr);
   grid-template-areas:
     "photo title"
-    "photo body";
+    "photo lede"
+    "body body";
   column-gap: var(--spacing-6);
   align-items: start;
   margin-top: var(--spacing-2);
 }
 
-/* A rounded square like the app icons on Products. A circle would clip the hair. */
+/* A rounded square like the app icons on Products. A circle would clip the hair.
+   Centred on the greeting and tagline beside it, which together are about as
+   tall as the photo. */
 .about-photo {
   grid-area: photo;
-  width: 120px;
-  height: 120px;
+  align-self: center;
+  width: 96px;
+  height: 96px;
   border-radius: 22.5%;
   object-fit: cover;
 }
 
-.about-body {
-  grid-area: body;
-}
-
-/* Phones: the photo stays beside the greeting, and the rest takes the full width */
-@media (max-width: 700px) {
-  .about {
-    grid-template-areas:
-      "photo title"
-      "body body";
-    gap: var(--spacing-4);
-    align-items: center;
-  }
-
-  .about-photo {
-    width: 80px;
-    height: 80px;
-  }
-
-  .about .about-title {
-    margin-bottom: 0;
-  }
-}
-
 .about-title {
   grid-area: title;
-  margin: 0 0 var(--spacing-4);
-  font-size: clamp(2.125rem, 9vw, 2.5rem);
+  align-self: end;
+  margin: 0 0 10px;
+  font-size: var(--fontSize-5);
   font-weight: var(--fontWeight-extrabold);
   line-height: var(--lineHeight-tight);
-  letter-spacing: -0.03em;
-  color: var(--color-heading);
-}
-
-.about-lede {
-  font-size: var(--fontSize-2);
-  line-height: var(--lineHeight-normal);
+  letter-spacing: -0.02em;
   color: var(--color-heading);
 }
 
 .about p {
   margin: 0 0 var(--spacing-4);
+  font-size: var(--fontSize-1);
+  line-height: var(--lineHeight-relaxed);
+}
+
+.about .about-lede {
+  grid-area: lede;
+  margin: 0;
+  color: var(--color-heading);
+}
+
+.about-body {
+  grid-area: body;
+  margin-top: 28px;
+  color: var(--color-text-light);
+}
+
+/* Phones: the photo sits beside the greeting alone; the tagline drops below
+   and takes the full width with the rest */
+@media (max-width: 700px) {
+  .about {
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-areas:
+      "photo title"
+      "lede lede"
+      "body body";
+    column-gap: var(--spacing-4);
+  }
+
+  .about-photo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .about-title {
+    align-self: center;
+    margin: 0;
+    font-size: 1.75rem;
+  }
+
+  .about .about-lede {
+    margin-top: 18px;
+  }
+
+  .about-body {
+    margin-top: var(--spacing-4);
+  }
 }
 
 .about-links {
