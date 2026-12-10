@@ -657,7 +657,8 @@ const dayLink = (dir: "prev" | "next") => {
 
   /* Daily. Colours come from the blog's tokens, except each section's colour:
      --c is the poster, --ci the text on it, mixed with black in dark mode (--daily-fm)
-     unless the section sets --poster-fm (see sectionStyle). */
+     unless the section sets --poster-fm (see sectionStyle). --ca is the section's
+     accent, for the List's bullet. */
   .daily {
     display: grid;
     gap: var(--spacing-5);
@@ -665,7 +666,7 @@ const dayLink = (dir: "prev" | "next") => {
 
   /* Worked out on each element that sets a section colour, so it uses that colour */
   [style*="--c:"] {
-    --band: color-mix(in oklab, var(--c) var(--daily-fm), #000);
+    --band: color-mix(in oklab, var(--ca) var(--daily-fm), #000);
   }
 
   /* Type in the List comes from one scale (12, 14, 16, 18, 20, 30, 36px) and
@@ -1121,7 +1122,7 @@ const dayLink = (dir: "prev" | "next") => {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--c);
+    background: var(--ca);
     background: var(--band);
   }
 

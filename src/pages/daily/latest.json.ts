@@ -7,7 +7,7 @@
 // the section's colours, so an app can match the site without its own copy of them.
 // Add fields freely; bump `version` only for a change that would break a reader.
 import type { APIRoute } from "astro"
-import { type Day, entries, getDays, SECTION_COLOURS } from "../../lib/daily"
+import { type Day, entries, getDays, SECTION_COLOURS, sectionAccent } from "../../lib/daily"
 import { site, url } from "../../site.js"
 
 /** How many days an app can page back through without leaving it. */
@@ -26,6 +26,8 @@ const asData = (day: Day) => {
         heading,
         shades,
         ink,
+        // The colour of the section's small marks (the List's bullet); see sectionAccent
+        accent: sectionAccent(heading),
         items: items
           .filter(item => item.heading === heading)
           .map(({ kind, title, gist, handle, url, extras }) => ({ kind, title, gist, handle, url, extras })),
