@@ -3,7 +3,7 @@ import { getCollection } from "astro:content"
 import FeedLink from "../components/FeedLink.astro"
 import Layout from "../layouts/Layout.astro"
 import { getDays, shortDate, stories } from "../lib/daily"
-import { excerpt, formatDate } from "../lib/text.js"
+import { excerpt, shortPostDate } from "../lib/text.js"
 import { site, url } from "../site.js"
 
 const posts = (await getCollection("blog")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -63,7 +63,7 @@ const jsonLd = {
                     {post.data.title || post.id}
                   </a>
                 </h2>
-                <small class="meta">{formatDate(post.data.date)}</small>
+                <small class="meta">{shortPostDate(post.data.date)}</small>
               </header>
               <section>
                 {/* A frontmatter description may contain HTML (as with Gatsby); the

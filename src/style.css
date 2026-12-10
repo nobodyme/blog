@@ -685,6 +685,9 @@ a:focus {
 .post-list {
   list-style: none;
   margin-top: 0;
+  /* Starts on the content column's edge, with the logo, the Daily bar and
+     "6 posts" (the generic `ol` rule would indent it 20px) */
+  padding-left: 0;
 }
 
 /* The one-line link to the newest Daily, above the posts on the home page */
@@ -693,10 +696,9 @@ a:focus {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-1) var(--spacing-3);
-  /* Starts where a post card's box does (the list is indented 20px and each card
-     reaches 12px past it), so the text lines up with the post titles, and ends at
-     the page margin like the header. */
-  margin: 0 0 var(--spacing-8) calc(var(--spacing-5) - var(--spacing-3));
+  /* Starts on the content column's edge, like the post titles, and ends at the
+     page margin like the header. */
+  margin: 0 0 var(--spacing-8);
   padding: var(--spacing-3);
   border-radius: 10px;
   background: var(--color-background-secondary);
@@ -745,13 +747,14 @@ a:focus {
 }
 
 /* "6 posts" and the RSS link, above the post list. Lines up with the post titles,
-   with the same 24px above (the Daily bar's 32px margin, less 8px) and below. */
+   24px below the Daily bar (its 32px margin, less 8px) and 32px above the first
+   post, so the count reads as the list's label rather than part of a post. */
 .post-list-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: var(--spacing-3);
-  margin: calc(-1 * var(--spacing-2)) 0 var(--spacing-6) var(--spacing-5);
+  margin: calc(-1 * var(--spacing-2)) 0 var(--spacing-8);
   color: var(--color-text-lighter);
   font-size: var(--fontSize-0);
 }
@@ -788,7 +791,7 @@ a:focus {
 }
 
 .post-list-item {
-  margin-bottom: var(--spacing-10);
+  margin-bottom: var(--spacing-8);
 }
 
 .post-list-item p {
@@ -796,14 +799,37 @@ a:focus {
 }
 
 .post-list-item h2 {
-  font-size: var(--fontSize-3);
+  font-size: 1.3125rem;
+  font-weight: var(--fontWeight-semibold);
+  line-height: 1.25;
   color: var(--color-primary);
   margin-bottom: var(--spacing-0);
   margin-top: var(--spacing-0);
 }
 
+/* The date is a small grey line above the title (it comes after the title in
+   the markup, so a screen reader reads the title first) */
 .post-list-item header {
-  margin-bottom: var(--spacing-2);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.375rem;
+  margin-bottom: 0.375rem;
+}
+
+.post-list-item .meta {
+  font-weight: var(--fontWeight-normal);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Two lines of the post's opening words at most */
+.post-list-item .post-description {
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .post-list-item header span {
@@ -1319,14 +1345,35 @@ footer span {
 }
 
 .liked-post {
-  margin-top: var(--spacing-6);
+  margin-top: var(--spacing-8);
+}
+
+/* Set like the blog list: a small grey date over a semibold title, a step
+   smaller than a post title as there is no summary. The reaction sits to the
+   left, centred on the pair. */
+.liked-post ol {
+  padding-left: 0;
 }
 
 .liked-post-item {
-  margin-bottom: var(--spacing-6);
   display: flex;
-  align-items: top;
-  justify-content: left;
+  align-items: center;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-6);
+}
+
+.liked-post-item > div {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  width: 30px;
+}
+
+.liked-post-item-link {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.25rem;
+  min-width: 0;
 }
 
 .liked-post-item-link:hover {
@@ -1334,15 +1381,19 @@ footer span {
 }
 
 .liked-post-item-link-text {
-  font-size: var(--fontSize-2);
+  font-size: 1.125rem;
+  line-height: 1.3;
   color: var(--color-primary);
-  font-weight: var(--fontWeight-medium);
+  font-weight: var(--fontWeight-semibold);
+}
+
+.liked-post-item .meta {
+  font-weight: var(--fontWeight-normal);
+  line-height: 1.2;
 }
 
 .liked-post-item-reaction {
-  margin-right: var(--spacing-4);
-  position: relative;
-  top: 5px;
+  display: block;
 }
 
 .giscus, .giscus-frame {
@@ -1405,8 +1456,8 @@ footer span {
 }
 
 @media (max-width: 700px) {
-  .post-list-item {
-    margin-bottom: var(--spacing-8);
+  .post-list-item h2 {
+    font-size: 1.25rem;
   }
 
   /* Headings step down on phones, so a post title doesn't run to three lines
