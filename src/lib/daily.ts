@@ -81,11 +81,23 @@ export const SECTION_COLOURS: Record<Heading, [[string, string, string, string],
   "Model launches": [["#5D2E86", "#754D98", "#4A256B", "#3A1D53"], "#FFFFFF"],
   "Product launches": [["#F3C53A", "#F7D675", "#DBB134", "#F9E29D"], "#231A00"],
   Business: [["#34475E", "#526376", "#2A394B", "#202C3A"], "#FFFFFF"],
-  "Prompts of the day": [["#BE123C", "#B4234A", "#9F1239", "#881337"], "#FFFFFF"],
+  "Prompts of the day": [["#102625", "#102726", "#0E2020", "#0D1C1C"], "#FFFFFF"],
 }
 
 /**
- * Inline style setting a section's shades as --c (base) and --c2 to --c4, and --ci (text on them).
+ * A section's colour where it is a small mark on the page rather than a poster: the
+ * List's bullet, the swatches on the SkySlip page. It is the base shade, except for
+ * Prompts: its posters are night teal (teal mixed 30% into near-black), which is
+ * lost as a 6px dot on a dark page, so its marks use the teal itself.
+ */
+const SECTION_ACCENTS: Partial<Record<Heading, string>> = {
+  "Prompts of the day": "#0F766E",
+}
+export const sectionAccent = (heading: Heading) => SECTION_ACCENTS[heading] ?? SECTION_COLOURS[heading][0][0]
+
+/**
+ * Inline style setting a section's shades as --c (base) and --c2 to --c4, --ci (text on them)
+ * and --ca (its accent, for bullets and swatches).
  * Posters with dark text (orange, yellow) also set --poster-fm and --text-fade: in dark mode
  * they stay bright rather than darkening, and their gist and source line are solid, not
  * faded, as darkening or fading would take dark text on them below 4.5:1.
@@ -93,7 +105,7 @@ export const SECTION_COLOURS: Record<Heading, [[string, string, string, string],
 export const sectionStyle = (heading: Heading) => {
   const [[c, c2, c3, c4], ci] = SECTION_COLOURS[heading]
   const darkText = ci !== "#FFFFFF" ? ";--poster-fm:100%;--text-fade:1" : ""
-  return `--c:${c};--c2:${c2};--c3:${c3};--c4:${c4};--ci:${ci}${darkText}`
+  return `--c:${c};--c2:${c2};--c3:${c3};--c4:${c4};--ci:${ci};--ca:${sectionAccent(heading)}${darkText}`
 }
 
 // Dates are calendar days, so format them at noon UTC: the same day everywhere.
