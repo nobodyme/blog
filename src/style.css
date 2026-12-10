@@ -406,12 +406,12 @@ a:focus {
 }
 
 /* About page: the photo beside the greeting and tagline, then the bio and links
-   at full width, starting from the photo's left edge. Two text sizes only: the
-   site's usual page h1 and body text. The tagline stands apart by colour (heading
-   white) and the bio is a step dimmer, instead of using a third size. */
+   at full width, starting from the photo's left edge. The tagline stands apart by
+   colour (heading white) and, on wide screens, a step up in size; the bio is a step
+   dimmer at the site's usual body size. */
 .about {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: 104px minmax(0, 1fr);
   grid-template-areas:
     "photo title"
     "photo lede"
@@ -427,8 +427,8 @@ a:focus {
 .about-photo {
   grid-area: photo;
   align-self: center;
-  width: 96px;
-  height: 96px;
+  width: 104px;
+  height: 104px;
   border-radius: 22.5%;
   object-fit: cover;
 }
@@ -453,6 +453,10 @@ a:focus {
 .about .about-lede {
   grid-area: lede;
   margin: 0;
+  /* 18px beside the photo; 1.5 keeps its lines (27px) at least as far apart as
+     the bio's 26px */
+  font-size: 1.125rem;
+  line-height: var(--lineHeight-normal);
   color: var(--color-heading);
 }
 
@@ -462,11 +466,11 @@ a:focus {
   color: var(--color-text-light);
 }
 
-/* Phones: the photo sits beside the greeting alone; the tagline drops below
-   and takes the full width with the rest */
+/* Phones: the photo sits beside the greeting alone; the tagline drops below,
+   takes the full width with the rest, and goes back to body size and spacing */
 @media (max-width: 700px) {
   .about {
-    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-columns: 88px minmax(0, 1fr);
     grid-template-areas:
       "photo title"
       "lede lede"
@@ -475,8 +479,8 @@ a:focus {
   }
 
   .about-photo {
-    width: 64px;
-    height: 64px;
+    width: 88px;
+    height: 88px;
   }
 
   .about-title {
@@ -487,6 +491,8 @@ a:focus {
 
   .about .about-lede {
     margin-top: 18px;
+    font-size: var(--fontSize-1);
+    line-height: var(--lineHeight-relaxed);
   }
 
   .about-body {
