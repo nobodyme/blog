@@ -1,4 +1,6 @@
 ---
+import "@fontsource-variable/inter"
+import interLatinWoff2 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url"
 import "../normalize.css"
 import "../index.css"
 import "../style.css"
@@ -48,6 +50,7 @@ const iconSizes = [48, 72, 96, 144, 192, 256, 384, 512]
         }
       } catch (e) {}
     </script>
+    <link rel="preload" as="font" type="font/woff2" href={interLatinWoff2} crossorigin />
     <Seo {...Astro.props} />
     {
       import.meta.env.PROD && (
