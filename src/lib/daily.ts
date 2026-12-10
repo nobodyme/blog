@@ -81,7 +81,7 @@ export const SECTION_COLOURS: Record<Heading, [[string, string, string, string],
   "Model launches": [["#5D2E86", "#754D98", "#4A256B", "#3A1D53"], "#FFFFFF"],
   "Product launches": [["#F3C53A", "#F7D675", "#DBB134", "#F9E29D"], "#231A00"],
   Business: [["#34475E", "#526376", "#2A394B", "#202C3A"], "#FFFFFF"],
-  "Prompts of the day": [["#5A5F6B", "#717580", "#484C56", "#383B42"], "#FFFFFF"],
+  "Prompts of the day": [["#BE123C", "#B4234A", "#9F1239", "#881337"], "#FFFFFF"],
 }
 
 /**
