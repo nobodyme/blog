@@ -1507,7 +1507,7 @@ const dayLink = (dir: "prev" | "next") => {
     justify-content: space-between;
     margin: 0;
     font-family: var(--font-heading);
-    font-size: 0.72rem;
+    font-size: 0.6875rem;
     font-weight: var(--fontWeight-semibold);
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -1524,28 +1524,32 @@ const dayLink = (dir: "prev" | "next") => {
   /* Balanced editorial hierarchy (~1.45x title-to-gist ratio, matching List
      and SkySlip): weight and subtle opacity separate the headline from the gist
      so both read as partners rather than billboard vs fine print. color: inherit
-     beats the site's heading colour. */
+     beats the site's heading colour.
+     Sizes, weights and tracking here are tuned for Inter: its letters are wider
+     and its lowercase taller than the system font's at the same size, and its
+     bold heavier, so it sits a little smaller (~4%), at 650 instead of 700, and
+     a little tighter than the system font did. */
   .daily[data-view="cards"] .daily-item h3 {
     color: inherit;
     font-family: var(--font-body);
-    font-size: clamp(1.4rem, 4.2vw, 1.75rem);
-    font-weight: var(--fontWeight-bold);
+    font-size: clamp(1.34375rem, 4.05vw, 1.6875rem);
+    font-weight: 650;
     line-height: 1.2;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
   .daily[data-view="cards"] .daily-item[data-card="compact"] h3 {
-    font-size: clamp(1.2rem, 3.4vw, 1.45rem);
+    font-size: clamp(1.15625rem, 3.25vw, 1.375rem);
     line-height: 1.24;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   .daily[data-view="cards"] .daily-item[data-card="dense"] h3 {
-    font-size: clamp(1.05rem, 2.8vw, 1.2rem);
-    font-weight: var(--fontWeight-semibold);
+    font-size: clamp(1rem, 2.7vw, 1.15625rem);
+    font-weight: 550;
     line-height: 1.34;
-    letter-spacing: -0.012em;
+    letter-spacing: -0.017em;
     text-wrap: pretty;
   }
 
@@ -1557,9 +1561,10 @@ const dayLink = (dir: "prev" | "next") => {
     display: block;
     color: inherit;
     font-family: var(--font-body);
-    font-size: clamp(1.05rem, 2.4vw, 1.1875rem);
+    font-size: clamp(1rem, 2.3vw, 1.125rem);
     font-weight: var(--fontWeight-normal);
-    line-height: 1.5;
+    line-height: 1.45;
+    letter-spacing: -0.011em;
     opacity: var(--text-fade, 0.88);
   }
 
@@ -1570,7 +1575,8 @@ const dayLink = (dir: "prev" | "next") => {
     z-index: 1;
     color: inherit;
     font-family: var(--font-body);
-    font-size: 0.875rem;
+    font-size: 0.84375rem;
+    letter-spacing: -0.006em;
   }
 
   .daily[data-view="cards"] .daily-item-src b,
@@ -1659,8 +1665,8 @@ const dayLink = (dir: "prev" | "next") => {
     grid-row: 3;
     grid-column: 1;
     margin: 0;
-    font-size: clamp(1rem, 2.8vw, 1.125rem);
-    font-weight: var(--fontWeight-bold);
+    font-size: clamp(0.96875rem, 2.7vw, 1.0625rem);
+    font-weight: 650;
     line-height: 1.3;
     letter-spacing: -0.02em;
     opacity: 1;
@@ -1673,10 +1679,10 @@ const dayLink = (dir: "prev" | "next") => {
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     padding: 14px 16px;
-    font-size: clamp(0.875rem, 2.1vw, 0.9375rem);
+    font-size: clamp(0.84375rem, 2.05vw, 0.90625rem);
     font-weight: var(--fontWeight-medium);
     line-height: 1.48;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.008em;
     text-wrap: pretty;
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--ci) 35%, transparent) transparent;
@@ -1729,8 +1735,8 @@ const dayLink = (dir: "prev" | "next") => {
     right: var(--spacing-3);
     bottom: var(--spacing-16);
     font-family: var(--font-heading);
-    font-size: clamp(6rem, 22vw, 9rem);
-    font-weight: var(--fontWeight-extrabold);
+    font-size: clamp(5.75rem, 21vw, 8.75rem);
+    font-weight: var(--fontWeight-bold);
     line-height: 0.8;
     letter-spacing: -0.06em;
     opacity: 0.12;
