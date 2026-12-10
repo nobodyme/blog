@@ -27,7 +27,7 @@ const jsonLd = {
 
 <Layout title="About" description={site.description} jsonLd={jsonLd}>
   <section class="about">
-    {/* Drawn at 120px (80px on phones). Astro makes a WebP at 1x, 2x and 3x, so it
+    {/* Drawn at 96px (64px on phones). Astro makes a WebP at 1x, 2x and 3x, so it
         stays sharp on an iPhone; layout="none" because the site's default layout
         stops at 2x. Eager: it's at the top of the page, so lazy loading would only
         delay it. */}
@@ -35,15 +35,15 @@ const jsonLd = {
       class="about-photo"
       src={photo}
       alt={`Photo of ${site.author.name}`}
-      width={120}
-      height={120}
+      width={96}
+      height={96}
       layout="none"
       densities={[1, 2, 3]}
       loading="eager"
     />
     <h1 class="about-title">Hi, I'm {site.author.name}.</h1>
+    <p class="about-lede">{site.description}.</p>
     <div class="about-body">
-      <p class="about-lede">{site.description}.</p>
       <AboutContent />
       <ul class="about-links">
         <li>
