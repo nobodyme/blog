@@ -1227,9 +1227,15 @@ const dayLink = (dir: "prev" | "next") => {
     top: calc(var(--spacing-3) + 0.78em - 3px);
   }
 
+  /* Only the title + @author header opens the post, so only hovering it tints
+     the item (the same tint as the other items); the prompt box doesn't. */
   @media (hover: hover) {
     .daily[data-view="list"] .daily-item.prompt:hover {
       background-color: transparent;
+    }
+
+    .daily[data-view="list"] .daily-item.prompt:has(.daily-prompt-head:hover) {
+      background-color: var(--color-background-secondary);
     }
   }
 
@@ -1299,13 +1305,6 @@ const dayLink = (dir: "prev" | "next") => {
 
   .daily[data-view="list"] .daily-item.prompt .daily-item-link {
     color: inherit;
-  }
-
-  @media (hover: hover) {
-    .daily[data-view="list"] .daily-item.prompt .daily-item-link:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
   }
 
   .daily[data-js][data-view="list"] .daily-item.prompt .daily-copy {
