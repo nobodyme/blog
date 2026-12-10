@@ -37,5 +37,8 @@ export function timeToRead(html) {
 /** Gatsby `date(formatString: "MMMM DD, YYYY")`, evaluated in UTC. */
 export const formatDate = date => dayjs.utc(date).format("MMMM DD, YYYY")
 
+/** The short form for lists: "Nov 21, 2025", in UTC. */
+export const shortPostDate = date => dayjs.utc(date).format("MMM D, YYYY")
+
 /** Gatsby `date(fromNow: true)` (Moment.js thresholds; dayjs uses the same ones). */
 export const fromNow = date => dayjs.utc(date).fromNow()
