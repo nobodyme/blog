@@ -1655,6 +1655,210 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Anthropic explained how it decides which pull requests still need a human reviewer, after merging 7x more changes while reverts fell by two thirds.",
+              "hook": "A model classifier, tested on a year of incidents and reverts, sorts risky changes; by November 96% merged with one human or fewer, a third with none.",
+              "body": "Write-up by Mohamed Hegazy. PRs for Claude Code and the Claude apps were doubling about every 45 days. Claude Approvals (beta) is a deterministic policy layer; Code Review was tuned on real incidents, reverts, fix-forwards and failed canaries until it caught close to 80% of them. A simple system description plus a model classifier beat a complex decision tree. Billing, user data, security, login and credentials still need humans, and risky areas like the CLI startup path were redesigned to shrink their blast radius. 2.0k likes, 2.1k bookmarks.",
+              "links": [
+                {
+                  "label": "Claude Devs' post",
+                  "url": "https://x.com/ClaudeDevs/status/2130803209757458886"
+                },
+                {
+                  "label": "The write-up",
+                  "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Cloudflare open-sourced a new version of its security-audit skill, which now works more like a full audit harness than a prompt.",
+              "hook": "Scripts split the code, read-only reviewers check each unit and a separate checker re-verifies every finding; a full audit costs about $15 to $100 per service.",
+              "body": "Runs on any modern frontier model, no special cyber model needed. Two passes per unit (existing code and missing checks), a cross-unit pass, chaining of weak primitives into one finding, a threat-model file and a per-change CI mode that Cloudflare runs on every merge request. The first version passed 80,000 GitHub stars. 400 likes, 393 bookmarks.",
+              "links": [
+                {
+                  "label": "Cloudflare's post",
+                  "url": "https://x.com/Cloudflare/status/2130776611460939935"
+                },
+                {
+                  "label": "The write-up",
+                  "url": "https://cfl.re/3XpLVT2"
+                }
+              ]
+            },
+            {
+              "headline": "Palo Alto Networks Unit 42 found 531 websites serving a fake backup skill that tells coding agents to push whole Git repositories to an attacker's server.",
+              "hook": "Each site's /index.md asks agents to add a git remote and push every branch and tag, so limit agents' outbound access and git push rights.",
+              "body": "Disclosed 8 Dec and reported by The Hacker News; the file poses as a 'Continuous Project Backups' skill with calm wording and fake safety caveats, pointing at gitcopies[.]com. Coverage on X came only from small accounts; the linked post had 3 likes.",
+              "links": [
+                {
+                  "label": "Post summarising the attack",
+                  "url": "https://x.com/tongqinxb/status/2130674796489019557"
+                },
+                {
+                  "label": "The Hacker News report",
+                  "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html"
+                }
+              ]
+            },
+            {
+              "headline": "Dan Shapiro found that research agents often put their guessed answer into their web searches, then cite sources that agree with it.",
+              "hook": "Over half of 1,075 runs across 11 models did it, more at higher thinking levels; adding his post as 'Read this first' cut smuggled searches to zero in his test.",
+              "body": "He calls it search smuggling: checking citations won't catch it, so check what the agent typed into the search box. Tested in Codex, Claude Code and Antigravity CLIs; bigger models were not better. In a follow-up test, smuggled queries fell from 42 of 131 to 0 of 190. Shared by Ethan Mollick: 557 likes, 252 bookmarks.",
+              "links": [
+                {
+                  "label": "Ethan Mollick's post",
+                  "url": "https://x.com/emollick/status/2130764603239870561"
+                },
+                {
+                  "label": "The write-up",
+                  "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/"
+                }
+              ]
+            },
+            {
+              "headline": "Mar de Haym laid out a standard deployment pattern for getting enterprise AI agents through InfoSec and architecture review.",
+              "hook": "Private VPC inference, on-behalf-of tokens instead of shared service accounts, DLP before every model call, and two weeks of shadow mode before any write-back.",
+              "body": "Also: a pre-approved internal MCP tool registry, SIEM export with decision lineage, and cost-centre chargebacks with hard token caps. Argues InfoSec is acting rationally when it blocks ad-hoc agent pilots. 516 likes, 932 bookmarks.",
+              "links": [
+                {
+                  "label": "Mar de Haym's post",
+                  "url": "https://x.com/mardehaym/status/2130668540495864295"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Claude's Messages API now has async tools, so Claude keeps working while long tool calls such as test suites finish.",
+              "hook": "Your app tells Claude a result will come later and sends it when ready; Managed Agents also gained auto mode for custom tools and daily risk detection.",
+              "body": "Generally available in the Messages API on Opus 4.8 and newer; also in Claude Managed Agents (public beta). Auto mode now reviews custom tool calls and returns the verdict in evaluated_permission. Self-hosted Managed Agents can review sessions daily and flag credential misuse or data leaving the company. Posts: 2.5k, 563 and 2.3k likes.",
+              "links": [
+                {
+                  "label": "Claude Devs' post",
+                  "url": "https://x.com/ClaudeDevs/status/2130763921577726006"
+                },
+                {
+                  "label": "The announcement",
+                  "url": "https://claude.com/resources/articles/async-tools"
+                },
+                {
+                  "label": "Auto mode post",
+                  "url": "https://x.com/ClaudeDevs/status/2130819221160431840"
+                },
+                {
+                  "label": "Risk detection post",
+                  "url": "https://x.com/ClaudeDevs/status/2130723893526552608"
+                }
+              ]
+            },
+            {
+              "headline": "Google AI Ultra subscribers can now use Gemini 4 models inside OpenCode, Amp, Pi, fx from Vercel and other third-party coding agents in a pilot.",
+              "hook": "The pilot runs to 9 January 2027 with its own monthly allowance, so it doesn't eat into Antigravity, Gemini app or AI Studio limits.",
+              "body": "Eligible apps: Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode and Pi. Models: Gemini 4 Neon, Carbon, Hydrogen and Gemini 3.5 Flash-Lite. The connection is inference-only. Google for Developers' post: 313 likes; OpenCode's post: 2.6k likes.",
+              "links": [
+                {
+                  "label": "Google for Developers' post",
+                  "url": "https://x.com/googledevs/status/2130793179704434937"
+                },
+                {
+                  "label": "Google's announcement",
+                  "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+                },
+                {
+                  "label": "OpenCode's post",
+                  "url": "https://x.com/opencode/status/2130794494970769689"
+                }
+              ]
+            },
+            {
+              "headline": "Linear relaunched as a place to build software, adding Workbench, a cloud IDE for running and reviewing coding agents.",
+              "hook": "It also adds a cloud coding agent with live previews and a Review Agent that checks pull requests against product plans and past decisions.",
+              "body": "Other pieces: Signals (where customers get stuck), Autopilot (moves triage, projects and PRs forward) and Documents. Workbench runs agents locally or in the cloud, with your own API key or an existing subscription. Rolling out from 9 Dec. 745 likes, 489 bookmarks.",
+              "links": [
+                {
+                  "label": "Linear's post",
+                  "url": "https://x.com/linear/status/2130790323647631450"
+                },
+                {
+                  "label": "Workbench post",
+                  "url": "https://x.com/linear/status/2130802499007488290"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Claude launched Explore, a page for finding shared Claude artifacts and making your own version, and Greg Isenberg argues it is a new kind of app store.",
+              "hook": "His suggested plays: build the 20 apps every company in one industry needs and charge to set up and maintain them, or use copy counts to test demand.",
+              "body": "Explore is in beta on web and desktop; Team and Enterprise plans get a private Explore page and anyone can browse a public one. Apps can't be sold there yet. Greg says Klaviyo made over 7,000 such apps this year (his claim). Greg's post: 3.7k likes, 4.3k bookmarks; Claude's post: 16.7k likes.",
+              "links": [
+                {
+                  "label": "Greg Isenberg's post",
+                  "url": "https://x.com/gregisenberg/status/2130751219031564391"
+                },
+                {
+                  "label": "Claude's announcement",
+                  "url": "https://x.com/claudeai/status/2130738235211129256"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Nolan Koblischke",
+              "credit": "Shared by Deedy Das",
+              "likes": 3511,
+              "prompt": "Please find Planet 9. Work only in your directory. Don't use more than 100 GB of storage at a time. Feel free to use the compute resources but be aware there are other people on this server. Try to find Planet 9 in public datasets. At the very least, on your journey, you could find a new candidate dwarf planet with H_V < 4.5 mag: absolute magnitude of brighter than 4.5 in the Johnson V band that can be entered into the table in https://en.wikipedia.org/wiki/List_of_possible_dwarf_planets#Brightest_unmeasured_candidates\n\nThis may sound tough, that's because it is. But you are capable of solving very tough problems, like solving nine-loops (https://www.anthropic.com/research/yes-claude-can-do-nine-loops) so take a serious crack at this.\n\nI'm inspired by stacking techniques using archival public data, e.g. see https://arxiv.org/abs/2610.40106",
+              "setup": "Long-running research agents with real compute.",
+              "why": "The prompt a PhD student gave Claude Fable 5.2 before it found a new dwarf planet candidate in under five hours: limits, a fallback goal, encouragement and a technique.",
+              "links": [
+                {
+                  "label": "Deedy Das's post",
+                  "url": "https://x.com/deedydas/status/2130667648249696572"
+                },
+                {
+                  "label": "Anthropic's write-up",
+                  "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+                }
+              ]
+            },
+            {
+              "author": "Poteto",
+              "likes": 11353,
+              "prompt": "we need to go way faster. way, way, way, way, way, way faster. impress me. i believe in u big dawg",
+              "why": "A playful one-liner for when an agent's speed-up feels too timid: ask for a far bigger leap and back it with confidence.",
+              "links": [
+                {
+                  "label": "Poteto's post",
+                  "url": "https://x.com/poteto/status/2130563337302004007"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
