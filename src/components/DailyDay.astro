@@ -955,6 +955,10 @@ const dayLink = (dir: "prev" | "next") => {
     margin: 0 calc(-1 * var(--spacing-2));
     padding: var(--spacing-3) var(--spacing-2);
     border-radius: 10px;
+    /* Lets a long unbroken run (a bare URL in a prompt, say) wrap anywhere.
+       Unlike break-word, "anywhere" also lowers the item's min-content width,
+       so the grids above can't grow past the screen and scroll it sideways. */
+    overflow-wrap: anywhere;
     /* Clears the sticky section header when a link jumps to an item */
     scroll-margin-top: 3.75rem;
     transition:
