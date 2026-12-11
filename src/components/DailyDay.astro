@@ -7,6 +7,7 @@
 import { codeSpans, type Day, dayMonth, entries, sectionStyle, weekday, weekdayShort } from "../lib/daily"
 import { url } from "../site.js"
 import Comments from "./Comments.astro"
+import PostCopy from "./DailyPostCopy.astro"
 import FeedLink from "./FeedLink.astro"
 import SkySlipBar from "./SkySlipBar.astro"
 
@@ -129,24 +130,34 @@ const dayLink = (dir: "prev" | "next") => {
                       </p>
                     )}
                     <p class="daily-item-src">
-                      {item.gist ? (
-                        <b>@{item.handle}</b>
-                      ) : (
-                        <a class="daily-item-link" href={item.url} target="_blank" rel="noopener noreferrer">
+                      {/* The row's last item and Copy go together, so Copy never sits alone on a line */}
+                      <span class:list={[item.extras.length === 0 && "daily-src-end"]}>
+                        {item.gist ? (
                           <b>@{item.handle}</b>
-                        </a>
-                      )}
-                      {item.extras.map(extra => (
+                        ) : (
+                          <a class="daily-item-link" href={item.url} target="_blank" rel="noopener noreferrer">
+                            <b>@{item.handle}</b>
+                          </a>
+                        )}
+                        {item.extras.length === 0 && <PostCopy />}
+                      </span>
+                      {item.extras.map((extra, i) => (
                         <>
                           {" "}
-                          <a href={extra.url} target="_blank" rel="noopener noreferrer">
-                            {extra.label} {"\u2197\uFE0E"}
-                          </a>
+                          <span class:list={[i === item.extras.length - 1 && "daily-src-end"]}>
+                            <a href={extra.url} target="_blank" rel="noopener noreferrer">
+                              {extra.label} {"\u2197\uFE0E"}
+                            </a>
+                            {i === item.extras.length - 1 && <PostCopy />}
+                          </span>
                         </>
                       ))}
                     </p>
                   </div>
                   <div class="daily-prompt-box">
+                    <span class="daily-prompt-label" aria-hidden="true">
+                      Prompt
+                    </span>
                     <h3>
                       <span class="daily-quote">“</span><span data-prompt>{codeSpans(item.title).map(part => (part.code ? <code>{part.text}</code> : part.text))}</span><span class="daily-quote">”</span>
                     </h3>
@@ -174,13 +185,20 @@ const dayLink = (dir: "prev" | "next") => {
                     )}
                   </div>
                   <p class="daily-item-src">
-                    <b>@{item.handle}</b>
-                    {item.extras.map(extra => (
+                    {/* The row's last item and Copy go together, so Copy never sits alone on a line */}
+                    <span class:list={[item.extras.length === 0 && "daily-src-end"]}>
+                      <b>@{item.handle}</b>
+                      {item.extras.length === 0 && <PostCopy />}
+                    </span>
+                    {item.extras.map((extra, i) => (
                       <>
                         {" "}
-                        <a href={extra.url} target="_blank" rel="noopener noreferrer">
-                          {extra.label} {"\u2197\uFE0E"}
-                        </a>
+                        <span class:list={[i === item.extras.length - 1 && "daily-src-end"]}>
+                          <a href={extra.url} target="_blank" rel="noopener noreferrer">
+                            {extra.label} {"\u2197\uFE0E"}
+                          </a>
+                          {i === item.extras.length - 1 && <PostCopy />}
+                        </span>
                       </>
                     ))}
                   </p>
@@ -204,7 +222,7 @@ const dayLink = (dir: "prev" | "next") => {
 
   <SkySlipBar />
 
-  <!-- Says "Copied" to screen readers when a prompt's Copy button is pressed -->
+  <!-- Says "Copied" to screen readers when a Copy button is pressed -->
   <p class="visually-hidden" role="status" data-copy-status></p>
 
   <!-- One thread for all of Daily, not one per day: feedback is about the feed. List only. -->
@@ -608,13 +626,51 @@ const dayLink = (dir: "prev" | "next") => {
       true
     )
 
-    // Copy a prompt: its exact text, without the quotes the page draws round it.
+    // Copy prompt: its exact text, without the quotes the page draws round it.
     // writeText is called inside the tap, as iOS Safari requires. If the
     // clipboard is refused (some in-app browsers), the prompt is selected
     // instead, so the system's Copy is one tap away. The button says Copied (or
     // shows a tick, in Cards) for 2 seconds.
     const status = root.querySelector<HTMLElement>("[data-copy-status]")!
     const copied = new WeakMap<HTMLButtonElement, number>()
+
+    // Copy a whole post, as the SkySlip app does: a story's headline and gist,
+    // who posted it and its link; a prompt's summary and who posted it, the
+    // prompt, and its link, a blank line apart. The page's text has no
+    // backticks (code is drawn as <code>), so none are copied.
+    const words = (el: Element | null) => el?.textContent?.replace(/\s+/g, " ").trim() ?? ""
+    const postText = (article: HTMLElement) => {
+      const handle = words(article.querySelector(".daily-item-src b"))
+      const url = article.querySelector<HTMLAnchorElement>(".daily-item-link")!.href
+      const gist = words(article.querySelector(".daily-item-gist"))
+      if (article.classList.contains("prompt")) {
+        const prompt = article.querySelector("[data-prompt]")!.textContent!
+        return `${gist ? `${gist} (${handle})` : handle}\n\n${prompt}\n\n${url}`
+      }
+      return `${[words(article.querySelector("h3")), gist].filter(Boolean).join(" ")} (${handle})\n${url}`
+    }
+    feed.addEventListener("click", e => {
+      const button = (e.target as Element).closest<HTMLButtonElement>(".daily-post-copy")
+      if (!button) return
+      const done = () => {
+        clearTimeout(copied.get(button))
+        button.dataset.copied = ""
+        button.setAttribute("aria-label", "Copied")
+        status.textContent = "Copied"
+        copied.set(
+          button,
+          setTimeout(() => {
+            delete button.dataset.copied
+            button.setAttribute("aria-label", "Copy")
+            status.textContent = ""
+          }, 2000)
+        )
+      }
+      try {
+        navigator.clipboard.writeText(postText(button.closest<HTMLElement>(".daily-item")!)).then(done, () => {})
+      } catch {}
+    })
+
     feed.addEventListener("click", e => {
       const button = (e.target as Element).closest<HTMLButtonElement>(".daily-copy")
       if (!button) return
@@ -1184,8 +1240,58 @@ const dayLink = (dir: "prev" | "next") => {
     mask: var(--icon) center / contain no-repeat;
   }
 
-  .daily-copy[data-copied] .daily-copy-icon {
+  .daily-copy[data-copied] .daily-copy-icon,
+  .daily-post-copy[data-copied] .daily-copy-icon {
     --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  }
+
+  /* A post's Copy: the copy icon alone, after its links. It copies the whole
+     post (a prompt's included); a prompt's own Copy copies just the prompt.
+     Like that one it needs script, and sits above the stretched link. */
+  .daily-post-copy {
+    display: none;
+  }
+
+  .daily[data-js] .daily-post-copy {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 1.5em;
+    height: 1.5em;
+    margin: -0.25em 0 -0.25em 0.3em;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    vertical-align: middle;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .daily-post-copy:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 1px;
+  }
+
+  /* 44px square to a finger, without moving anything */
+  .daily-post-copy::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 22px);
+  }
+
+  .daily-post-copy .daily-copy-icon {
+    width: 1em;
+    height: 1em;
+  }
+
+  /* The row's last link (or the @handle) and Copy move to a new line together */
+  .daily-src-end {
+    white-space: nowrap;
   }
 
   /* The List: each post starts with a bullet in its section's colour, then its
@@ -1256,8 +1362,29 @@ const dayLink = (dir: "prev" | "next") => {
 
   /* Mouse only: on touch screens :hover sticks after a tap */
   @media (hover: hover) {
-    .daily[data-view="list"] .daily-copy:not([data-copied]):hover {
+    .daily[data-view="list"] :is(.daily-copy, .daily-post-copy):not([data-copied]):hover {
       color: var(--color-text-light);
+    }
+
+    /* A post's Copy shows while the pointer is on the post (or it has focus,
+       or has just copied). Hidden, it keeps its room, so nothing moves. On a
+       touch screen, with no hover, it always shows. */
+    .daily[data-view="list"] .daily-item:not(:hover, :focus-within) .daily-post-copy:not([data-copied]) {
+      visibility: hidden;
+    }
+  }
+
+  .daily[data-view="list"] .daily-post-copy[data-copied] {
+    color: var(--daily-copied, #1a7f37);
+  }
+
+  :root[data-theme="dark"] .daily[data-view="list"] .daily-post-copy[data-copied] {
+    color: #3fb950;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .daily[data-view="list"] .daily-post-copy[data-copied] {
+      color: #3fb950;
     }
   }
 
@@ -1279,8 +1406,8 @@ const dayLink = (dir: "prev" | "next") => {
   }
 
   /* Press feedback, the only feedback a touch screen gets. Not for a press on
-     Copy, which doesn't open the post. */
-  .daily[data-view="list"] .daily-item:active:not(:has(.daily-copy:active)) {
+     a Copy, which doesn't open the post. */
+  .daily[data-view="list"] .daily-item:active:not(:has(.daily-copy:active, .daily-post-copy:active)) {
     transform: scale(0.98);
   }
 
@@ -1288,10 +1415,12 @@ const dayLink = (dir: "prev" | "next") => {
      The summary and @handle lead as the bullet, like every story above. The
      prompt sits under them on a borderless panel in the section's colour; the
      panel marks where the prompt starts and ends, so List drops the quotes
-     Cards draws round it. A small Copy icon ends its last line. Past seven
-     lines it's cut under a fade, with "Show full prompt" beside the icon,
-     which opens it in place (Cards opens a sheet instead). As in the SkySlip
-     app. */
+     Cards draws round it. A header strip runs across the panel's top:
+     "Prompt", and a Copy icon that copies just the prompt, as code blocks in
+     ChatGPT and Claude do. (The post's own Copy, after its links, copies the
+     whole post.) Past seven lines the prompt is cut under a fade, with "Show
+     full prompt" under it, which opens it in place (Cards opens a sheet
+     instead). As in the SkySlip app. */
   .daily[data-view="list"] .daily-item.prompt {
     /* Light: a pale tint of the section's accent, as code blocks go light on a
        light page. Dark: the section's poster, as dark as it is in Cards. */
@@ -1334,7 +1463,7 @@ const dayLink = (dir: "prev" | "next") => {
     }
   }
 
-  .daily[data-view="list"] .daily-item.prompt:active:not(:has(.daily-copy:active)) {
+  .daily[data-view="list"] .daily-item.prompt:active:not(:has(.daily-copy:active, .daily-post-copy:active)) {
     transform: none;
   }
 
@@ -1377,21 +1506,38 @@ const dayLink = (dir: "prev" | "next") => {
     opacity: 0.75;
   }
 
-  /* The prompt in the first column, Copy in a narrow second one */
+  /* The header strip on the first row, "Prompt" and Copy at its two ends;
+     the prompt under it, and "Show full prompt" under that */
   .daily[data-view="list"] .daily-prompt-box {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 6px;
-    padding: 10px 7px 10px 14px;
+    padding: 0 14px 10px;
     border-radius: 10px;
     background: var(--panel);
+  }
+
+  .daily-prompt-label {
+    display: none;
+  }
+
+  .daily[data-view="list"] .daily-prompt-label {
+    display: flex;
+    grid-row: 1;
+    grid-column: 1 / -1;
+    align-items: center;
+    height: 32px;
+    margin: 0 -14px 9px;
+    padding-left: 14px;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-text) 10%, transparent);
+    color: var(--color-text-lighter);
+    font-size: 0.75rem;
   }
 
   .daily[data-view="list"] .daily-item.prompt h3 {
     --lh: 1.55;
     display: block;
-    grid-row: 1;
-    grid-column: 1;
+    grid-row: 2;
+    grid-column: 1 / -1;
     margin: 0;
     color: var(--color-text);
     font-size: 0.9375rem;
@@ -1421,9 +1567,8 @@ const dayLink = (dir: "prev" | "next") => {
     mask-image: linear-gradient(#000 calc(100% - 2.5em), transparent);
   }
 
-  /* Copy: the icon alone, as muted as the @handle, one line tall at the foot
-     of the second column, so it sits on the prompt's last line. The label
-     stays for screen readers through aria-label. */
+  /* Copy prompt: the icon alone, as muted as the @handle, at the header
+     strip's right end. The label stays for screen readers through aria-label. */
   .daily[data-view="list"] .daily-item.prompt .daily-copy-label {
     display: none;
   }
@@ -1431,27 +1576,28 @@ const dayLink = (dir: "prev" | "next") => {
   .daily[data-js][data-view="list"] .daily-item.prompt .daily-copy {
     grid-row: 1;
     grid-column: 2;
-    align-self: end;
+    align-self: start;
     justify-content: center;
     align-items: center;
     width: 30px;
-    height: calc(0.9375rem * 1.55);
+    height: 32px;
+    margin-right: -13px;
     color: var(--color-text-lighter);
     font-size: 0.875rem;
   }
 
   /* 44px tall and wide */
   .daily[data-js][data-view="list"] .daily-item.prompt .daily-copy::before {
-    inset: calc(50% - 22px) -7px;
+    inset: -6px -7px;
   }
 
   .daily[data-js][data-view="list"] .daily-item.prompt .daily-copy[data-copied] {
     color: var(--daily-copied);
   }
 
-  /* A cut prompt: "Show full prompt" on a row of its own, Copy beside it */
+  /* A cut prompt: "Show full prompt" on a row of its own */
   .daily[data-js][data-view="list"] .daily-item.prompt[data-clamp] .daily-prompt-more {
-    grid-row: 2;
+    grid-row: 3;
     grid-column: 1;
     justify-self: start;
     display: inline-flex;
@@ -1467,12 +1613,6 @@ const dayLink = (dir: "prev" | "next") => {
     font-weight: var(--fontWeight-semibold);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-  }
-
-  .daily[data-js][data-view="list"] .daily-item.prompt[data-clamp] .daily-copy {
-    grid-row: 2;
-    align-self: center;
-    margin: -4px 0 -10px;
   }
 
   /* On narrow phones, give the panel the column's full width */
@@ -1738,6 +1878,34 @@ const dayLink = (dir: "prev" | "next") => {
     position: absolute;
     z-index: -1;
     inset: -12px -8px;
+  }
+
+  /* A story poster's Copy (the whole post): the icon at the right end of the
+     who-posted row, as on a prompt poster, always shown. The row keeps clear
+     of it. A prompt poster has its Copy prompt there instead. */
+  .daily[data-view="cards"] .daily-item:not(.prompt) .daily-item-src {
+    padding-right: 44px;
+  }
+
+  .daily[data-js][data-view="cards"] .daily-post-copy {
+    position: absolute;
+    top: 50%;
+    right: -6px;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0;
+    font-size: 1rem;
+    opacity: 0.85;
+  }
+
+  .daily[data-view="cards"] .daily-item.prompt .daily-post-copy {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    .daily[data-js][data-view="cards"] .daily-post-copy:hover {
+      opacity: 1;
+    }
   }
 
   /* Copy, on a poster: just the icon, at the right end of the who-posted row.
