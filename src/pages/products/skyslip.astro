@@ -3,6 +3,7 @@
 import ButtonLink from "../../components/ButtonLink.astro"
 import NotchDemo from "../../components/NotchDemo.astro"
 import SkySlipIcon from "../../components/SkySlipIcon.astro"
+import SubscribeForm from "../../components/SubscribeForm.astro"
 import Layout from "../../layouts/Layout.astro"
 import { DAILY_SECTIONS, PROMPTS_SECTION } from "../../content.config"
 import { getDays, sectionStyle } from "../../lib/daily"
@@ -115,6 +116,14 @@ const features = [
       ))
     }
   </ul>
+
+  <!-- For anyone who'd rather not install an app, or isn't on a Mac: the same
+       Daily, by email -->
+  <aside class="skyslip-email" aria-labelledby="skyslip-email-title">
+    <p class="skyslip-email-title" id="skyslip-email-title">Prefer email?</p>
+    <p class="skyslip-email-text">Get the same picks in your inbox each morning.</p>
+    <SubscribeForm id="skyslip-email" />
+  </aside>
 </Layout>
 
 <script>
@@ -472,6 +481,37 @@ const features = [
     margin: 0;
     color: var(--color-text-muted);
     font-size: 0.9375rem;
+    text-wrap: balance;
+  }
+
+  /* Outlined like the box at the end of a day of Daily */
+  .skyslip-email {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+    max-width: 32rem;
+    box-sizing: border-box;
+    margin: var(--spacing-10) auto 0;
+    padding: 14px 16px;
+    border: 1px solid var(--color-accent);
+    border-radius: 14px;
+    background: var(--color-background);
+  }
+
+  .skyslip-email-title {
+    margin: 0;
+    color: var(--color-heading);
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-weight: var(--fontWeight-semibold);
+    line-height: 1.35;
+  }
+
+  .skyslip-email-text {
+    margin: -6px 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
     text-wrap: balance;
   }
 </style>
