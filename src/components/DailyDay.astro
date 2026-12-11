@@ -90,6 +90,9 @@ const dayLink = (dir: "prev" | "next") => {
       root.querySelector(".daily-views").hidden = false
       // The prompts' Copy buttons need script too; CSS shows them once this is set
       root.dataset.js = ""
+      // On a phone or tablet (no hover), a post's icon is Share, where the
+      // browser has a share sheet; with a mouse it stays Copy
+      if (navigator.share && matchMedia("(hover: none)").matches) root.dataset.share = ""
       if (view !== "cards") return
       root.dataset.view = "cards"
       root.querySelectorAll("[data-view-set]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.viewSet === "cards")))
@@ -649,9 +652,30 @@ const dayLink = (dir: "prev" | "next") => {
       }
       return `${[words(article.querySelector("h3")), gist].filter(Boolean).join(" ")} (${handle})\n${url}`
     }
+    // On a phone or tablet the post's icon shares instead: the phone's own share
+    // sheet (Messages, WhatsApp, Mail…, and Copy), with the same text. It's one
+    // text with the link at its end: shared as a separate url, the link is
+    // dropped when the sheet's Copy is pasted as text.
+    const touch = matchMedia("(hover: none)")
+    const canShare = () => "share" in navigator && touch.matches
+    const label = () => {
+      const name = canShare() ? "Share" : "Copy"
+      root.toggleAttribute("data-share", canShare())
+      for (const b of feed.querySelectorAll<HTMLButtonElement>(".daily-post-copy:not([data-copied])")) {
+        b.setAttribute("aria-label", name)
+        b.title = name
+      }
+    }
+    label()
+    touch.addEventListener("change", label)
+
     feed.addEventListener("click", e => {
       const button = (e.target as Element).closest<HTMLButtonElement>(".daily-post-copy")
       if (!button) return
+      if (canShare()) {
+        navigator.share({ text: postText(button.closest<HTMLElement>(".daily-item")!) }).catch(() => {})
+        return
+      }
       const done = () => {
         clearTimeout(copied.get(button))
         button.dataset.copied = ""
@@ -1240,6 +1264,10 @@ const dayLink = (dir: "prev" | "next") => {
     mask: var(--icon) center / contain no-repeat;
   }
 
+  .daily[data-share] .daily-post-copy .daily-copy-icon {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3'/%3E%3Cpath d='M8 7l4-4 4 4'/%3E%3Cpath d='M8 10H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2'/%3E%3C/svg%3E");
+  }
+
   .daily-copy[data-copied] .daily-copy-icon,
   .daily-post-copy[data-copied] .daily-copy-icon {
     --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
@@ -1247,6 +1275,7 @@ const dayLink = (dir: "prev" | "next") => {
 
   /* A post's Copy: the copy icon alone, after its links. It copies the whole
      post (a prompt's included); a prompt's own Copy copies just the prompt.
+     On a phone or tablet it's Share instead (data-share), with the same text.
      Like that one it needs script, and sits above the stretched link. */
   .daily-post-copy {
     display: none;
