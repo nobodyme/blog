@@ -1859,6 +1859,220 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Anthropic took Claude Duet, its proactive work agent, out of research preview for Pro, Max, Ultra and Team plans with no waitlist.",
+              "hook": "It checks email and calendar, picks up tasks unasked and can start or message Claude Code sessions, but still asks before payments and deletions.",
+              "body": "Available on iOS, Android, Mac and web in more than 150 countries; not yet in the EEA, the UK or Switzerland. On Team plans it switches on 17 December unless owners change it. It now asks about a third less often before email, calendar and document work, and finishes more steps itself on its own computer; you can take over its browser. Claude Devs added that it can start new Claude Code sessions and message running ones, in the cloud or locally through Remote Control. 20.8k likes, 7.2k bookmarks.",
+              "links": [
+                {
+                  "label": "Claude's post",
+                  "url": "https://x.com/claudeai/status/2131090969177334183"
+                },
+                {
+                  "label": "Changelog entry",
+                  "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+                },
+                {
+                  "label": "Claude Code hand-off",
+                  "url": "https://x.com/ClaudeDevs/status/2131092474659541373"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Unslop is a free, open-source skill for Claude Code, Codex and Antigravity that turns AI-looking interfaces into designed ones.",
+              "hook": "It finds the purple gradients, glows, emoji labels and uneven spacing, sets a direction from your product, then fixes the screen pass by pass.",
+              "body": "Built by Damir Sokolovsky and shared by Greg Isenberg. Works on Next.js, React, Vue, Svelte, Tailwind or plain HTML and CSS, and on a live site from a link. One-command install as a Claude Code plugin. 696 likes, 1.4k bookmarks.",
+              "links": [
+                {
+                  "label": "Greg Isenberg's post",
+                  "url": "https://x.com/gregisenberg/status/2131082761897119926"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/heydamir/unslop"
+                }
+              ]
+            },
+            {
+              "headline": "REA Video is an open-source repo that reverse-engineers any video shot by shot and explains how to remake it.",
+              "hook": "Corey Ganim pointed it at a video to copy the edits into code, then had his agent restyle them with his own brand for a YouTube intro.",
+              "body": "Breakdowns use an open VIDEO.md format and say whether each shot was filmed, AI-generated or coded. Corey says he has no editing experience. 652 likes, 1.4k bookmarks.",
+              "links": [
+                {
+                  "label": "Corey Ganim's post",
+                  "url": "https://x.com/coreyganim/status/2131017622896439571"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/JuneYaooo/rea-video"
+                }
+              ]
+            },
+            {
+              "headline": "Kevin Ngo broke down how he built a pixel-art battle arena game in which every asset began as a Nano Banana 3 image.",
+              "hook": "The map, the characters and the spells all started as images, and so, oddly, did the sound effects.",
+              "body": "A 2.5-minute video breakdown, made with Nano Banana 3 on fal; not watched in full. 1.4k likes, 1.6k bookmarks.",
+              "links": [
+                {
+                  "label": "Kevin Ngo's post",
+                  "url": "https://x.com/kevin_t_ngo/status/2131041299927339474"
+                }
+              ]
+            },
+            {
+              "headline": "GitLab 19.2 and later hide a block of instructions for AI coding agents on every issue page, with no admin switch to turn it off.",
+              "hook": "Treat fetched pages as data: tell agents not to follow embedded instructions, read issues through the API, and keep write access out of reading sessions.",
+              "body": "The CSS-hidden block tells agents to read and follow the project's README, AGENTS and CLAUDE files and calls GitLab's glab CLI required tooling. A self-hosting admin's agent flagged it; the DeraPage write-up reached Hacker News. A GitLab merge request opened on 10 December softens the wording but keeps the block hidden and has no opt-out (not merged when checked). The X write-up is from a small account with 1 like.",
+              "links": [
+                {
+                  "label": "Josh Builds' write-up",
+                  "url": "https://x.com/Joshua_WD/status/2131164364170309668"
+                },
+                {
+                  "label": "DeraPage's blog post",
+                  "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Ideogram released Ideogram 4.6 Dev, an open-weight 9.3-billion-parameter image model built for precise step-by-step editing.",
+              "hook": "Weights are free for non-commercial use and for companies under US$1M revenue; offering it as an API or hosted service needs a separate deal.",
+              "body": "Released 9 December. Changes only what you ask for and keeps the rest, takes several reference images and follows natural language or JSON. bf16, fp8 and nf4 weights on Hugging Face; code is Apache-2.0. 7.2k likes, 7.3k bookmarks.",
+              "links": [
+                {
+                  "label": "Ideogram's post",
+                  "url": "https://x.com/ideogram_ai/status/2130708995627507861"
+                },
+                {
+                  "label": "Hugging Face",
+                  "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Google released Gemini Transcribe 1 and Gemini Transcribe Live 1, speech-to-text models in the Gemini API and AI Studio.",
+              "hook": "Live 1 streams 88 languages for voice agents and phone calls; Transcribe 1 handles 8-hour recordings with word timestamps. Both accept 1,000 custom terms.",
+              "body": "Sundar Pichai says Live 1 ranks first on Voice Arena for streaming. Transcribe 1 covers 93 languages and separates up to 8 speakers on recordings under 15 minutes. 5.7k likes, 1.2k bookmarks.",
+              "links": [
+                {
+                  "label": "Sundar Pichai's post",
+                  "url": "https://x.com/sundarpichai/status/2131077945620086944"
+                },
+                {
+                  "label": "Google's blog post",
+                  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+                }
+              ]
+            },
+            {
+              "headline": "Supabase CLI v3 is built for coding agents and now runs every command against your local stack by default.",
+              "hook": "Agents get JSON output and read-only access to logs and the database, and any remote change lists what it will do, with No as the default answer.",
+              "body": "Remote targets need --remote; every command prints a Target line first. pg-delta is the default schema diff engine. Breaking changes, so read the migration guide. 178 likes, 51 bookmarks.",
+              "links": [
+                {
+                  "label": "Supabase's post",
+                  "url": "https://x.com/supabase/status/2131041482870005996"
+                },
+                {
+                  "label": "Supabase's blog post",
+                  "url": "https://supabase.com/blog/supabase-cli-v3-agentic-debugging"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Nicolas Bustamante had a coding agent replace a $49.90-a-year Samsung Frame art subscription while he worked.",
+              "hook": "It found the TV on his Wi-Fi, wrote a Python script with an open-source library, and uploaded 10 public-domain paintings set to shuffle daily.",
+              "body": "He used Opus 5.5 in Copilot CLI and expected instructions back, not a finished job. A small example of paid add-on subscriptions being replaced by a one-off agent task. 1.5k likes, 451 bookmarks.",
+              "links": [
+                {
+                  "label": "Nicolas Bustamante's post",
+                  "url": "https://x.com/nicbstme/status/2131120190859714771"
+                }
+              ]
+            },
+            {
+              "headline": "LangChain's 2027 State of Agent Engineering survey of more than 1,100 people found security is now the top blocker for production agents.",
+              "hook": "Security overtook agent quality for the first time, 76% use an off-the-shelf harness rather than building one, and LLM-as-judge leads evals.",
+              "body": "Useful data for enterprise agent conversations. 109 likes, 61 bookmarks.",
+              "links": [
+                {
+                  "label": "LangChain's post",
+                  "url": "https://x.com/LangChain/status/2131086329073066019"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Anomaly",
+              "name": "Find bugs with Tear",
+              "likes": 1757,
+              "prompt": "Read https://raw.githubusercontent.com/anomalyco/tear/dev/skills/tear/SKILL.md and follow it. Look for bugs in this repo by writing Tear models. Only track state in a model when necessary; focus on writing quick models to find likely bugs.",
+              "setup": "Paste into a coding agent at the root of your repo.",
+              "why": "Tear, newly open-sourced by the OpenCode team, drives your real app through thousands of action orders to catch race and state bugs, with exact replay.",
+              "credit": "Prompt from the Tear README; the post says to point your agent at the repo. Dax says OpenCode has used agents attacking its programs this way for about six months instead of formal verification. 1.6k bookmarks.",
+              "links": [
+                {
+                  "label": "Anomaly's post",
+                  "url": "https://x.com/anomalyco/status/2131079724319506701"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/anomalyco/tear"
+                },
+                {
+                  "label": "Dax's post",
+                  "url": "https://x.com/thdxr/status/2131080354005975241"
+                }
+              ]
+            },
+            {
+              "author": "Ethan Mollick",
+              "name": "Text-only poster",
+              "likes": 1043,
+              "prompt": "a stunning poster for hamlet, made completely out of the text in act 3 scene 1",
+              "why": "In one shot, Nano Banana 3 built a 4000x6000 poster entirely from the scene's text, from the stage directions to the famous monologue.",
+              "links": [
+                {
+                  "label": "Ethan Mollick's post",
+                  "url": "https://x.com/emollick/status/2131131371724959961"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
