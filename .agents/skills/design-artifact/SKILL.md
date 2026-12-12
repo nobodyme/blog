@@ -5,13 +5,10 @@ description: How to brainstorm or compare designs for the blog in an artifact. U
 
 # Design artifacts
 
-## The page itself
-
-- Build the artifact as a plain HTML page published from files (`index.html` plus the screenshots it shows). **Never use artboards**: don't start from the artifacts server's Design type or its canvas, even when its guide says to. A canvas of artboards can't do the picker, columns, case rows and URL hash described below.
-
 ## Brainstorming
 
 - When we brainstorm a design, make an artifact that shows the before and after, then build it based on my suggestions.
+- Use an artifact, never artboards (the artifacts server's Design canvas), even if its guide suggests them.
 - Mockups look like the real site. Don't leave change markers (dashed outlines, highlights, strike-throughs) on all the time; put them behind a "Highlight changes" toggle that is off by default.
 - Before sending the artifact, open it in the built-in browser at phone width and full width, and check every before/after frame renders.
 
