@@ -127,9 +127,11 @@ const jsonLd = {
         icon.className = "code-copy-icon"
         icon.setAttribute("aria-hidden", "true")
 
+        // Both words are in the button from the start, so its width never
+        // changes; CSS shows one at a time (data-copied picks which).
         const label = document.createElement("span")
         label.className = "code-copy-label"
-        label.textContent = "Copy"
+        label.innerHTML = "<span>Copy</span><span>Copied</span>"
 
         button.append(icon, label)
         header.append(button)
@@ -145,12 +147,10 @@ const jsonLd = {
         if (!code) return
 
         const done = () => {
-          const label = button.querySelector(".code-copy-label")
           clearTimeout(timers.get(button))
           button.dataset.copied = ""
           button.setAttribute("aria-label", "Copied")
           button.title = "Copied"
-          if (label) label.textContent = "Copied"
           if (status) status.textContent = "Copied"
           timers.set(
             button,
@@ -158,7 +158,6 @@ const jsonLd = {
               delete button.dataset.copied
               button.setAttribute("aria-label", "Copy code")
               button.title = "Copy code"
-              if (label) label.textContent = "Copy"
               if (status) status.textContent = ""
             }, 2000),
           )
