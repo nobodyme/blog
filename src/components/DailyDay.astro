@@ -228,6 +228,12 @@ const dayLink = (dir: "prev" | "next") => {
   <!-- Says "Copied" to screen readers when a Copy button is pressed -->
   <p class="visually-hidden" role="status" data-copy-status></p>
 
+  <!-- A prompt's Copy menu, on right-click or a long press: one for the page, moved to the button it opens from -->
+  <div class="daily-copy-menu" role="menu" aria-label="Copy" tabindex="-1" hidden>
+    <button type="button" role="menuitem" data-copy-what="prompt">Copy prompt</button>
+    <button type="button" role="menuitem" data-copy-what="post">Copy</button>
+  </div>
+
   <!-- One thread for all of Daily, not one per day: feedback is about the feed. List only. -->
   <Comments heading="Feedback on Daily" term="Feedback on Daily">
     Thoughts on the picks, the sources or the format? Leave them here. Every day shares this one thread, which also
@@ -663,37 +669,141 @@ const dayLink = (dir: "prev" | "next") => {
       root.toggleAttribute("data-share", canShare())
       for (const b of feed.querySelectorAll<HTMLButtonElement>(".daily-post-copy:not([data-copied])")) {
         b.setAttribute("aria-label", name)
-        b.title = name
+        // A prompt's has Copy prompt in its menu (below)
+        b.title = b.closest(".daily-item.prompt") ? `${name}. ${canShare() ? "Press and hold" : "Right-click"} for Copy prompt` : name
       }
     }
     label()
     touch.addEventListener("change", label)
 
+    // A post's icon turns into a tick for 2 seconds, whichever of its copies ran
+    const tick = (button: HTMLButtonElement) => {
+      clearTimeout(copied.get(button))
+      button.dataset.copied = ""
+      button.setAttribute("aria-label", "Copied")
+      status.textContent = "Copied"
+      copied.set(
+        button,
+        setTimeout(() => {
+          delete button.dataset.copied
+          button.setAttribute("aria-label", canShare() ? "Share" : "Copy")
+          status.textContent = ""
+        }, 2000)
+      )
+    }
+
+    // A long press that opened the menu also ends in a click, which mustn't copy
+    let pressedOpen = false
     feed.addEventListener("click", e => {
       const button = (e.target as Element).closest<HTMLButtonElement>(".daily-post-copy")
       if (!button) return
+      if (pressedOpen) {
+        pressedOpen = false
+        e.preventDefault()
+        return
+      }
       if (canShare()) {
         navigator.share({ text: postText(button.closest<HTMLElement>(".daily-item")!) }).catch(() => {})
         return
       }
-      const done = () => {
-        clearTimeout(copied.get(button))
-        button.dataset.copied = ""
-        button.setAttribute("aria-label", "Copied")
-        status.textContent = "Copied"
-        copied.set(
-          button,
-          setTimeout(() => {
-            delete button.dataset.copied
-            button.setAttribute("aria-label", "Copy")
-            status.textContent = ""
-          }, 2000)
-        )
-      }
       try {
-        navigator.clipboard.writeText(postText(button.closest<HTMLElement>(".daily-item")!)).then(done, () => {})
+        navigator.clipboard.writeText(postText(button.closest<HTMLElement>(".daily-item")!)).then(() => tick(button), () => {})
       } catch {}
     })
+
+    // A prompt's post icon copies the whole post, as every post's does. Its
+    // right-click menu, or a long press on a phone, offers Copy prompt first,
+    // then what a click does (Copy, or Share on a phone), as the SkySlip app's
+    // prompt cards do. The menu opens under the icon and closes on a choice,
+    // Escape, a click elsewhere or a scroll.
+    const menu = root.querySelector<HTMLElement>(".daily-copy-menu")!
+    const items = [...menu.querySelectorAll<HTMLButtonElement>("[role=menuitem]")]
+    let menuFor: HTMLButtonElement | null = null
+    const promptCopyButton = (target: EventTarget | null) =>
+      (target as Element | null)?.closest?.<HTMLButtonElement>(".daily-item.prompt .daily-post-copy") ?? null
+    const openMenu = (button: HTMLButtonElement, keyboard: boolean) => {
+      if (menuFor === button && !menu.hidden) return
+      menuFor = button
+      items[1].textContent = canShare() ? "Share" : "Copy"
+      menu.hidden = false
+      const at = button.getBoundingClientRect()
+      const size = menu.getBoundingClientRect()
+      const below = at.bottom + 4 + size.height <= innerHeight - 8
+      menu.style.left = `${Math.min(Math.max(at.right - size.width, 8), innerWidth - size.width - 8)}px`
+      menu.style.top = `${below ? at.bottom + 4 : at.top - 4 - size.height}px`
+      ;(keyboard ? items[0] : menu).focus({ preventScroll: true })
+    }
+    const closeMenu = (refocus = false) => {
+      if (menu.hidden) return
+      menu.hidden = true
+      if (refocus) menuFor?.focus({ preventScroll: true })
+      menuFor = null
+    }
+    feed.addEventListener("contextmenu", e => {
+      const button = promptCopyButton(e.target)
+      if (!button) return
+      e.preventDefault()
+      // From the keyboard (Shift-F10, the menu key, VoiceOver's VO-Shift-M) the button has focus
+      openMenu(button, document.activeElement === button)
+    })
+    // iOS Safari sends no contextmenu: a half-second press opens the menu
+    let press = 0
+    let pressAt = [0, 0]
+    feed.addEventListener("pointerdown", e => {
+      pressedOpen = false
+      const button = e.pointerType === "mouse" ? null : promptCopyButton(e.target)
+      if (!button) return
+      pressAt = [e.clientX, e.clientY]
+      clearTimeout(press)
+      press = setTimeout(() => {
+        pressedOpen = true
+        openMenu(button, false)
+      }, 500)
+    })
+    feed.addEventListener("pointermove", e => {
+      if (press && Math.hypot(e.clientX - pressAt[0], e.clientY - pressAt[1]) > 10) clearTimeout(press)
+    })
+    for (const type of ["pointerup", "pointercancel"]) feed.addEventListener(type, () => clearTimeout(press))
+    menu.addEventListener("click", e => {
+      const item = (e.target as Element).closest<HTMLButtonElement>("[role=menuitem]")
+      const button = menuFor
+      if (!item || !button) return
+      closeMenu(true)
+      if (item.dataset.copyWhat === "post") {
+        button.click()
+        return
+      }
+      const prompt = button.closest(".daily-item")!.querySelector<HTMLElement>("[data-prompt]")!
+      const select = () => getSelection()?.selectAllChildren(prompt)
+      try {
+        navigator.clipboard.writeText(prompt.textContent!).then(() => tick(button), select)
+      } catch {
+        select()
+      }
+    })
+    // Its own keys: ↑ ↓ move between the items and Escape closes it, without
+    // reaching the page's (↑ ↓ change cards, Escape closes the prompt sheet)
+    menu.addEventListener("keydown", e => {
+      const at = items.indexOf(document.activeElement as HTMLButtonElement)
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        const step = e.key === "ArrowDown" ? 1 : -1
+        items[at < 0 ? (step > 0 ? 0 : items.length - 1) : (at + step + items.length) % items.length].focus()
+      } else if (e.key === "Home" || e.key === "End") {
+        items[e.key === "Home" ? 0 : items.length - 1].focus()
+      } else if (e.key === "Escape" || e.key === "Tab") {
+        closeMenu(true)
+      } else {
+        return
+      }
+      e.preventDefault()
+      e.stopPropagation()
+    })
+    document.addEventListener("pointerdown", e => {
+      if (!menu.contains(e.target as Node)) closeMenu()
+    })
+    feed.addEventListener("scroll", () => closeMenu(), { passive: true })
+    addEventListener("scroll", () => closeMenu(), { passive: true })
+    addEventListener("resize", () => closeMenu())
 
     feed.addEventListener("click", e => {
       const button = (e.target as Element).closest<HTMLButtonElement>(".daily-copy")
@@ -1269,7 +1379,8 @@ const dayLink = (dir: "prev" | "next") => {
   }
 
   .daily-copy[data-copied] .daily-copy-icon,
-  .daily-post-copy[data-copied] .daily-copy-icon {
+  .daily-post-copy[data-copied] .daily-copy-icon,
+  .daily[data-share] .daily-post-copy[data-copied] .daily-copy-icon {
     --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
   }
 
@@ -1909,10 +2020,9 @@ const dayLink = (dir: "prev" | "next") => {
     inset: -12px -8px;
   }
 
-  /* A story poster's Copy (the whole post): the icon at the right end of the
-     who-posted row, as on a prompt poster, always shown. The row keeps clear
-     of it. A prompt poster has its Copy prompt there instead. */
-  .daily[data-view="cards"] .daily-item:not(.prompt) .daily-item-src {
+  /* A poster's Copy (the whole post, a prompt's included): the icon at the
+     right end of the who-posted row, always shown. The row keeps clear of it. */
+  .daily[data-view="cards"] .daily-item-src {
     padding-right: 44px;
   }
 
@@ -1925,10 +2035,6 @@ const dayLink = (dir: "prev" | "next") => {
     margin: -16px 0 0;
     font-size: 1rem;
     opacity: 0.85;
-  }
-
-  .daily[data-view="cards"] .daily-item.prompt .daily-post-copy {
-    display: none;
   }
 
   @media (hover: hover) {
@@ -2063,38 +2169,69 @@ const dayLink = (dir: "prev" | "next") => {
   .daily[data-view="cards"] .daily-item.prompt .daily-item-src {
     grid-row: 6;
     grid-column: 1;
-    padding-right: 44px;
   }
 
-  /* Copy: just the icon, at the right end of the who-posted row. The label
-     stays for screen readers through aria-label. */
-  .daily[data-js][data-view="cards"] .daily-item.prompt .daily-copy {
-    grid-row: 6;
-    grid-column: 1;
-    justify-self: end;
-    align-self: center;
-    position: relative;
-    z-index: 1;
-    justify-content: center;
-    align-items: center;
-    width: 32px;
-    height: 32px;
-    margin: -6px -6px -6px 0;
-    font-size: 1rem;
-    opacity: 0.85;
+  /* A poster's prompt has no Copy of its own: the post's Copy, at the end of
+     the who-posted row, has Copy prompt in its menu. The sheet keeps its
+     full-width Copy prompt. */
+  .daily[data-view="cards"] .daily-item.prompt .daily-prompt-box > .daily-copy {
+    display: none;
   }
 
-  @media (hover: hover) {
-    .daily[data-js][data-view="cards"] .daily-item.prompt .daily-copy:hover {
-      opacity: 1;
+  /* No callout or text selection when a long press opens its menu */
+  .daily-item.prompt .daily-post-copy {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* A prompt's Copy menu: Copy prompt, then Copy (Share on a phone) */
+  .daily-copy-menu {
+    position: fixed;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    min-width: 168px;
+    padding: 4px;
+    border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+    border-radius: 10px;
+    background: var(--color-background);
+    color: var(--color-text);
+    box-shadow: 0 10px 28px rgb(0 0 0 / 0.2);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+  }
+
+  .daily-copy-menu[hidden] {
+    display: none;
+  }
+
+  .daily-copy-menu:focus {
+    outline: none;
+  }
+
+  .daily-copy-menu button {
+    min-height: 32px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  @media (hover: none) {
+    .daily-copy-menu button {
+      min-height: 44px;
     }
   }
 
-  /* A 44px tap target round the 32px icon button */
-  .daily[data-js][data-view="cards"] .daily-item.prompt .daily-copy::before {
-    content: "";
-    position: absolute;
-    inset: -6px;
+  .daily-copy-menu button:hover,
+  .daily-copy-menu button:focus-visible {
+    outline: none;
+    background: color-mix(in srgb, var(--color-link) 16%, transparent);
   }
 
   /* The whole prompt, in a sheet that slides up over the poster, in the
