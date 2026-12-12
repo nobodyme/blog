@@ -9,7 +9,8 @@ import { url } from "../site.js"
 import Comments from "./Comments.astro"
 import PostCopy from "./DailyPostCopy.astro"
 import FeedLink from "./FeedLink.astro"
-import SkySlipBar from "./SkySlipBar.astro"
+import { skyslip } from "../lib/products"
+import SubscribeForm from "./SubscribeForm.astro"
 
 interface Props {
   day: Day
@@ -44,6 +45,10 @@ const sections = day.sections.map(section => ({
   items: items.filter(item => item.heading === section.heading).map(item => ({ ...item, n: ++n })),
 }))
 const dayUrl = (d: Day) => url(`daily/${d.date}/`)
+// The last poster in Cards, "Get tomorrow's Daily by email": the site header's
+// ink (#24292E) with white text, so it reads as the site signing off, not as
+// one more section
+const endStyle = "--c:#24292E;--c2:#3A4047;--c3:#1B1F23;--c4:#111417;--ci:#FFFFFF;--ca:#24292E"
 // The day before / after as a named weekday ("‹ Fri", "Sun ›"), either side of
 // the List / Cards switch. A day's name says what it does: round arrows read as
 // moving a card, and a full date competes with the day's own. Empty when there's
@@ -215,6 +220,23 @@ const dayLink = (dir: "prev" | "next") => {
         </section>
       ))
     }
+    {/* Cards only: one last poster after the day's news. List has its box below. */}
+    <section class="daily-section daily-end" style={endStyle}>
+      <h2 class="daily-sec">By email</h2>
+      <article class="daily-item story">
+        <p class="daily-item-meta" aria-hidden="true">
+          <span>That's today</span>
+          <span />
+        </p>
+        <div class="daily-item-main">
+          <h3>Get tomorrow's Daily by email.</h3>
+          <SubscribeForm id="subscribe-email-card" poster />
+        </div>
+        <p class="daily-item-src" data-mac hidden>
+          <span>Or on your Mac: <a href={skyslip.href}>{skyslip.name} →</a></span>
+        </p>
+      </article>
+    </section>
   </div>
 
   <!-- Cards, with a mouse or trackpad: what the arrow keys do -->
@@ -223,7 +245,20 @@ const dayLink = (dir: "prev" | "next") => {
     <kbd aria-label="Left">←</kbd><kbd aria-label="Right">→</kbd> days
   </p>
 
-  <SkySlipBar />
+  <!-- List only: after the last story, so it never stands between a reader and
+       the news. On a Mac it also offers SkySlip, the Mac app that drops Daily
+       from the top of the screen. -->
+  <aside class="daily-subscribe" aria-labelledby="daily-subscribe-title">
+    <p class="daily-subscribe-title" id="daily-subscribe-title">Get tomorrow's Daily by email</p>
+    <SubscribeForm id="subscribe-email" />
+    <p class="daily-subscribe-mac" data-mac hidden>Or on your Mac: <a href={skyslip.href}>{skyslip.name} →</a></p>
+  </aside>
+  <script is:inline>
+    // SkySlip runs on a Mac only: show its line on a Mac with a mouse or trackpad
+    // (an iPad asking for the desktop site also says "Macintosh", but has touch)
+    if (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints === 0)
+      document.querySelectorAll("[data-daily] [data-mac]").forEach(el => (el.hidden = false))
+  </script>
 
   <!-- Says "Copied" to screen readers when a Copy button is pressed -->
   <p class="visually-hidden" role="status" data-copy-status></p>
@@ -1832,6 +1867,55 @@ const dayLink = (dir: "prev" | "next") => {
   /* What the arrow keys do, under the poster: Cards, with a mouse or trackpad,
      where the poster has a column of its own (phones and tablets never show it) */
   .daily-keys {
+    display: none;
+  }
+
+  /* Daily by email: a box after the last story in List (outlined on the page
+     background like /products/ cards, so it separates from the shaded prompt
+     above it), one last poster in Cards */
+  .daily-subscribe {
+    display: grid;
+    gap: 10px;
+    margin-top: var(--spacing-8);
+    padding: 14px 16px;
+    border: 1px solid var(--color-accent);
+    border-radius: 14px;
+    background: var(--color-background);
+  }
+
+  .daily-subscribe-title {
+    margin: 0;
+    color: var(--color-heading);
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-weight: var(--fontWeight-semibold);
+    line-height: 1.35;
+  }
+
+  .daily-subscribe-mac {
+    margin: 2px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-accent);
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+
+  .daily-subscribe-mac a,
+  .daily-end .daily-item-src a {
+    font-weight: var(--fontWeight-semibold);
+  }
+
+  .daily-end .daily-item-src a {
+    color: inherit;
+  }
+
+  .daily-end :global(.subscribe) {
+    margin-top: 18px;
+  }
+
+  [data-mac][hidden],
+  .daily[data-view="cards"] .daily-subscribe,
+  .daily[data-view="list"] .daily-end {
     display: none;
   }
 
