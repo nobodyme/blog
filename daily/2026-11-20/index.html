@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="x-ua-compatible" content="ie=edge"><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><meta name="generator" content="Astro v7.4.12"><meta name="theme-color" content="#24292e" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)"><script>
+      // Apply the theme picked with the header toggle before anything is drawn,
+      // so a saved choice never flashes the other theme. No choice: follow the system.
+      try {
+        var theme = localStorage.getItem("theme")
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.theme = theme
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.content = theme === "dark" ? "#0d1117" : "#24292e"
+          })
+        }
+      } catch (e) {}
+    </script><link rel="preload" as="font" type="font/woff2" href="/assets/inter-latin-wght-normal.Dx4kXJAl.woff2" crossorigin><title>AI news, Fri 20 Nov | The Curious Engineer</title><meta name="description" content="Inside a solo-built &quot;software factory&quot; for running coding agents."><link rel="canonical" href="https://thecuriousengineer.dev/daily/2026-11-20/"><meta property="og:site_name" content="The Curious Engineer"><meta property="og:title" content="AI news, Fri 20 Nov"><meta property="og:description" content="Inside a solo-built &quot;software factory&quot; for running coding agents."><meta property="og:url" content="https://thecuriousengineer.dev/daily/2026-11-20/"><meta property="og:type" content="website"><meta property="og:image" content="https://thecuriousengineer.dev/icons/icon-256x256.png"><meta property="og:image:width" content="256"><meta property="og:image:height" content="256"><meta property="og:image:alt" content="The Curious Engineer"><meta name="twitter:card" content="summary"><meta name="twitter:creator" content="_nobodyme_"><meta name="twitter:title" content="AI news, Fri 20 Nov"><meta name="twitter:description" content="Inside a solo-built &quot;software factory&quot; for running coding agents."><meta name="twitter:image" content="https://thecuriousengineer.dev/icons/icon-256x256.png"><meta name="twitter:image:alt" content="The Curious Engineer"><script>(function(){const id = "G-RTEDBEVJXZ";
+const host = "thecuriousengineer.dev";
+
+          try {
+            var notrack = new URLSearchParams(location.search).get("notrack")
+            if (notrack === "1") localStorage.setItem("notrack", "1")
+            if (notrack === "0") localStorage.removeItem("notrack")
+            var optedOut = localStorage.getItem("notrack") === "1"
+          } catch (e) {}
+          if (location.hostname === host && !navigator.webdriver && !optedOut) {
+            var s = document.createElement("script")
+            s.async = true
+            s.src = "https://www.googletagmanager.com/gtag/js?id=" + id
+            document.head.appendChild(s)
+            window.dataLayer = window.dataLayer || []
+            window.gtag = function () {
+              dataLayer.push(arguments)
+            }
+            gtag("js", new Date())
+            gtag("config", id)
+          }
+        })();</script><link rel="alternate" type="application/rss+xml" title="The Curious Engineer · Daily" href="/daily/rss.xml"><link rel="icon" href="/favicon-32x32.png" type="image/png"><link rel="manifest" href="/manifest.webmanifest" crossorigin="anonymous"><link rel="apple-touch-icon" sizes="48x48" href="/icons/icon-48x48.png"><link rel="apple-touch-icon" sizes="72x72" href="/icons/icon-72x72.png"><link rel="apple-touch-icon" sizes="96x96" href="/icons/icon-96x96.png"><link rel="apple-touch-icon" sizes="144x144" href="/icons/icon-144x144.png"><link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192x192.png"><link rel="apple-touch-icon" sizes="256x256" href="/icons/icon-256x256.png"><link rel="apple-touch-icon" sizes="384x384" href="/icons/icon-384x384.png"><link rel="apple-touch-icon" sizes="512x512" href="/icons/icon-512x512.png"><link rel="stylesheet" href="/assets/Layout.CDYN2oUm.css"><link rel="stylesheet" href="/assets/DailyDay.CNGes-4K.css"><style>.skyslip-icon[data-astro-cid-ieprzgjh]{align-content:start;justify-items:center;gap:calc(var(--size) * .12);width:var(--size);height:var(--size);padding-top:calc(var(--size) * .2);background:linear-gradient(160deg,#2a3442,#0d1117 70%);border-radius:22.5%;flex:none;display:grid;position:relative;box-shadow:inset 0 0 0 1px #ffffff14}.skyslip-icon-notch[data-astro-cid-ieprzgjh]{border-radius:0 0 calc(var(--size) * .1) calc(var(--size) * .1);background:#000;width:52%;height:15%;box-shadow:0 0 0 1px #ffffff24}.skyslip-icon-wings[data-astro-cid-ieprzgjh]{gap:calc(var(--size) * .045);display:flex}.skyslip-icon-wings[data-astro-cid-ieprzgjh] i[data-astro-cid-ieprzgjh]{width:calc(var(--size) * .11);height:calc(var(--size) * .11);border-radius:20%}
+</style></head><body><div><header class="site-header"><a class="site-title" href="/"><svg class="binoculars" viewBox="10 0 80 64" width="60" height="48" aria-hidden="true" focusable="false"><defs><clipPath id="bino-header-glass-l"><circle cx="29" cy="45" r="13"></circle></clipPath><mask id="bino-header-smile-l" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="70"><rect width="100" height="70" fill="#fff"></rect><path class="bino-cheek" fill="#000" transform="translate(0 7)" d="M14 62V52Q29 42 44 52V62Z"></path></mask><clipPath id="bino-header-glass-r"><circle cx="71" cy="45" r="13"></circle></clipPath><mask id="bino-header-smile-r" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="70"><rect width="100" height="70" fill="#fff"></rect><path class="bino-cheek" fill="#000" transform="translate(0 7)" d="M56 62V52Q71 42 86 52V62Z"></path></mask></defs><g class="bino-frame"><rect x="21" y="3" width="16" height="13" rx="4"></rect><rect x="63" y="3" width="16" height="13" rx="4"></rect><rect x="45" y="11" width="10" height="9" rx="2"></rect><path d="M12 45C12 31 16 21 20 14H38C42 21 46 31 46 45Z"></path><path d="M54 45C54 31 58 21 62 14H80C84 21 88 31 88 45Z"></path><rect x="40" y="22" width="20" height="12" rx="3"></rect><circle cx="29" cy="45" r="17"></circle><circle cx="71" cy="45" r="17"></circle></g><g clip-path="url(#bino-header-glass-l)"><circle class="bino-glass" cx="29" cy="45" r="13"></circle><g mask="url(#bino-header-smile-l)"><g class="bino-eye"><circle class="bino-pupil" cx="29" cy="45" r="7.6"></circle><circle class="bino-sparkle" cx="26.3" cy="42.2" r="2.5"></circle><circle class="bino-sparkle" cx="31.6" cy="47.8" r="1.1"></circle></g></g><ellipse class="bino-shine" cx="24" cy="40" rx="3.8" ry="2.1" transform="rotate(-38 24 40)"></ellipse><ellipse class="bino-cheek-dot" cx="21.5" cy="53" rx="3.6" ry="1.9"></ellipse><g class="bino-blush-group" transform="translate(0 7)"><ellipse class="bino-blush" cx="22.5" cy="54.5" rx="3.6" ry="1.9"></ellipse></g><path class="bino-lash" d="M22 44.5Q29 51 36 44.5"></path></g><g clip-path="url(#bino-header-glass-r)"><circle class="bino-glass" cx="71" cy="45" r="13"></circle><g mask="url(#bino-header-smile-r)"><g class="bino-eye"><circle class="bino-pupil" cx="71" cy="45" r="7.6"></circle><circle class="bino-sparkle" cx="68.3" cy="42.2" r="2.5"></circle><circle class="bino-sparkle" cx="73.6" cy="47.8" r="1.1"></circle></g></g><ellipse class="bino-shine" cx="66" cy="40" rx="3.8" ry="2.1" transform="rotate(-38 66 40)"></ellipse><ellipse class="bino-cheek-dot" cx="78.5" cy="53" rx="3.6" ry="1.9"></ellipse><g class="bino-blush-group" transform="translate(0 7)"><ellipse class="bino-blush" cx="77.5" cy="54.5" rx="3.6" ry="1.9"></ellipse></g><path class="bino-lash" d="M64 44.5Q71 51 78 44.5"></path></g></svg><script type="module">document.querySelectorAll(`.binoculars`).forEach(e=>{let t=matchMedia(`(prefers-reduced-motion: reduce)`),n=t=>Array.from(e.querySelectorAll(t)),r=n(`.bino-eye`),i=n(`.bino-cheek`),a=n(`.bino-blush-group`),o=n(`.bino-lash`),s=[29,71],c=(e,t)=>e+Math.random()*(t-e),l=null,u=!0,d=!1,f=performance.now()+1100,p=.45,m=-1/0,h=[0,0],g=[[0,0],[0,0]],_=t=>{let n=e.getBoundingClientRect(),c=n.width/80,v=Math.max(150,n.width*1.4),y=l?Math.hypot(l.x-(n.left+n.width/2),l.y-(n.top+n.height/2)):1/0,b=t<f?1:.45+.3*Math.max(0,1-y/v);p+=(b-p)*.12;let x=Math.abs(b-p)<.005;for(let e=0;e<2;e++){let t=h[0],r=h[1];if(l){let i=l.x-(n.left+(s[e]-10)*c),a=l.y-(n.top+45*c),o=Math.hypot(i,a)||1,u=4.2*(1-Math.exp(-o/(60+40*c)));t=i/o*u,r=a/o*u}let o=l?.3:.2;g[e][0]+=(t-g[e][0])*o,g[e][1]+=(r-g[e][1])*o,(Math.abs(t-g[e][0])>.01||Math.abs(r-g[e][1])>.01)&&(x=!1);let u=`translate(0 ${((1-p)*13).toFixed(2)})`;i[e].setAttribute(`transform`,u),a[e].setAttribute(`transform`,u),a[e].style.opacity=Math.max(0,(p-.55)*1.8).toFixed(2)}let S=(t-m)/170,C=S>=0&&S<=1,w=C?Math.sin(Math.PI*S):0,T=Math.max(.001,1-w);for(let e=0;e<2;e++){let[t,n]=g[e];r[e].setAttribute(`transform`,`translate(${t.toFixed(2)} ${(45*(1-T)+n).toFixed(2)}) scale(1 ${T.toFixed(3)})`),o[e].style.opacity=Math.min(1,Math.max(0,(w-.6)/.35)).toFixed(2)}x&&!C||!u?d=!1:requestAnimationFrame(_)},v=()=>{!d&&u&&(d=!0,requestAnimationFrame(_))},y=()=>{setTimeout(()=>{u&&!document.hidden&&!t.matches&&(m=performance.now(),v()),y()},Math.random()<.2?c(240,320):c(2600,6500))},b=()=>{setTimeout(()=>{if(!l&&u&&!document.hidden&&!t.matches){let e=c(0,Math.PI*2),t=c(0,4.2);h=[Math.cos(e)*t,Math.sin(e)*t*.7],v()}b()},c(900,2600))},x=e=>{e.pointerType===`mouse`&&(l={x:e.clientX,y:e.clientY},v())};addEventListener(`pointermove`,x,{passive:!0}),addEventListener(`pointerdown`,x,{passive:!0}),document.documentElement.addEventListener(`mouseleave`,()=>{l=null,v()}),new IntersectionObserver(([e])=>{u=e.isIntersecting,u&&v()}).observe(e),v(),y(),b()});</script><span>The Curious Engineer</span></a><nav class="site-nav" aria-label="Site"><a href="/">Blog</a><a href="/products/">Products</a><a href="/daily/" aria-current="true">Daily</a><a href="/liked-posts/">Liked</a><a href="/about/">About</a><span class="site-nav-divider" aria-hidden="true"></span><button type="button" class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg></button></nav></header><script type="module">{let e=document.documentElement,t=document.querySelector(`.theme-toggle`),n=window.matchMedia(`(prefers-color-scheme: dark)`),r={light:`#24292e`,dark:`#0d1117`},i=()=>e.dataset.theme||(n.matches?`dark`:`light`),a=()=>{let n=i(),a=`Switch to ${n===`dark`?`light`:`dark`} theme`;t?.setAttribute(`aria-label`,a),t?.setAttribute(`title`,a),document.querySelectorAll(`meta[name="theme-color"]`).forEach(t=>{t.content=e.dataset.theme?r[n]:t.media.includes(`dark`)?r.dark:r.light}),document.querySelector(`iframe.giscus-frame`)?.contentWindow?.postMessage({giscus:{setConfig:{theme:n}}},`https://giscus.app`)};t?.addEventListener(`click`,()=>{let t=i()===`dark`?`light`:`dark`,r=n.matches?`dark`:`light`;try{t===r?localStorage.removeItem(`theme`):localStorage.setItem(`theme`,t)}catch{}t===r?delete e.dataset.theme:e.dataset.theme=t,a()}),n.addEventListener(`change`,a),a()}{let e=document.querySelector(`.site-nav`),t=CSS.supports(`-webkit-touch-callout`,`none`),n=e=>{let t=e.target.closest(`a`);return!t||t.target||t.getAttribute(`aria-current`)===`page`||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey?null:t},r=0,i=()=>{r&&=(cancelAnimationFrame(r),0)},a=()=>{i(),e&&(delete e.dataset.navigating,e.querySelector(`[data-pending]`)?.removeAttribute(`data-pending`))},o=t=>{e&&(a(),t.dataset.pending=``,e.dataset.navigating=``)};e?.addEventListener(`click`,e=>{let i=e.defaultPrevented?null:n(e);if(i&&(o(i),t)){e.preventDefault();let t=i.href;r=requestAnimationFrame(()=>{r=requestAnimationFrame(()=>{r=0,location.href=t})})}}),window.addEventListener(`pageshow`,e=>{e.persisted&&a()}),document.addEventListener(`visibilitychange`,()=>{document.hidden||a()})}</script><div class="global-content-wrapper" data-is-root-path="false"><main><article class="daily" data-daily data-view="list"><nav class="daily-nav" aria-label="Days and view"><a class="daily-daylink" href="/daily/2026-11-19/" rel="prev" aria-label="Previous day, Thursday 19 November" title="Previous day, Thursday 19 November (←)" aria-keyshortcuts="ArrowLeft"><span class="daily-daylink-text">‹ Thu</span></a><div class="daily-views" role="group" aria-label="View" hidden><button type="button" data-view-set="list" aria-pressed="true">List</button><button type="button" data-view-set="cards" aria-pressed="false">Cards</button></div><span class="daily-nav-end"><a class="daily-daylink" href="/daily/2026-11-21/" rel="next" aria-label="Next day, Saturday 21 November" title="Next day, Saturday 21 November (→)" aria-keyshortcuts="ArrowRight"><span class="daily-daylink-text">Sat ›</span></a><a class="daily-daylink daily-today" href="/daily/" title="Back to today (T)" aria-keyshortcuts="t"><span class="daily-daylink-text">Today</span></a></span></nav><script>
+    // Runs as the page is read, before its first paint, so a saved Cards view
+    // starts as Cards instead of flashing the List first.
+    ;(() => {
+      const root = document.currentScript.parentElement
+      let view = "list"
+      try {
+        view = localStorage.getItem("daily-view") || "list"
+      } catch {}
+      root.querySelector(".daily-views").hidden = false
+      // The prompts' Copy buttons need script too; CSS shows them once this is set
+      root.dataset.js = ""
+      // On a phone or tablet (no hover), a post's icon is Share, where the
+      // browser has a share sheet; with a mouse it stays Copy
+      if (navigator.share && matchMedia("(hover: none)").matches) root.dataset.share = ""
+      if (view !== "cards") return
+      root.dataset.view = "cards"
+      root.querySelectorAll("[data-view-set]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.viewSet === "cards")))
+    })()
+  </script><header class="daily-head"><span class="daily-kicker">Daily · AI news</span><h1>Friday</h1><p class="daily-date">20 November</p></header><div class="daily-note"><span>Curated by AI from X each morning</span><a class="feed-link" href="/daily/rss.xml" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><circle cx="3" cy="13" r="2"></circle><path d="M1 7a8 8 0 0 1 8 8M1 2a13 13 0 0 1 13 13"></path></svg><span><span class="visually-hidden">Daily </span>RSS</span><span class="visually-hidden"> (opens in a new tab)</span></a></div><div class="daily-feed" data-feed><section class="daily-section" style="--c:#2C47D8;--c2:#4C63DE;--c3:#2339AD;--c4:#1B2C86;--ci:#FFFFFF;--ca:#2C47D8"><h2 class="daily-sec">Top story</h2><article class="daily-item story" id="item-1"><p class="daily-item-meta" aria-hidden="true"><span>Top story</span><span>1 / 8</span></p><div class="daily-item-main"><h3><a class="daily-item-link" href="https://x.com/CalvinGrunewald/status/2123472779559436533" target="_blank" rel="noopener noreferrer">Inside a solo-built &quot;software factory&quot; for running coding agents.</a></h3><p class="daily-item-gist">An overseer plans tasks, workers code in separate worktrees, and a daemon reviews, pushes and fixes each PR until it merges.</p></div><p class="daily-item-src"><span><b>@CalvinGrunewald</b></span> <span><a href="https://open.substack.com/pub/thebuildingmachine/p/a-look-inside-the-factory" target="_blank" rel="noopener noreferrer">The full post on Substack ↗︎</a></span> <span class="daily-src-end"><a href="https://x.com/kunchenguid/status/2123478958494904388" target="_blank" rel="noopener noreferrer">Kun Chen&#39;s post ↗︎</a> <button type="button" class="daily-post-copy" aria-label="Copy" title="Copy"><span class="daily-copy-icon" aria-hidden="true"></span></button></span></p><span class="daily-item-num" aria-hidden="true">01</span></article></section><section class="daily-section" style="--c:#F06A24;--c2:#F59A5C;--c3:#F06A24;--c4:#FBBF8A;--ci:#1E0D03;--ca:#F06A24;--poster-fm:100%;--text-fade:1"><h2 class="daily-sec">Builders</h2><article class="daily-item story" id="item-2"><p class="daily-item-meta" aria-hidden="true"><span>Builders</span><span>2 / 8</span></p><div class="daily-item-main"><h3><a class="daily-item-link" href="https://x.com/emilkowalski/status/2123467231510057157" target="_blank" rel="noopener noreferrer">How to stop coding agents from drifting off your design system.</a></h3><p class="daily-item-gist">Emil Kowalski&#39;s stack: lint rules, strict type-safe props, CI checks on component misuse, usage docs and semantic tokens.</p></div><p class="daily-item-src"><span class="daily-src-end"><b>@emilkowalski</b> <button type="button" class="daily-post-copy" aria-label="Copy" title="Copy"><span class="daily-copy-icon" aria-hidden="true"></span></button></span></p><span class="daily-item-num" aria-hidden="true">02</span></article><article class="daily-item story" id="item-3"><p class="daily-item-meta" aria-hidden="true"><span>Builders</span><span>3 / 8</span></p><div class="daily-item-main"><h3><a class="daily-item-link" href="https://x.com/thealexker/status/2123473318590259625" target="_blank" rel="noopener noreferrer">Loading tools only when a task needs them cut agent token cost by 62.5% (self-measured).</a></h3><p class="daily-item-gist">Catch: Codex and Claude Code turn this off for third-party open-model providers unless you re-enable it.</p></div><p class="daily-item-src"><span class="daily-src-end"><b>@thealexker</b> <button type="button" class="daily-post-copy" aria-label="Copy" title="Copy"><span class="daily-copy-icon" aria-hidden="true"></span></button></span></p><span class="daily-item-num" aria-hidden="true">03</span></article><article class="daily-item story" id="item-4"><p class="daily-item-meta" aria-hidden="true"><span>Builders</span><span>4 / 8</span></p><div class="daily-item-main"><h3><a class="daily-item-link" href="https://x.com/OpenAIDevs/status/2123471880292299171" target="_blank" rel="noopener noreferrer">OpenAI described its Performance Factory.</a></h3><p class="daily-item-gist">Codex agents hunt down ChatGPT slowdowns, propose fixes for engineer review, and verify them in production.</p></div><p class="daily-item-src"><span class="daily-src-end"><b>@OpenAIDevs</b> <button type="button" class="daily-post-copy" aria-label="Copy" title="Copy"><span class="daily-copy-icon" aria-hidden="true"></span></button></span></p><span class="daily-item-num" aria-hidden="true">04</span></article><article class="daily-item story" id="item-5"><p class="daily-item-meta" aria-hidden="true"><span>Builders</span><span>5 / 8</span></p><div class="daily-item-main"><h3><a class="daily-item-link" href="https://x.com/ctatedev/status/2123606302198771818" target="_blank" rel="noopener noreferrer">Chris Tate&#39;s <code>@emulators/ai</code> is a fake AI backend for tests and local development.</a></h3><p class="daily-item-gist">Repeatable streaming, tool calls, delays and errors so tests don&#39;t pay for real model calls.</p></div><p class="daily-item-src"><span class="daily-src-end"><b>@ctatedev</b> <button type="button" class="daily-post-copy" aria-label="Copy" title="Copy"><span class="daily-copy-icon" aria-hidden="true"></span></button></span></p><span class="daily-item-num" aria-hidden="true">05</span></article></section><section class="daily-section" style="--c:#5D2E86;--c2:#754D98;--c3:#4A256B;--c4:#3A1D53;--ci:#FFFFFF;--ca:#5D2E86"><h2 class="daily-sec">Model launches</h2><article class="daily-item story" id="item-6"><p class="daily-item-meta" aria-hidden="true"><span>Model launches</span><span>6 / 8</span></p><div class="daily-item-main"><h3><a class="daily-item-link" href="https://x.com/OpenAIDevs/status/2123506733524136446" target="_blank" rel="noopener noreferrer">GPT-Live-1.1 is in the API.</a></h3><p class="daily-item-gist">More natural accents, a standby mode to cut idle costs, and more reliable task completion.</p></div><p class="daily-item-src"><span class="daily-src-end"><b>@OpenAIDevs</b> <button type="button" class="daily-post-copy" aria-label="Copy" title="Copy"><span class="daily-copy-icon" aria-hidden="true"></span></button></span></p><span class="daily-item-num" aria-hidden="true">06</span></article></section><section class="daily-section" style="--c:#F3C53A;--c2:#F7D675;--c3:#DBB134;--c4:#F9E29D;--ci:#231A00;--ca:#F3C53A;--poster-fm:100%;--text-fade:1"><h2 class="daily-sec">Product launches</h2><article class="daily-item story" id="item-7"><p class="daily-item-meta" aria-hidden="true"><span>Product launches</span><span>7 / 8</span></p><div class="daily-item-main"><h3><a class="daily-item-link" href="https://x.com/OpenAIDevs/status/2123566018866151579" target="_blank" rel="noopener noreferrer">OpenAI changed how the Responses API handles reasoning for GPT-6.2.</a></h3><p class="daily-item-gist">More cache hits and fewer tokens, but editing an earlier message discards later reasoning if your harness rewrites history.</p></div><p class="daily-item-src"><span class="daily-src-end"><b>@OpenAIDevs</b> <button type="button" class="daily-post-copy" aria-label="Copy" title="Copy"><span class="daily-copy-icon" aria-hidden="true"></span></button></span></p><span class="daily-item-num" aria-hidden="true">07</span></article><article class="daily-item story" id="item-8"><p class="daily-item-meta" aria-hidden="true"><span>Product launches</span><span>8 / 8</span></p><div class="daily-item-main"><h3><a class="daily-item-link" href="https://x.com/LangChain/status/2123476404595782107" target="_blank" rel="noopener noreferrer">LangSmith Tool Gateway handles credentials and access control for every tool call an agent makes.</a></h3><p class="daily-item-gist">The pitch is simpler governance of what agents do; the post gives no availability or pricing, only a link to learn more.</p></div><p class="daily-item-src"><span class="daily-src-end"><b>@LangChain</b> <button type="button" class="daily-post-copy" aria-label="Copy" title="Copy"><span class="daily-copy-icon" aria-hidden="true"></span></button></span></p><span class="daily-item-num" aria-hidden="true">08</span></article></section></div><!-- Cards, with a mouse or trackpad: what the arrow keys do --><p class="daily-keys"><kbd aria-label="Up">↑</kbd><kbd aria-label="Down">↓</kbd> cards<kbd aria-label="Left">←</kbd><kbd aria-label="Right">→</kbd> days</p><aside class="skyslip-bar" aria-label="SkySlip, the Mac app" hidden data-astro-cid-t23epy36><span class="skyslip-icon" style="--size:40px" aria-hidden="true" data-astro-cid-ieprzgjh><i class="skyslip-icon-notch" data-astro-cid-ieprzgjh></i><span class="skyslip-icon-wings" data-astro-cid-ieprzgjh><i style="background:#2C47D8" data-astro-cid-ieprzgjh></i><i style="background:#F06A24" data-astro-cid-ieprzgjh></i><i style="background:#5D2E86" data-astro-cid-ieprzgjh></i><i style="background:#F3C53A" data-astro-cid-ieprzgjh></i></span></span><p data-astro-cid-t23epy36><b data-astro-cid-t23epy36>Get tomorrow's Daily on your Mac</b>SkySlip drops each morning's AI news from the top of your screen. Free, open source.</p><a href="/products/skyslip/" data-astro-cid-t23epy36>Get SkySlip</a></aside><script>
+  ;(() => {
+    const bar = document.currentScript.previousElementSibling
+    if (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints === 0) bar.hidden = false
+  })()
+</script><!-- Says "Copied" to screen readers when a Copy button is pressed --><p class="visually-hidden" role="status" data-copy-status></p><!-- A prompt's Copy menu, on right-click or a long press: one for the page, moved to the button it opens from --><div class="daily-copy-menu" role="menu" aria-label="Copy" tabindex="-1" hidden><button type="button" role="menuitem" data-copy-what="prompt">Copy prompt</button><button type="button" role="menuitem" data-copy-what="post">Copy</button></div><!-- One thread for all of Daily, not one per day: feedback is about the feed. List only. --><div class="comment-container" data-term="Feedback on Daily"><h4>Feedback on Daily</h4><p>
+    Thoughts on the picks, the sources or the format? Leave them here. Every day shares this one thread, which also
+    lives as a <a href="https://github.com/nobodyme/blog/discussions/categories/post-comments">discussion on GitHub</a>.
+  </p><div class="giscus"></div></div><script>
+  // Giscus is loaded here (not with a static <script>) so it starts in the theme the
+  // page is showing: the header toggle's saved choice, or the system theme. The toggle
+  // updates it later with a postMessage.
+  ;(function () {
+    var box = document.currentScript.previousElementSibling
+    var here = document.currentScript
+    var term = box.dataset.term
+
+    function load() {
+      var picked = document.documentElement.dataset.theme
+      var s = document.createElement("script")
+      var attrs = {
+        src: "https://giscus.app/client.js",
+        id: "giscus-script",
+        "data-repo": "nobodyme/blog",
+        "data-repo-id": "MDEwOlJlcG9zaXRvcnkzNjU3NTQxMTI=",
+        "data-category-id": "DIC_kwDOFcz3AM4CA8kh",
+        "data-mapping": term ? "specific" : "pathname",
+        "data-theme": picked === "light" || picked === "dark" ? picked : "preferred_color_scheme",
+        "data-reactions-enabled": "1",
+        "data-emit-metadata": "0",
+        "data-input-position": "top",
+        "data-lang": "en",
+        // The comments iframe loads only when it's scrolled near, not with the page.
+        "data-loading": "lazy",
+        crossorigin: "anonymous",
+      }
+      if (term) {
+        attrs["data-term"] = term
+        attrs["data-strict"] = "1"
+      }
+      for (var k in attrs) s.setAttribute(k, attrs[k])
+      s.async = true
+      here.after(s)
+    }
+
+    // Giscus's own script waits too, until the reader is a screen or so away, so a
+    // visit that never scrolls down never fetches it. A box that's hidden (Daily's
+    // Cards view) never comes near, so it loads only once it's shown.
+    if (!("IntersectionObserver" in window)) load()
+    else {
+      var seen = new IntersectionObserver(
+        function (entries) {
+          if (!entries[0].isIntersecting) return
+          seen.disconnect()
+          load()
+        },
+        { rootMargin: "100% 0px" },
+      )
+      seen.observe(box)
+    }
+
+    // A theme toggled before the lazy iframe loaded never reached it, so send the
+    // current theme once giscus first talks to the page (its first height update).
+    addEventListener("message", function sendTheme(e) {
+      if (e.origin !== "https://giscus.app" || !e.data || !e.data.giscus) return
+      removeEventListener("message", sendTheme)
+      var root = document.documentElement
+      var theme = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      e.source.postMessage({ giscus: { setConfig: { theme: theme } } }, "https://giscus.app")
+    })
+  })()
+</script></article><script>
+  // Runs as soon as the feed is in the page, rather than after everything has
+  // loaded, so the site header above the day nav doesn't flash by.
+  ;(() => {
+    const root = document.currentScript.previousElementSibling
+    const nav = root.querySelector(".daily-nav")
+    // Where the day nav was on screen on the day this page was opened from
+    let from = null
+    try {
+      from = JSON.parse(sessionStorage.getItem("daily-nav-top"))
+      sessionStorage.removeItem("daily-nav-top")
+    } catch {}
+    if (root.dataset.view === "cards") {
+      // Cards: the day nav at the top. The script below corrects it once the page has loaded.
+      // On phones the first poster is behind the nav: take its colours now, not at load
+      nav.setAttribute("style", root.querySelector(".daily-section").getAttribute("style"))
+      scrollTo(0, nav.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(nav).scrollMarginTop))
+    } else if (from?.path === location.pathname) {
+      // List, opened from a day link: the day nav where it was on that day's
+      // screen (at the top if Cards or a scroll had put it there), so the
+      // next tap on a day lands on it too
+      scrollTo(0, Math.max(0, nav.getBoundingClientRect().top + scrollY - from.top))
+    }
+  })()
+</script><script type="module" src="/assets/DailyDay.astro_astro_type_script_index_0_lang.DFewFphB.js"></script></main></div></div></body></html><script type="module">{let e=navigator.connection,t=e?.saveData||/2g/.test(e?.effectiveType??``),n=document.createElement(`link`).relList.supports?.(`prefetch`),r=new Set([location.pathname]),i=e=>{if(!e||e.target||e.origin!==location.origin||!e.pathname.endsWith(`/`)||r.has(e.pathname))return;r.add(e.pathname);let t=document.createElement(`link`);t.rel=`prefetch`,t.href=e.pathname,document.head.append(t)};n&&!t&&document.querySelectorAll(`.site-nav a`).forEach(i);for(let e of[`touchstart`,`mousedown`])document.addEventListener(e,e=>{n&&!t&&i(e.target.closest(`a`))},{passive:!0})}</script>
