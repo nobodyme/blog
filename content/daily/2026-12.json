@@ -2073,6 +2073,184 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "OpenAI released GPT-6.3 Astra, its new flagship model for coding, design and professional work, with native audio and video understanding.",
+              "hook": "It leads OpenAI's own benchmark table for agentic coding and code migration, and a new persistent mode can work on one task for up to 24 hours.",
+              "body": "Rolling out in ChatGPT Work and Codex to Plus, Pro, Business, Enterprise and Edu, with 3x the usage of GPT-6.2 Astra on Plus, Pro and Business. In the API, gpt-6.3-astra keeps GPT-6.2 Astra's standard pricing and is served about 25% faster. Persistent reasoning is a beta in the Responses API (deadline \"24h\" plus the hosted clock tool). Audio and video understanding comes to Codex, the Responses API and the Agents API. Also generally available in GitHub Copilot and in Grok Build ($8/M input, $40/M output). Benchmarks are OpenAI's own. 64.2k likes, 15.3k bookmarks.",
+              "links": [
+                {
+                  "label": "OpenAI's post",
+                  "url": "https://x.com/OpenAI/status/2131466959531442389"
+                },
+                {
+                  "label": "The announcement",
+                  "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+                },
+                {
+                  "label": "Persistent reasoning docs",
+                  "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning"
+                },
+                {
+                  "label": "Persistent mode post",
+                  "url": "https://x.com/OpenAIDevs/status/2131467829304320247"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Emil Kowalski picked /emil-design-eng as the one skill to install from his collection, a catch-all for interface details.",
+              "hook": "It animates active states with clip-path, skips tooltip delays when it should, damps drag gestures and sets the correct transform origin.",
+              "body": "Part of his open-source skills repo. Short demo video, not watched in full. 1.6k likes, 1.4k bookmarks.",
+              "links": [
+                {
+                  "label": "Emil Kowalski's post",
+                  "url": "https://x.com/emilkowalski/status/2131439559682777407"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/emilkowalski/skills"
+                }
+              ]
+            },
+            {
+              "headline": "Claude Code's sandbox docs now say plainly that the sandbox is a safety net, not a security boundary.",
+              "hook": "It limits where shell commands write and connect but doesn't cover hooks, MCP servers or file tools; for real isolation, run Claude Code in a container or VM.",
+              "body": "Posted by Lydia Hallie of the Claude Code team. The sandbox itself hasn't changed, only the docs. 630 likes, 213 bookmarks.",
+              "links": [
+                {
+                  "label": "Lydia Hallie's post",
+                  "url": "https://x.com/lydiahallie/status/2131464844360716666"
+                }
+              ]
+            },
+            {
+              "headline": "Peter Gostev published 630 reusable visual styles for making videos entirely in C++ code with GPT-6.3 Astra.",
+              "hook": "Browse the gallery, pick a look and point your coding agent at the repo to adapt the working C++ to a new scene.",
+              "body": "Brand-new repo with almost no stars yet. 483 likes, 738 bookmarks.",
+              "links": [
+                {
+                  "label": "Peter Gostev's post",
+                  "url": "https://x.com/petergostev/status/2131482853779349679"
+                },
+                {
+                  "label": "Style gallery",
+                  "url": "https://cpp-3d-styles.petergostev.chatgpt.site/"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/petergpt/cpp-3d-styles"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Anthropic papers published on 10 December describe Model 7, an internal model it has not released.",
+              "hook": "It scores about 186 on Anthropic's capability index; Deedy Das reads that as handling tasks roughly 4x longer than the best public model.",
+              "body": "Not released and no release announced; VentureBeat reports Anthropic has no plans to release it publicly. The working paper projects the index passing 300 by the end of 2028 in 69% of the scenarios it examines, and says its views are the authors', not necessarily Anthropic's. The 4x figure is Deedy Das's reading. 1.6k likes, 931 bookmarks.",
+              "links": [
+                {
+                  "label": "Deedy Das's post",
+                  "url": "https://x.com/deedydas/status/2131405474407043568"
+                },
+                {
+                  "label": "Anthropic paper",
+                  "url": "https://www.anthropic.com/research/working-papers/2026-04"
+                },
+                {
+                  "label": "VentureBeat summary",
+                  "url": "https://venturebeat.com/security/everything-we-know-so-far-about-anthropics-powerful-internal-model-7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Grok Bot can now be pointed at anything on your screen, such as a Slack thread, a table in a spreadsheet or a day on your calendar.",
+              "hook": "Select it and ask about it right there, without switching apps.",
+              "body": "Short demo video, not watched in full. 6.8k likes, 2.4k bookmarks.",
+              "links": [
+                {
+                  "label": "Bot's post",
+                  "url": "https://x.com/bot/status/2131436802481467495"
+                }
+              ]
+            },
+            {
+              "headline": "GitHub Copilot added programmatic tool calling in public preview, letting the model chain tool calls in a short JavaScript program.",
+              "hook": "Copilot runs the program and returns only the final result, so multi-step tasks need fewer model round trips and fewer tokens. It is off by default.",
+              "body": "Shared by a very small account (no likes yet); details checked against GitHub's 10 December changelog. Works in Copilot CLI (v1.0.123+, /settings programmaticToolCalling on), the Copilot app, VS Code and the Copilot SDK, on all plans. Programs run in a restricted JavaScript environment and still go through normal permission prompts, hooks and sandbox settings.",
+              "links": [
+                {
+                  "label": "2logics' post",
+                  "url": "https://x.com/2logics/status/2131388040157290640"
+                },
+                {
+                  "label": "GitHub changelog",
+                  "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Mar de Haym laid out seven controls that make an enterprise data warehouse safe to connect to AI agents.",
+              "hook": "A certified semantic layer, row security in the engine, golden-question evals in CI and capped compute stop agents producing conflicting numbers.",
+              "body": "Also: SQL dry-runs and cost guards, AI-ready marts with freshness tags, and lineage on every output. A second post argues one big markdown \"company brain\" rarely survives in an enterprise and recommends workflow-scoped systems that query live systems of record and stage actions for approval. 614 likes, 1.1k bookmarks (second post: 83 likes, 122 bookmarks).",
+              "links": [
+                {
+                  "label": "Mar de Haym's post",
+                  "url": "https://x.com/mardehaym/status/2131302467367535098"
+                },
+                {
+                  "label": "Company brain vs system of action",
+                  "url": "https://x.com/mardehaym/status/2131392812826685749"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "name": "Agent docs audit",
+              "author": "Vox",
+              "likes": 175,
+              "setup": "Before you paste: commit your work, untracked plans included, and switch to a fresh branch. Steps 1 and 2 delete files for real, even docs that just explain how a feature works. Trip each new lint or CI check once on purpose and watch it go red before its prose rule gets deleted. Step 3 burns at least 9 fresh sessions plus a judge from another model family, so add \"skip step 3\" at the end if you only want the cleanup. If you do run it, time each session too, because a rule that slows your agent down won't show up in the quality score.",
+              "prompt": "Audit all agent-facing text and docs in this repo (AGENTS.md, CLAUDE.md, skills, cursor/editor rules, plans, archives, and markdown docs). Replace as much prose as possible with executable code, types, lints, and tests, then prove empirically what text actually earns its context window.\n\n1. Inventory and classify every markdown/rule/skill file (file count, LOC, bytes, last-modified date, and incoming references) into four buckets:\n   - Dead plans, archives, and committed PR screenshots: verify no unshipped work is missing from the issue tracker, then delete (git history is the archive).\n   - Restates code, types, schemas, or how a feature works: delete. Code and tests own feature behavior.\n   - Mechanically enforceable: convert into a type, linter, AST rule (ESLint / ast-grep / Biome), or CI test first, then delete the prose.\n   - Irreducible keep candidates: only (a) unlintable taste/design/copy rules, (b) non-obvious traps or \"why\" decisions (ADRs), and (c) external ops/infra boundaries outside the repo.\n\n2. Enforce first, then prune and stop future bloat:\n   - Ship the new lints/AST rules/tests first so rules stay enforced deterministically.\n   - Delete dead plans, archives, and superseded prose.\n   - Shrink the root instruction file into a thin router using concrete high-trigger pointers (name exact rules, helper names, and pitfalls; avoid vague generic labels, which waste tokens and lower accuracy). Ensure every surviving vocabulary/rule doc is actually linked.\n   - Remove any agent instructions that tell models to write living plan files in git or append per-PR feature summaries to docs. Add a CI check blocking new tracked plan/archive folders.\n\n3. Run a blinded context ablation on the remaining instructions:\n   - Pick 1 to 2 representative real tasks from this repo with automated checks and an objective rubric.\n   - Pre-register a prune rule before running (e.g., drop the larger text set unless its median beats the smaller set by at least 2 points).\n   - Export clean, zero-history snapshots (strip .git, branch names, and SHAs) that differ ONLY in the text under test:\n     - A: full current instructions/docs\n     - B: pruned/domain-only instructions\n     - C: minimal root instructions only\n   - Run 3 fresh isolated replicates per condition.\n   - Grade using automated repo probes (lints, types, policy checks) + a separate-family blinded judge that sees only neutrally labeled diffs/artifacts.\n   - Audit transcripts to verify which files were actually opened vs sitting unused in context.\n\n4. Deliver a before/after report (LOC, files, bytes, scorecard, unopened docs, token impact). Delete anything that fails the prune rule, and turn recurring failure modes into tests or lints, never new prose.",
+              "why": "Turns bloated agent instruction files into lints, types and tests, then runs a blinded test of which remaining text actually improves results.",
+              "links": [
+                {
+                  "label": "Vox's post",
+                  "url": "https://x.com/Voxyz_ai/status/2131373441362067825"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
