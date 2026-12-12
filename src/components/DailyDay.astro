@@ -357,7 +357,8 @@ const dayLink = (dir: "prev" | "next") => {
       "touchstart",
       e => {
         const y = e.touches[0].clientY
-        pull = first && e.touches.length === 1 && !feed.hasAttribute("data-loose") ? { y, page: scrollY, last: [y, e.timeStamp], prev: [y, e.timeStamp], on: false } : null
+        const inSheet = (e.target as Element).closest(".daily-item[data-sheet] .daily-prompt-sheet")
+        pull = first && e.touches.length === 1 && !inSheet && !feed.hasAttribute("data-loose") ? { y, page: scrollY, last: [y, e.timeStamp], prev: [y, e.timeStamp], on: false } : null
       },
       { passive: true }
     )
@@ -405,6 +406,20 @@ const dayLink = (dir: "prev" | "next") => {
     feed.addEventListener("scroll", onEdgeScroll, { passive: true })
     addEventListener("scroll", onEdgeScroll, { passive: true })
 
+    // The switch's sliding highlight (CSS above): it sits under the pressed
+    // button. Measured again whenever the switch changes size (the web font
+    // arriving, say), and on every switch.
+    const pill = () => {
+      const on = views.querySelector<HTMLElement>('[aria-pressed="true"]')
+      if (!on) return
+      views.style.setProperty("--pill-x", `${on.offsetLeft}px`)
+      views.style.setProperty("--pill-w", `${on.offsetWidth}px`)
+      views.dataset.pill = ""
+    }
+    pill()
+    new ResizeObserver(pill).observe(views)
+    requestAnimationFrame(() => requestAnimationFrame(() => (views.dataset.pillReady = "")))
+
     const setView = (view: string, onLoad = false) => {
       // Switching swaps every post's background at once (its poster colour in
       // Cards, none in List). The List's hover fade would animate that too, and
@@ -416,6 +431,7 @@ const dayLink = (dir: "prev" | "next") => {
       void root.offsetWidth
       delete root.dataset.switching
       views.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.viewSet === view)))
+      pill()
       // Prompts opened in List fold again, so Cards finds them as it left them
       root.querySelectorAll<HTMLElement>(".daily-item[data-open]").forEach(article => foldList(article, false))
       edges()
@@ -589,6 +605,8 @@ const dayLink = (dir: "prev" | "next") => {
       dragged = false
       if (root.dataset.view !== "cards" || e.pointerType !== "mouse" || e.button !== 0) return
       if (feed.hasAttribute("data-loose") || overflowingPromptBox(e.target)) return
+      // An open sheet is dragged on its own (swipeToClose, below)
+      if ((e.target as Element).closest(".daily-item[data-sheet] .daily-prompt-sheet")) return
       const at = [e.clientY, e.timeStamp]
       drag = { id: e.pointerId, y: e.clientY, scroll: feed.scrollTop, from: current(), last: at, prev: at }
     })
@@ -869,6 +887,7 @@ const dayLink = (dir: "prev" | "next") => {
       text.removeAttribute("data-prompt")
       sheet.querySelector(".daily-prompt-sheet-text")!.append(text)
       article.querySelector(".daily-prompt-more")!.setAttribute("aria-controls", sheet.id)
+      swipeToClose(sheet)
       article.append(sheet)
       return sheet
     }
@@ -887,6 +906,75 @@ const dayLink = (dir: "prev" | "next") => {
       const more = article.querySelector<HTMLElement>(".daily-prompt-more")!
       more.setAttribute("aria-expanded", "false")
       if (article.querySelector(".daily-prompt-sheet")!.contains(document.activeElement)) more.focus({ preventScroll: true })
+    }
+    // Drag the sheet down to close it, as on iOS: by its top strip, or with a
+    // finger by its text too once that's scrolled to the top (a mouse selects
+    // the text instead). The sheet follows the pointer; let go past a quarter
+    // of its height, or with a flick faster than 0.11px/ms, and it closes, else
+    // it springs back. The listeners are on the sheet, so they cost nothing
+    // while it's closed, and the feed's own scrolling stays passive.
+    function swipeToClose(sheet: HTMLElement) {
+      const text = sheet.querySelector<HTMLElement>(".daily-prompt-sheet-text")!
+      let swipe: { y: number; last: number[]; prev: number[]; on: boolean } | null = null
+      const start = (target: EventTarget | null, y: number, t: number, mouse: boolean) => {
+        const el = target as Element
+        swipe = null
+        if (el.closest("button")) return false
+        if (text.contains(el) && (mouse || text.scrollTop > 0)) return false
+        swipe = { y, last: [y, t], prev: [y, t], on: false }
+        return true
+      }
+      // True while the sheet has the gesture
+      const move = (y: number, t: number) => {
+        if (!swipe) return false
+        const dy = y - swipe.y
+        if (!swipe.on) {
+          if (dy === 0) return true
+          // Up is the text's own scroll
+          if (dy < 0) return (swipe = null), false
+          swipe.on = true
+          sheet.style.transition = "none"
+        }
+        sheet.style.transform = `translateY(${Math.max(0, dy)}px)`
+        swipe.prev = swipe.last
+        swipe.last = [y, t]
+        return true
+      }
+      const end = (y: number, t: number, cancelled: boolean) => {
+        const s = swipe
+        swipe = null
+        if (!s?.on) return
+        // Speed over the last move, in px per ms
+        const speed = (y - s.prev[0]) / Math.max(16, t - s.prev[1])
+        const close = !cancelled && (y - s.y > sheet.offsetHeight / 4 || speed > 0.11)
+        // The transition picks up from where the finger left it: on to closed,
+        // or back up
+        sheet.style.transition = ""
+        sheet.style.transform = ""
+        if (close) closeSheet(sheet.closest<HTMLElement>(".daily-item")!)
+      }
+      sheet.addEventListener("touchstart", e => {
+        if (e.touches.length === 1) start(e.target, e.touches[0].clientY, e.timeStamp, false)
+        else end(swipe?.last[0] ?? 0, e.timeStamp, true)
+      }, { passive: true })
+      sheet.addEventListener("touchmove", e => {
+        if (move(e.touches[0].clientY, e.timeStamp) && e.cancelable) e.preventDefault()
+      }, { passive: false })
+      sheet.addEventListener("touchend", e => end(e.changedTouches[0].clientY, e.timeStamp, false))
+      sheet.addEventListener("touchcancel", e => end(e.changedTouches[0]?.clientY ?? 0, e.timeStamp, true))
+      // A mouse, on computers: pointer events (a finger is handled above)
+      sheet.addEventListener("pointerdown", e => {
+        if (e.pointerType === "mouse" && e.button === 0 && start(e.target, e.clientY, e.timeStamp, true)) sheet.setPointerCapture(e.pointerId)
+      })
+      sheet.addEventListener("pointermove", e => {
+        if (e.pointerType === "mouse") move(e.clientY, e.timeStamp)
+      })
+      sheet.addEventListener("pointerup", e => {
+        if (e.pointerType === "mouse") end(e.clientY, e.timeStamp, false)
+      })
+      sheet.addEventListener("pointercancel", e => {
+        if (e.pointerType === "mouse") end(e.clientY, e.timeStamp, true)
+      })
     }
     // In List, "Show full prompt" opens the prompt in place instead, and turns
     // into "Show less"
@@ -1138,6 +1226,61 @@ const dayLink = (dir: "prev" | "next") => {
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
   }
 
+  /* Once the script has measured the buttons (data-pill), the highlight is one
+     pill behind them that slides to the pressed one, instead of each button
+     drawing its own and the highlight jumping. Until then, and without script,
+     the pressed button draws it as above. The slide is on only after the first
+     paint (data-pill-ready), so a saved Cards view doesn't slide in on load. */
+  .daily-views {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .daily-views[data-pill]::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 3px;
+    bottom: 3px;
+    left: 0;
+    width: var(--pill-w);
+    transform: translateX(var(--pill-x));
+    border-radius: 99px;
+    background: var(--color-background);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  }
+
+  .daily-views[data-pill-ready]::before {
+    transition:
+      transform 220ms var(--ease-out),
+      width 220ms var(--ease-out);
+  }
+
+  .daily .daily-views[data-pill] button[aria-pressed="true"] {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .daily-views button {
+    transition:
+      color 200ms ease,
+      transform 160ms var(--ease-out);
+  }
+
+  .daily-views button:active {
+    transform: scale(0.96);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .daily-views[data-pill-ready]::before {
+      transition: none;
+    }
+
+    .daily-views button:active {
+      transform: none;
+    }
+  }
+
   /* The page's name, then the day and its date on one line */
   .daily-head {
     display: grid;
@@ -1362,26 +1505,77 @@ const dayLink = (dir: "prev" | "next") => {
     inset: -12px -8px;
   }
 
-  /* The icons are drawn once here, in the text colour, rather than repeated in every prompt's HTML */
+  /* The icons are drawn once here, in the text colour, rather than repeated in
+     every prompt's HTML. The idle icon (copy, or share) is ::before and the tick
+     is ::after, so on data-copied one shrinks and blurs out while the other
+     comes in, the way the theme toggle swaps its icons. */
   .daily-copy-icon {
+    position: relative;
     width: 1em;
     height: 1em;
     flex: none;
     align-self: center;
-    background: currentColor;
     --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E");
-    -webkit-mask: var(--icon) center / contain no-repeat;
-    mask: var(--icon) center / contain no-repeat;
   }
 
   .daily[data-share] .daily-post-copy .daily-copy-icon {
     --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3'/%3E%3Cpath d='M8 7l4-4 4 4'/%3E%3Cpath d='M8 10H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2'/%3E%3C/svg%3E");
   }
 
-  .daily-copy[data-copied] .daily-copy-icon,
-  .daily-post-copy[data-copied] .daily-copy-icon,
-  .daily[data-share] .daily-post-copy[data-copied] .daily-copy-icon {
+  .daily-copy-icon::before,
+  .daily-copy-icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out),
+      filter 200ms var(--ease-out);
+  }
+
+  .daily-copy-icon::after,
+  :is(.daily-copy, .daily-post-copy)[data-copied] .daily-copy-icon::before {
+    opacity: 0;
+    transform: scale(0.5);
+    filter: blur(2px);
+  }
+
+  .daily-copy-icon::after {
     --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  }
+
+  :is(.daily-copy, .daily-post-copy)[data-copied] .daily-copy-icon::after {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  /* A press answers at once: the icon dips under the finger. The sheet's
+     full-width Copy prompt dips less, as a big button should. */
+  .daily[data-js] :is(.daily-copy, .daily-post-copy) {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .daily[data-js] :is(.daily-copy, .daily-post-copy):active {
+    transform: scale(0.9);
+  }
+
+  .daily[data-js] .daily-prompt-sheet .daily-copy:active {
+    transform: scale(0.97);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .daily-copy-icon::before,
+    .daily-copy-icon::after {
+      transition: none;
+    }
+
+    .daily[data-js] :is(.daily-copy, .daily-post-copy):active {
+      transform: none;
+    }
   }
 
   /* A post's Copy: the copy icon alone, after its links. It copies the whole
@@ -2253,15 +2447,17 @@ const dayLink = (dir: "prev" | "next") => {
     background: inherit;
     transform: translateY(100%);
     visibility: hidden;
+    /* It goes away quicker than it came: a close shouldn't keep you waiting */
     transition:
-      transform 0.32s var(--ease-out),
-      visibility 0s 0.32s;
+      transform 200ms var(--ease-out),
+      visibility 0s 200ms;
   }
 
+  /* Opens on the curve iOS uses for its sheets: quick to start, long to settle */
   .daily[data-view="cards"] .daily-item[data-sheet] .daily-prompt-sheet {
     transform: none;
     visibility: visible;
-    transition: transform 0.32s var(--ease-out);
+    transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -2270,7 +2466,13 @@ const dayLink = (dir: "prev" | "next") => {
     }
   }
 
+  /* The top strip is the sheet's handle: drag it down to close the sheet
+     (script below). touch-action: none keeps a finger on it from scrolling
+     the feed instead. The grabber above "Prompt" says it can be dragged. */
   .daily-prompt-sheet-head {
+    position: relative;
+    touch-action: none;
+    cursor: grab;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -2281,6 +2483,19 @@ const dayLink = (dir: "prev" | "next") => {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     opacity: 0.9;
+  }
+
+  .daily-prompt-sheet-head::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.35;
   }
 
   .daily-prompt-close {
@@ -2420,6 +2635,15 @@ const dayLink = (dir: "prev" | "next") => {
       background: var(--ink);
       color: var(--tone);
       box-shadow: none;
+    }
+
+    .daily[data-view="cards"] .daily-views[data-pill]::before {
+      background: var(--ink);
+      box-shadow: none;
+    }
+
+    .daily[data-view="cards"] .daily-views[data-pill] button[aria-pressed="true"] {
+      background: transparent;
     }
 
     /* Pulled up under the nav to the top of the screen (--feed-above less the

@@ -1093,24 +1093,80 @@ pre[class*="language-"] > code[class*="language-"] {
   color: var(--code-tag);
 }
 
-/* Icons drawn once via CSS mask rather than repeated in every block's HTML */
+/* Icons drawn once via CSS mask rather than repeated in every block's HTML.
+   The copy icon is ::before and the tick ::after; on data-copied one shrinks
+   and blurs out while the other comes in. */
 .code-copy-icon {
+  position: relative;
   width: 0.9rem;
   height: 0.9rem;
   flex: none;
-  background: currentColor;
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E");
+}
+
+.code-copy-icon::before,
+.code-copy-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
   -webkit-mask: var(--icon) center / contain no-repeat;
   mask: var(--icon) center / contain no-repeat;
 }
 
-.code-copy[data-copied] .code-copy-icon {
+.code-copy-icon::after {
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+/* "Copy" and "Copied" share one grid cell, so the button is always as wide as
+   "Copied" and nothing moves when the word changes; they crossfade instead. */
+.code-copy-label {
+  display: inline-grid;
+  justify-items: start;
+}
+
+.code-copy-label > * {
+  grid-area: 1 / 1;
+}
+
+.code-copy-icon::before,
+.code-copy-icon::after,
+.code-copy-label > * {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    filter 200ms var(--ease-out);
+}
+
+.code-copy-icon::after,
+.code-copy[data-copied] .code-copy-icon::before {
+  opacity: 0;
+  transform: scale(0.5);
+  filter: blur(2px);
+}
+
+.code-copy-label > :last-child,
+.code-copy[data-copied] .code-copy-label > :first-child {
+  opacity: 0;
+  filter: blur(2px);
+}
+
+.code-copy[data-copied] .code-copy-icon::after,
+.code-copy[data-copied] .code-copy-label > :last-child {
+  opacity: 1;
+  transform: none;
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .code-copy:active {
     transform: none;
+  }
+
+  .code-copy-icon::before,
+  .code-copy-icon::after,
+  .code-copy-label > * {
+    transition: none;
   }
 }
 
@@ -1308,6 +1364,18 @@ footer span {
   margin-bottom: 0.75rem;
 }
 
+/* A tapped link in a post dims while pressed, as iOS dims a tapped text
+   link, and eases back. The site turns off the browser's grey tap flash, so
+   without this a tap on a link shows nothing until the next page loads. */
+.blog-content a {
+  transition: opacity 150ms ease;
+}
+
+.blog-content a:active {
+  opacity: 0.6;
+  transition: none;
+}
+
 .blog-content p {
   margin: var(--spacing-0) var(--spacing-0) var(--spacing-4) var(--spacing-0);
 }
@@ -1355,11 +1423,67 @@ footer span {
   padding-left: 0;
 }
 
+/* Each row answers a tap like the blog list's: the link's ::after stretches
+   over the row (so the reaction opens the post too), the row tints under a
+   mouse and dips under a finger. The 12px padding and negative margins keep
+   the rows where they were: 24px apart, the first and last in place. */
 .liked-post-item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--spacing-4);
-  margin-bottom: var(--spacing-6);
+  margin: 0 calc(-1 * var(--spacing-3));
+  padding: var(--spacing-3);
+  border-radius: 10px;
+  transition:
+    background-color 0.15s ease,
+    transform 160ms var(--ease-out);
+}
+
+.liked-post-item:first-child {
+  margin-top: calc(-1 * var(--spacing-3));
+}
+
+/* The list's own bottom margin would stack on the last row's padding */
+.liked-post ol {
+  margin-bottom: 0;
+}
+
+.liked-post-item:last-child {
+  margin-bottom: var(--spacing-3);
+}
+
+.liked-post-item-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.liked-post-item-link:focus-visible {
+  outline: none;
+}
+
+.liked-post-item:has(.liked-post-item-link:focus-visible) {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+/* Mouse only: on touch screens :hover sticks after a tap */
+@media (hover: hover) {
+  .liked-post-item:has(.liked-post-item-link:hover) {
+    background-color: var(--color-background-secondary);
+  }
+}
+
+.liked-post-item:has(.liked-post-item-link:active) {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liked-post-item:has(.liked-post-item-link:active) {
+    transform: none;
+  }
 }
 
 .liked-post-item > div {

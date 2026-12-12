@@ -78,7 +78,7 @@ const features = [
             <span class="skyslip-terminal-title">Terminal</span>
             <button type="button" class="code-copy" data-command={skyslip.install} aria-label="Copy command" title="Copy command">
               <span class="code-copy-icon" aria-hidden="true" />
-              <span class="code-copy-label">Copy</span>
+              <span class="code-copy-label"><span>Copy</span><span>Copied</span></span>
             </button>
           </div>
           <p class="skyslip-terminal-body">
@@ -126,7 +126,6 @@ const features = [
     const install = document.querySelector<HTMLDetailsElement>(".skyslip-install")
     const button = install?.querySelector<HTMLButtonElement>(".code-copy")
     const code = install?.querySelector<HTMLElement>("code")
-    const label = button?.querySelector(".code-copy-label")
     const status = install?.querySelector<HTMLElement>("[data-install-copy-status]")
     let timer = 0
 
@@ -146,7 +145,6 @@ const features = [
       const text = copied ? "Copied" : "Copy command"
       button.setAttribute("aria-label", text)
       button.title = text
-      if (label) label.textContent = copied ? "Copied" : "Copy"
       if (status) status.textContent = copied ? "Copied" : ""
     }
 

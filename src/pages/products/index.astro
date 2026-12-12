@@ -89,6 +89,29 @@ const [latestDay] = await getDays()
     border-radius: 14px;
   }
 
+  /* The screenshot and the name are links too: they dip under a finger like
+     the buttons below them, so a tap shows it landed. */
+  .product-shot,
+  .product h2 a {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .product h2 a {
+    display: inline-block;
+  }
+
+  .product-shot:active,
+  .product h2 a:active {
+    transform: scale(0.98);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product-shot:active,
+    .product h2 a:active {
+      transform: none;
+    }
+  }
+
   .product-info {
     display: grid;
     gap: var(--spacing-3);
