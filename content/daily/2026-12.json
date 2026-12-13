@@ -2354,17 +2354,6 @@
                   "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
                 }
               ]
-            },
-            {
-              "headline": "T3 Code 0.1.16, Theo's open-source app for coding agents, shipped 1,306 changes from 143 contributors.",
-              "hook": "Scheduled tasks can run a script first and skip waking the agent if there's nothing to do; Codex compaction pauses fell from 7–8s to about 20ms.",
-              "body": "Also adds thread groups, pop-out windows, a subagents panel, custom frontends and GPT-6.3 Astra as the default Codex model. 1.7k likes, 362 bookmarks.",
-              "links": [
-                {
-                  "label": "Theo's post",
-                  "url": "https://x.com/theo/status/2131866365023965508"
-                }
-              ]
             }
           ]
         },
