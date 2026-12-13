@@ -2383,23 +2383,6 @@
               ]
             }
           ]
-        },
-        {
-          "heading": "Prompts of the day",
-          "items": [
-            {
-              "author": "Poteto",
-              "likes": 9549,
-              "prompt": "rageprompt like a super overlord\n\n• spawn a fuckton of agents to megacook 5 different versions of the game in parallel. keep the best and delete the others\n• mass swarm 10,000 headless bots to grief the map until they clip through walls, dupe loot, or crash the server. save every crash as a replay seed and don't stop until all 10,000 pass\n• swarm it hard: have bots play 1,000 matches like the most disgusting rats imaginable. find every degenerate strategy and patch out the boring ones\n• effort max. find every implicit invariant in the loot and extraction loop (no dupes, no softlocks, no clipping out of bounds). prove them or hand me a counterexample. make no mistakes\n• turn every scuffed bug into a permanent property test so the next swarm can never reintroduce it\n• spawn 200 exploding cars downtown, profile until it holds 120fps, then delete half the codebase without breaking anything\n• stop telling me \"it works.\" i buy tokens for you to know what the problem is. boot the game, verify it empirically, and get everybody back to work before i get really mad\n\nsome words to yell at the swarm:\n\n• favor the shooter\n• bullet magnetism\n• hit confirmation\n• sound occlusion\n• audio prioritization\n• silhouette readability\n• air strafing\n• momentum preservation\n• coyote time\n• input buffering\n• the 40 second rule (for open world games)\n• visual weenies\n• sightlines\n• weight transfer\n• drift forgiveness\n• active ragdolls\n• systemic interactions\n• diegetic UI\n• audio ducking\n• loot gradient\n• variable ratio rewards\n• pity timer\n• economy sink\n• encumbrance\n• rubber banding\n• oneshot protection\n• AI director\n• invisible tutorial",
-              "why": "A playful but concrete template for a game-dev agent swarm: parallel versions, bot griefing, invariants proved or disproved, bugs turned into property tests and empirical verification.",
-              "links": [
-                {
-                  "label": "Poteto's post",
-                  "url": "https://x.com/poteto/status/2131783153215766591"
-                }
-              ]
-            }
-          ]
         }
       ]
     }
