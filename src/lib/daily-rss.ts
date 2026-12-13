@@ -13,7 +13,6 @@ const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
   day: "numeric",
   month: "short",
-  year: "numeric",
 })
 
 export type DailyFeedDay = {
@@ -35,6 +34,7 @@ export function dailyPubDate(date: string): Date {
   return new Date(`${date}T${DAILY_PUBLISH_TIME_IST}`)
 }
 
+/** Day and month, no year: "12 Dec". */
 export function formatDailyDate(date: string): string {
   return DATE_FORMAT.format(new Date(`${date}T12:00:00Z`))
 }
@@ -70,10 +70,13 @@ export function renderInlineHtml(
     .join("")
 }
 
+/** "SkySlip: {lead headline} — 12 Dec". The headline's closing full stop is
+ *  dropped so the date doesn't follow a "." */
 export function dailyItemTitle(day: Day, items: Entry[]): string {
   const lead = items.find(item => item.kind === "story") ?? items[0]
-  const label = `Daily AI — ${formatDailyDate(day.date)}`
-  return lead ? `${label}: ${plainText(lead.title)}` : label
+  const date = formatDailyDate(day.date)
+  const headline = lead ? plainText(lead.title).trim().replace(/\.$/, "") : ""
+  return headline ? `SkySlip: ${headline} — ${date}` : `SkySlip — ${date}`
 }
 
 export function dailyItemDescription(items: Entry[]): string {
@@ -98,6 +101,7 @@ export function dailyItemDescription(items: Entry[]): string {
   return prune(summary, 280)
 }
 
+// The site spaces these links apart with CSS; readers drop CSS, so the feed keeps dots.
 function renderExtrasHtml(extras: Entry["extras"]): string {
   return extras
     .map(
@@ -110,16 +114,29 @@ function renderExtrasHtml(extras: Entry["extras"]): string {
 function renderEntryHtml(item: Entry): string {
   const source = `<small><a href="${escapeHtml(item.url)}">@${escapeHtml(item.handle)}</a>${renderExtrasHtml(item.extras)}</small>`
   if (item.kind === "prompt") {
-    const gist = item.gist ? `<p>${renderInlineHtml(item.gist)}</p>` : ""
-    const prompt = `<blockquote><p>“${renderInlineHtml(item.title, true)}”</p></blockquote>`
-    return `<li>${gist}${prompt}<p>${source}</p></li>`
+    // As in the List: the summary reads like a story's headline, then who posted
+    // it, then the prompt on its own, one <p> per paragraph and no quote marks.
+    const gist = item.gist
+      ? `<p><a href="${escapeHtml(item.url)}"><strong>${renderInlineHtml(item.gist)}</strong></a><br />${source}</p>`
+      : `<p>${source}</p>`
+    const paragraphs = item.title
+      .replace(/\r\n?/g, "\n")
+      .split(/\n\s*\n/)
+      .map(paragraph => `<p>${renderInlineHtml(paragraph.trim(), true)}</p>`)
+      .join("")
+    return `<li>${gist}<blockquote>${paragraphs}</blockquote></li>`
   }
   const headline = `<a href="${escapeHtml(item.url)}"><strong>${renderInlineHtml(item.title)}</strong></a>`
   const gist = item.gist ? ` ${renderInlineHtml(item.gist)}` : ""
   return `<li><p>${headline}${gist}<br />${source}</p></li>`
 }
 
-/** Self-contained semantic HTML for a day's <content:encoded> payload. */
+/**
+ * Self-contained semantic HTML for a day's <content:encoded> payload. Readers drop
+ * our CSS and size headings themselves, so section names are <h4>: most readers
+ * draw that at body size in bold, a label like the site's, where <h2> came out
+ * bigger than the stories under it.
+ */
 export function renderDailyContentHtml(day: Day, items: Entry[]): string {
   return day.sections
     .map(section => {
@@ -127,7 +144,7 @@ export function renderDailyContentHtml(day: Day, items: Entry[]): string {
         item => item.heading === section.heading,
       )
       if (sectionItems.length === 0) return ""
-      return `<h2>${escapeHtml(section.heading)}</h2><ul>${sectionItems.map(renderEntryHtml).join("")}</ul>`
+      return `<h4>${escapeHtml(section.heading)}</h4><ul>${sectionItems.map(renderEntryHtml).join("")}</ul>`
     })
     .filter(Boolean)
     .join("")
