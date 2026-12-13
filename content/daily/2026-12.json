@@ -2334,6 +2334,17 @@
                   "url": "https://x.com/EXM7777/status/2131811068968304832"
                 }
               ]
+            },
+            {
+              "headline": "GPT-6.3 Astra reconstructs typed text from a phone video of hands without seeing the keyboard",
+              "hook": "From a clip hiding keyboard and screen, GPT-6.3 Astra pairs keystroke audio, finger motion, and Python over 11.5 minutes to decode the typed text.",
+              "body": "In a screen recording inside Codex running GPT-6.3 Astra Persistent, Umair Shaikh gives the model a front-facing video where only his face, torso, and typing hands are visible. Using video understanding, keyboard click timing, and Python scripts over 11m 32s, the model reconstructs \"Judicial reflect agile orientation race study make, my password is something1234\" word-for-word while intentionally redacting the password—a concrete demonstration of audio-visual side-channel risk from casual video. (4,061 likes and 1,898 bookmarks on X.)",
+              "links": [
+                {
+                  "label": "Umair Shaikh's post",
+                  "url": "https://x.com/1Umairshaikh/status/2131804016153878874"
+                }
+              ]
             }
           ]
         },
@@ -2352,17 +2363,6 @@
                 {
                   "label": "The changelog",
                   "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
-                }
-              ]
-            },
-            {
-              "headline": "T3 Code 0.1.16, Theo's open-source app for coding agents, shipped 1,306 changes from 143 contributors.",
-              "hook": "Scheduled tasks can run a script first and skip waking the agent if there's nothing to do; Codex compaction pauses fell from 7–8s to about 20ms.",
-              "body": "Also adds thread groups, pop-out windows, a subagents panel, custom frontends and GPT-6.3 Astra as the default Codex model. 1.7k likes, 362 bookmarks.",
-              "links": [
-                {
-                  "label": "Theo's post",
-                  "url": "https://x.com/theo/status/2131866365023965508"
                 }
               ]
             }
@@ -2390,23 +2390,6 @@
                 {
                   "label": "Nicolas Bustamante's post",
                   "url": "https://x.com/nicbstme/status/2131856039742144753"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "heading": "Prompts of the day",
-          "items": [
-            {
-              "author": "Poteto",
-              "likes": 9549,
-              "prompt": "rageprompt like a super overlord\n\n• spawn a fuckton of agents to megacook 5 different versions of the game in parallel. keep the best and delete the others\n• mass swarm 10,000 headless bots to grief the map until they clip through walls, dupe loot, or crash the server. save every crash as a replay seed and don't stop until all 10,000 pass\n• swarm it hard: have bots play 1,000 matches like the most disgusting rats imaginable. find every degenerate strategy and patch out the boring ones\n• effort max. find every implicit invariant in the loot and extraction loop (no dupes, no softlocks, no clipping out of bounds). prove them or hand me a counterexample. make no mistakes\n• turn every scuffed bug into a permanent property test so the next swarm can never reintroduce it\n• spawn 200 exploding cars downtown, profile until it holds 120fps, then delete half the codebase without breaking anything\n• stop telling me \"it works.\" i buy tokens for you to know what the problem is. boot the game, verify it empirically, and get everybody back to work before i get really mad\n\nsome words to yell at the swarm:\n\n• favor the shooter\n• bullet magnetism\n• hit confirmation\n• sound occlusion\n• audio prioritization\n• silhouette readability\n• air strafing\n• momentum preservation\n• coyote time\n• input buffering\n• the 40 second rule (for open world games)\n• visual weenies\n• sightlines\n• weight transfer\n• drift forgiveness\n• active ragdolls\n• systemic interactions\n• diegetic UI\n• audio ducking\n• loot gradient\n• variable ratio rewards\n• pity timer\n• economy sink\n• encumbrance\n• rubber banding\n• oneshot protection\n• AI director\n• invisible tutorial",
-              "why": "A playful but concrete template for a game-dev agent swarm: parallel versions, bot griefing, invariants proved or disproved, bugs turned into property tests and empirical verification.",
-              "links": [
-                {
-                  "label": "Poteto's post",
-                  "url": "https://x.com/poteto/status/2131783153215766591"
                 }
               ]
             }
