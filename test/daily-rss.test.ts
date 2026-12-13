@@ -85,8 +85,8 @@ test("dailyPubDate maps YYYY-MM-DD deterministically to 8:45 AM IST (03:15 UTC)"
 })
 
 test("formatDailyDate formats dates in UTC", () => {
-  assert.equal(formatDailyDate("2026-12-09"), "9 Dec 2026")
-  assert.equal(formatDailyDate("2026-11-19"), "19 Nov 2026")
+  assert.equal(formatDailyDate("2026-12-09"), "9 Dec")
+  assert.equal(formatDailyDate("2026-11-19"), "19 Nov")
 })
 
 test("renderInlineHtml converts inline backticks to <code> and escapes HTML", () => {
@@ -102,10 +102,9 @@ test("renderInlineHtml converts inline backticks to <code> and escapes HTML", ()
 })
 
 test("dailyItemTitle and dailyItemDescription strip backticks and never leak internal body notes", () => {
-  const title = dailyItemTitle(sampleDay, sampleEntries)
   assert.equal(
-    title,
-    "Daily AI — 9 Dec 2026: Tool /audit & check > thresholds ]]> safely.",
+    dailyItemTitle(sampleDay, sampleEntries),
+    "SkySlip: Tool /audit & check > thresholds ]]> safely — 9 Dec",
   )
 
   const desc = dailyItemDescription(sampleEntries)
@@ -118,8 +117,8 @@ test("dailyItemTitle and dailyItemDescription strip backticks and never leak int
 
 test("renderDailyContentHtml produces self-contained semantic HTML without external CSS or body notes", () => {
   const html = renderDailyContentHtml(sampleDay, sampleEntries)
-  assert.match(html, /<h2>Top story<\/h2><ul><li>/)
-  assert.match(html, /<h2>Prompts of the day<\/h2><ul><li>/)
+  assert.match(html, /<h4>Top story<\/h4><ul><li>/)
+  assert.match(html, /<h4>Prompts of the day<\/h4><ul><li>/)
   assert.ok(html.includes("<code>/audit</code>"))
   assert.ok(html.includes("<code>harness-audit</code>"))
   assert.ok(
@@ -132,7 +131,7 @@ test("renderDailyContentHtml produces self-contained semantic HTML without exter
   )
   assert.ok(
     html.includes(
-      "<blockquote><p>“Line one with <code>cmd</code><br /><br />Line two &lt;tag&gt; &amp; ]]&gt; end”</p></blockquote>",
+      "<blockquote><p>Line one with <code>cmd</code></p><p>Line two &lt;tag&gt; &amp; ]]&gt; end</p></blockquote>",
     ),
   )
   assert.ok(!html.includes("Internal notes"))
@@ -183,7 +182,7 @@ test("dailyItemTitle and dailyItemDescription handle missing hook and non-Top-st
 
   assert.equal(
     dailyItemTitle(noHookDay, noHookEntries),
-    "Daily AI — 23 Nov 2026: Lead builder story.",
+    "SkySlip: Lead builder story — 23 Nov",
   )
   assert.equal(
     dailyItemDescription(noHookEntries),
