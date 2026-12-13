@@ -2251,6 +2251,168 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "PostHog disclosed that an attacker chained a bug in its MCP server, a SQL injection in a deprecated endpoint and a privilege escalation to steal 329 AI provider keys.",
+              "hook": "The keys sat in plain text in LLM traces, chats and SQL queries. PostHog now redacts secrets on ingest and blocks internal traffic by default.",
+              "body": "Attack ran 6–8 December; PostHog says it read the public source to find the bugs. Keys by provider: Google 250, OpenAI 26, Anthropic 25, Groq 13, OpenRouter 12, xAI 3. Names and emails of 321 customers were viewed; no evidence analytics or session data was downloaded. It was spotted by an AI-driven log investigation tool that PostHog is now running continuously. Gourav Goyal's summary post: 909 likes, 664 bookmarks.",
+              "links": [
+                {
+                  "label": "Gourav Goyal's post",
+                  "url": "https://x.com/GorvGoyl/status/2131575453400158704"
+                },
+                {
+                  "label": "PostHog's write-up",
+                  "url": "https://posthog.com/blog/posthog-attack-dec-2026"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Baku is an open-source, agent-first headless Blender with snapshots and exact rollback, from kmdr of the OpenCode team.",
+              "hook": "Agents drive a warm Blender daemon over a CLI or MCP in Psychoscript, a confined JavaScript take on the bpy API, with no add-ons and no arbitrary Python.",
+              "body": "Installs with one curl command on Linux x86_64 and Apple Silicon macOS. The launch video was made with Baku. 1.7k likes, 1.8k bookmarks.",
+              "links": [
+                {
+                  "label": "kmdr's post",
+                  "url": "https://x.com/kmdrfx/status/2131825649447043423"
+                },
+                {
+                  "label": "Baku",
+                  "url": "https://anoma.ly/baku/"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/anomalyco/baku"
+                }
+              ]
+            },
+            {
+              "headline": "Steve Ruiz says everyone he knows is building an \"InVision for agents\", where agents push up designs and humans review and annotate them.",
+              "hook": "His shortcut: tldraw office, a self-hostable shared whiteboard with multiplayer, canvas and MCP built in, lets you one-shot that review loop for free.",
+              "body": "Useful pattern for teams reviewing agent-made designs or builds. 161 likes, 123 bookmarks.",
+              "links": [
+                {
+                  "label": "Steve Ruiz's post",
+                  "url": "https://x.com/steveruizok/status/2131730041344033212"
+                },
+                {
+                  "label": "tldraw office",
+                  "url": "https://office.tldraw.com/"
+                }
+              ]
+            },
+            {
+              "headline": "Vercel will require two-factor authentication on every account by 27 January, and can no longer accept a passkey as the only second factor.",
+              "hook": "Vercel's CTO says people lose passkeys all the time, for example when they aren't synced to a new phone, so accounts now need a backup factor too.",
+              "body": "Malte Ubl's post. A practical lesson for anyone designing 2FA recovery. 123 likes, 35 bookmarks.",
+              "links": [
+                {
+                  "label": "Malte Ubl's post",
+                  "url": "https://x.com/cramforce/status/2131805230123864538"
+                }
+              ]
+            },
+            {
+              "headline": "Machina argues that when agents keep breaking a rule, you should have them write a script instead of adding another line to AGENTS.md.",
+              "hook": "Repeatable tasks, direct API calls and anything where cost or scale matter run cleaner as deterministic code, which saves the model for judgement.",
+              "body": "Short practitioner tip. 81 likes, 68 bookmarks.",
+              "links": [
+                {
+                  "label": "Machina's post",
+                  "url": "https://x.com/EXM7777/status/2131811068968304832"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "GitHub Copilot added decision models in public preview, for fast yes-no, multiple-choice and scoring calls without a full chat turn.",
+              "hook": "One `decisions.ask` call answers up to 32 questions over shared context with a probability per answer; from scripts, use `copilot -p --decision`.",
+              "body": "Available on all Copilot plans for programmatic and headless use only, not in interactive model pickers. Models listed include gpt-6-luna-decisions and microsoft-decision-1-1. Aimed at routing, escalation checks and output scoring. 59 likes, 26 bookmarks.",
+              "links": [
+                {
+                  "label": "GitHub Changelog's post",
+                  "url": "https://x.com/GHchangelog/status/2131849099510988917"
+                },
+                {
+                  "label": "The changelog",
+                  "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+                }
+              ]
+            },
+            {
+              "headline": "T3 Code 0.1.16, Theo's open-source app for coding agents, shipped 1,306 changes from 143 contributors.",
+              "hook": "Scheduled tasks can run a script first and skip waking the agent if there's nothing to do; Codex compaction pauses fell from 7–8s to about 20ms.",
+              "body": "Also adds thread groups, pop-out windows, a subagents panel, custom frontends and GPT-6.3 Astra as the default Codex model. 1.7k likes, 362 bookmarks.",
+              "links": [
+                {
+                  "label": "Theo's post",
+                  "url": "https://x.com/theo/status/2131866365023965508"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Varick's Thomas LJ published a 30-point checklist an agent must pass before it may write to ERP, ticketing or contract systems.",
+              "hook": "It covers its own identity, maths in code not the LLM, idempotent schema-checked writes, shadow mode, daily dollar caps in code and a kill switch.",
+              "body": "Also: humans make SOX approvals themselves in the system, row-level security on the user's behalf, auditor-replayable traces, pinned model and prompt versions, and business rules in versioned tables rather than prompts. Written by a consultancy that sells this work. 57 likes, 140 bookmarks.",
+              "links": [
+                {
+                  "label": "Thomas LJ's post",
+                  "url": "https://x.com/thmslj/status/2131907047390409112"
+                }
+              ]
+            },
+            {
+              "headline": "Nicolas Bustamante says many software founders privately believe frontier models will absorb their product, and suggests treating models and agents as the customer.",
+              "hook": "His advice: build what agents can't internalise, such as infrastructure, compute, proprietary data or training environments.",
+              "body": "Based on private conversations with founders; opinion, not data. 774 likes, 790 bookmarks.",
+              "links": [
+                {
+                  "label": "Nicolas Bustamante's post",
+                  "url": "https://x.com/nicbstme/status/2131856039742144753"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Poteto",
+              "likes": 9549,
+              "prompt": "rageprompt like a super overlord\n\n• spawn a fuckton of agents to megacook 5 different versions of the game in parallel. keep the best and delete the others\n• mass swarm 10,000 headless bots to grief the map until they clip through walls, dupe loot, or crash the server. save every crash as a replay seed and don't stop until all 10,000 pass\n• swarm it hard: have bots play 1,000 matches like the most disgusting rats imaginable. find every degenerate strategy and patch out the boring ones\n• effort max. find every implicit invariant in the loot and extraction loop (no dupes, no softlocks, no clipping out of bounds). prove them or hand me a counterexample. make no mistakes\n• turn every scuffed bug into a permanent property test so the next swarm can never reintroduce it\n• spawn 200 exploding cars downtown, profile until it holds 120fps, then delete half the codebase without breaking anything\n• stop telling me \"it works.\" i buy tokens for you to know what the problem is. boot the game, verify it empirically, and get everybody back to work before i get really mad\n\nsome words to yell at the swarm:\n\n• favor the shooter\n• bullet magnetism\n• hit confirmation\n• sound occlusion\n• audio prioritization\n• silhouette readability\n• air strafing\n• momentum preservation\n• coyote time\n• input buffering\n• the 40 second rule (for open world games)\n• visual weenies\n• sightlines\n• weight transfer\n• drift forgiveness\n• active ragdolls\n• systemic interactions\n• diegetic UI\n• audio ducking\n• loot gradient\n• variable ratio rewards\n• pity timer\n• economy sink\n• encumbrance\n• rubber banding\n• oneshot protection\n• AI director\n• invisible tutorial",
+              "why": "A playful but concrete template for a game-dev agent swarm: parallel versions, bot griefing, invariants proved or disproved, bugs turned into property tests and empirical verification.",
+              "links": [
+                {
+                  "label": "Poteto's post",
+                  "url": "https://x.com/poteto/status/2131783153215766591"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
