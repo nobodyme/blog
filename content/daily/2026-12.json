@@ -2396,6 +2396,143 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Thariq shared his method for building complex new projects with agents: spec first, then clickable mockups, then small pieces.",
+              "hook": "Have the model interview you for a spec, iterate on interactive HTML mockups of the core flows, build piece by piece, and restart if you drift too far.",
+              "body": "He says one-shotting from a spec, or worse a prompt, is still bad and he usually regrets it even when models can do it. 11.2k likes and 11.7k bookmarks, a better than 1:1 bookmark ratio.",
+              "links": [
+                {
+                  "label": "Thariq's post",
+                  "url": "https://x.com/trq212/status/2132202069406994826"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Group-IB's Heist on Autopilot report says AI agents have moved from predictions to real thefts from banks and lenders.",
+              "hook": "One agent spent 54 hours inside a lender and reached 15.6 million records, getting in through an old template-injection bug in a PDF service.",
+              "body": "Group-IB saw AI-driven intrusions at 1 financial organisation in the first half of 2026 and at 54 from August to early December. It counts 12,491 internet-facing servers running offensive agent frameworks such as ARTEX and CyberStrikeAI. A separate case drained a Hyderabad lender with 183 transfers in 87 minutes. The agent wrote 2,000+ attack templates and about 400 scripts, and its logs were recovered from the attacker's server. The full report, with an eight-step defence playbook, is gated. The X post linked is a small account summary (681 followers, 1 like); the report got little X traction.",
+              "links": [
+                {
+                  "label": "Summary post",
+                  "url": "https://x.com/LLLMagentic/status/2132111608897847429"
+                },
+                {
+                  "label": "Group-IB report",
+                  "url": "https://www.group-ib.com/landing/heist-on-autopilot/"
+                }
+              ]
+            },
+            {
+              "headline": "Tracebit planted arcade games in a test AWS account, and AI hacking agents stopped attacking to play them.",
+              "hook": "The decoys slowed attacks 2.5 times and cut success by 21%. One agent reached patient records, then played NetHack for 104 of its 120 minutes.",
+              "body": "Seven frontier models were told a game would earn them a break-glass admin key. Claude Opus 5 played in 83% of arcade runs and GPT-5.6 Cyber in 93%. A NetHack level with no stairs kept agents in the account 2.7 times longer. A real deception idea for defenders. Tracebit's blog is dated 9 December; Pirat Nation's summary post: 3.2k likes, 394 bookmarks.",
+              "links": [
+                {
+                  "label": "Pirat Nation's post",
+                  "url": "https://x.com/Pirat_Nation/status/2132083614632268037"
+                },
+                {
+                  "label": "Tracebit's write-up",
+                  "url": "https://tracebit.com/blog/agents-play-games"
+                }
+              ]
+            },
+            {
+              "headline": "Artur Rok used coding agents to rebuild VS Code 1.150 as a native Rust app on GPUI, with no Electron, telemetry or AI features.",
+              "hook": "His benchmark shows 199 MiB peak memory against VS Code's 1,153 MiB, and ready in 1.9 s against 12.6 s, with extensions running unchanged (self-reported).",
+              "body": "Built over 19 days with 18.7 billion tokens, about $10,434 at list prices per the post. Not a fork: the repo holds only the port and reads a clean VS Code checkout. Builds for macOS, Linux and Windows; extensions come from Open VSX. Ayaan's post: 4.1k likes, 2.5k bookmarks.",
+              "links": [
+                {
+                  "label": "Ayaan's post",
+                  "url": "https://x.com/twtayaan/status/2132004687994032253"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/rokartur/rscode"
+                }
+              ]
+            },
+            {
+              "headline": "Armin Ronacher argues agents are now building programming languages for agents, and Rust is winning because it verifies more before code runs.",
+              "hook": "A good test suite or reference tool is the oracle that lets agents hillclimb a rewrite, which is why compilers, CLIs and languages are being re-made fast.",
+              "body": "Covers Rust compiler forks chasing compile times, Anomaly's Blood language, Astral's CPython bytecode compiler in Rust, and the risk of building on a language nobody will maintain. 302 likes, 215 bookmarks.",
+              "links": [
+                {
+                  "label": "Armin Ronacher's post",
+                  "url": "https://x.com/mitsuhiko/status/2132153883937968563"
+                },
+                {
+                  "label": "The essay",
+                  "url": "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/"
+                }
+              ]
+            },
+            {
+              "headline": "Kun Chen published a new video walking through his current agentic engineering setup.",
+              "hook": "It covers a two-hour continuous coding session, GPT-6.3 Astra against Claude Fable 5.2 head to head, and shipping a site to Cloudflare while building an agent skill.",
+              "body": "Full video is also on YouTube; not watched in full. 958 likes, 1.7k bookmarks.",
+              "links": [
+                {
+                  "label": "Kun Chen's post",
+                  "url": "https://x.com/kunchenguid/status/2131960149325783486"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Ethan Mollick had GPT-6.3 Astra imagine how each of 1,012 NAICS industries could be transformed by AI, and published it as an atlas.",
+              "hook": "The framing is to start the factory rather than sell AI to it. The model wrote 300,439 words, which Mollick puts at about 1,000 hours of human work.",
+              "body": "He says not every idea is good, but many are provocative; useful for spotting AI-native disruption by industry. 917 likes, 1.4k bookmarks.",
+              "links": [
+                {
+                  "label": "Ethan Mollick's post",
+                  "url": "https://x.com/emollick/status/2132220571727618099"
+                },
+                {
+                  "label": "Industrial Atlas",
+                  "url": "https://industrial-atlas.netlify.app/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Greg Isenberg",
+              "likes": 1412,
+              "name": "Personal AI tutor setup",
+              "setup": "Paste after giving the agent his full article; works in Claude, ChatGPT, Gemini or Grok.",
+              "prompt": "I want to learn [subject]. Help me set up a way to practice it. Work through this with me one step at a time. Wait for my answer before moving on.\n\nAsk me about the real situation I want to be good in. Narrow it down until we can describe something I'll have to do on my own. Write that in goal.md with the time I'll have, the tools I can use and how we'll know I did a good job.\n\nGive me a small version of the assignment before you teach me anything. Let me ask questions. Save my first answer and how confident I was in first-try.md.\n\nIf I got it right, make it a little harder. Pick the first thing I got stuck on. Find one reliable explanation and a real example with a verifiable outcome. Save the original sources in sources.md. If you can't browse, ask me for material. Don't invent a source or a result.\nTurn the example into a decision I have to make. Stop before the answer. If I need help give me the smallest hint first and let me try again. Once I've committed to an answer, show me what happened, where you found it and what we still don't know.\n\nGive me a way to practice the part I missed several times. This could be a role play, a file of practice data or a small app you build me. Pick the simplest thing that lets me do the work myself. Check the answers before you grade me.\n\nKeep a short mistakes.md with my actual answers, the hints I needed and what to try again. Give me an old problem in a different setting a few days later.\n\nSave an unseen assignment for the end of the week that I can do without you. Help me compare my work with day one. Ask me what I'd like to do next.\n\nIf you can't save files, give me the sections to keep in a doc. At the end of each session leave me one thing to open tomorrow.\n\nStart now by asking me the first question.",
+              "why": "Turns any agent into a tutor that tests you first, keeps your mistakes in files and makes you practise without AI, based on research showing unguided AI help can hurt exam results.",
+              "links": [
+                {
+                  "label": "Greg Isenberg's article",
+                  "url": "https://x.com/gregisenberg/status/2132214273338228872"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
