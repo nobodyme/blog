@@ -131,5 +131,12 @@
     "link": "https://www.cerebras.ai/blog/how-we-built-our-knowledge-base",
     "reaction": "to-the-moon",
     "tags": ["RAG", "search", "generative-ai", "infrastructure"]
+  },
+  {
+    "date": "2026-12-14T10:00:00.000Z",
+    "title": "Agent prompting vocabulary: 12 terms Lauren Tan says to learn · poteto.fyi",
+    "link": "https://poteto.fyi/en/glossary/",
+    "reaction": "love",
+    "tags": ["prompts", "glossary", "agents", "ux"]
   }
 ]
