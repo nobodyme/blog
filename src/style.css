@@ -211,8 +211,10 @@ a {
   text-decoration: none;
 }
 
+/* :focus-visible, not :focus: a clicked link keeps focus (Chrome), so after
+   opening it in a new tab and coming back it would still be underlined */
 a:hover,
-a:focus {
+a:focus-visible {
   text-decoration: underline;
 }
 
@@ -1476,6 +1478,12 @@ footer span {
   }
 }
 
+/* A clicked row keeps focus (Chrome), so on coming back from the tab it
+   opened it keeps the hover tint, marking where you left off */
+.liked-post-item:has(.liked-post-item-link:focus) {
+  background-color: var(--color-background-secondary);
+}
+
 .liked-post-item:has(.liked-post-item-link:active) {
   transform: scale(0.98);
 }
@@ -1500,7 +1508,8 @@ footer span {
   min-width: 0;
 }
 
-.liked-post-item-link:hover {
+.liked-post-item-link:hover,
+.liked-post-item-link:focus {
   text-decoration: none;
 }
 
