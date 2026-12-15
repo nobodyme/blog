@@ -2533,6 +2533,202 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Grok Build published a guide to redesigning the software development lifecycle so teams can trust agent-written code at scale.",
+              "hook": "Treat the codebase as agent memory, let agents verify their own work, and push recurring fixes into code and static checks rather than rules or review comments.",
+              "body": "Sections cover shaping the codebase agents inherit (a suppressed lint rule spreads 'like a virus' as agents copy it), giving agents hands and eyes to observe their own work, formally verifying complex flows, an 'inverted pyramid' of constraints (codebase, then static analysis, then rules and skills, then review comments), and declaring bankruptcy on stale agent rules using ablation. 2.0k likes, 2.4k bookmarks.",
+              "links": [
+                {
+                  "label": "Grok Build's post",
+                  "url": "https://x.com/build/status/2132587857533690062"
+                },
+                {
+                  "label": "The guide",
+                  "url": "https://grok.com/news/reinvent-the-sdlc-around-superintelligence"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Anthropic explained how Claude spent two weeks trying to break Claude Docs on a staging cluster before launch.",
+              "hook": "The launch handled 4.6 million docs in six days with 60 server errors across 2 billion requests and no rollback, for about $125,000 of inference.",
+              "body": "Claude drove over a million synthetic docs a day and broke core components on purpose, then fixed what fell over. The team avoided garbage-collected runtimes so telemetry stayed legible to Claude. About 50 pods at launch; the author thinks it could be done for half the cost now. The write-up is dated 17 November 2026 and was resurfaced by Claude Devs. 1.4k likes, 1.0k bookmarks.",
+              "links": [
+                {
+                  "label": "Claude Devs' post",
+                  "url": "https://x.com/ClaudeDevs/status/2132616929240309832"
+                },
+                {
+                  "label": "The write-up",
+                  "url": "https://claude.dev/blog/chaos-loop-claude-docs-launch/"
+                }
+              ]
+            },
+            {
+              "headline": "Meta open-sourced tools that let AI agents prove a piece of C code is safe for every input, not just the inputs a test covers.",
+              "hook": "Released: a Lean embedding of Hoare logic, the ProofCert verifier for C and a code-proof agent skill, already used on open-source CVE patches.",
+              "body": "Three proof methods (Cert, Flight and Breeze) plus the muta-assist semantics-testing tool. ProofCert currently covers sequential C only; concurrency and other languages are in progress. 502 likes, 344 bookmarks.",
+              "links": [
+                {
+                  "label": "AI at Meta's post",
+                  "url": "https://x.com/AIatMeta/status/2132592826097807736"
+                },
+                {
+                  "label": "The research blog",
+                  "url": "https://research.meta.ai/blog/code-proof-for-everybody"
+                }
+              ]
+            },
+            {
+              "headline": "Emil Kowalski collected his favourite short prompts for building better interfaces with agents on one page.",
+              "hook": "Each one-line prompt targets a real UI problem, such as layout shift, implicit state machines or unverified fixes, and links to the post it came from.",
+              "body": "The post says 17 prompts; the page lists 16. 2.2k likes, 3.4k bookmarks.",
+              "links": [
+                {
+                  "label": "Emil Kowalski's post",
+                  "url": "https://x.com/emilkowalski/status/2132451577638044081"
+                },
+                {
+                  "label": "The prompt page",
+                  "url": "https://aiforui.dev/prompts"
+                }
+              ]
+            },
+            {
+              "headline": "Inspicado is a free library of real app screens, onboarding flows and creator ads for studying how successful apps are built.",
+              "hook": "It holds 465,000 screens, 118,000 flows and 24,000 ads from apps such as ChatGPT and Duolingo, with revenue and download estimates alongside.",
+              "body": "The post says your AI can study the library for free; the homepage doesn't explain how agents access it (unverified). Small account (about 1.2k followers), but 5.8k likes and 13.7k bookmarks.",
+              "links": [
+                {
+                  "label": "Yeloyen's post",
+                  "url": "https://x.com/yeloyen/status/2132173626564862304"
+                },
+                {
+                  "label": "Inspicado",
+                  "url": "https://inspicado.com"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "DeepSeek released DeepSeek-V4.1-Flash-1214, an open-weight update aimed at agentic work, live on its web app, mobile app and API.",
+              "hook": "Parallel tool calls cut end-to-end task time with no API changes. DeepSeek says it rivals far larger open models but still trails the top closed ones.",
+              "body": "Released, with weights on Hugging Face and ModelScope. DeepSeek also highlights long-horizon computer use and internal benchmarks for kernel and training-infrastructure work. 43.8k likes, 6.5k bookmarks.",
+              "links": [
+                {
+                  "label": "DeepSeek's post",
+                  "url": "https://x.com/deepseek_ai/status/2132452693746864478"
+                },
+                {
+                  "label": "Open weights",
+                  "url": "https://x.com/deepseek_ai/status/2132452707676094917"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "OpenAI launched Skydive, a real-time computer-use agent in the ChatGPT desktop app for macOS that you drive by voice or text.",
+              "hook": "OpenAI says it is over 10 times faster than ChatGPT's earlier computer use, and you can jump in and redirect it mid-task.",
+              "body": "Rolling out to Pro users outside the EEA, UK and Switzerland and Business Premium users everywhere; also in the Codex desktop app per OpenAI Developers. It can draw annotations on screen. Windows later. 74.4k likes, 28.4k bookmarks.",
+              "links": [
+                {
+                  "label": "OpenAI's post",
+                  "url": "https://x.com/OpenAI/status/2132557293476823050"
+                },
+                {
+                  "label": "The announcement",
+                  "url": "https://openai.com/index/meet-skydive/"
+                }
+              ]
+            },
+            {
+              "headline": "Grok Bot can now build and deploy apps, with hosting, a database and user sign-in built in.",
+              "hook": "Guillermo Rauch says the hosting runs on Vercel, so a single request can become a live app with its own database and sign-in.",
+              "body": "7.2k likes, 2.9k bookmarks on the launch post.",
+              "links": [
+                {
+                  "label": "Grok Bot's post",
+                  "url": "https://x.com/bot/status/2132582066567123369"
+                },
+                {
+                  "label": "Guillermo Rauch's post",
+                  "url": "https://x.com/rauchg/status/2132615010811851148"
+                }
+              ]
+            },
+            {
+              "headline": "Claude can now build Home Screen widgets on iOS and Android from a plain description, in beta.",
+              "hook": "Describe a widget, such as notes for your next meeting, and Claude builds it; widgets can pull from a connected app and stay up to date.",
+              "body": "63.4k likes, 32.9k bookmarks.",
+              "links": [
+                {
+                  "label": "Claude's post",
+                  "url": "https://x.com/claudeai/status/2132534213522149429"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Mar de Haym laid out 15 steps for taking an AI agent from an employee's laptop to governed enterprise production.",
+              "hook": "Run each task in a throwaway sandbox, keep credentials outside it, route every model call through one gateway, and gate prompt changes on golden sets.",
+              "body": "Also: allowlisted egress, state in Postgres, headless triggers, named-owner approval gates, spend and iteration circuit breakers with a kill switch, Langfuse and OpenTelemetry tracing to business outcomes, and turning rejections into permanent tests. 209 likes, 410 bookmarks.",
+              "links": [
+                {
+                  "label": "Mar de Haym's post",
+                  "url": "https://x.com/mardehaym/status/2132389630641414201"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Tobi Lutke",
+              "credit": "Shared by David Senra; Theo reported it worked for him",
+              "likes": 4597,
+              "prompt": "Hey my really cracked engineering friend had a look at what we're doing here and told me there was like a 10x improvement in runtime speed and I just can't find it. Can you help?",
+              "setup": "When an agent thinks a codebase is already well optimised.",
+              "why": "Claiming a 10x speed-up exists pushes the agent to search harder. Lutke says it came back about six times faster on a codebase he thought had no room left.",
+              "links": [
+                {
+                  "label": "David Senra's post",
+                  "url": "https://x.com/davidsenra/status/2132138745126363163"
+                },
+                {
+                  "label": "Theo's post",
+                  "url": "https://x.com/theo/status/2132371505384468944"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
