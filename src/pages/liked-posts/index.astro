@@ -47,3 +47,17 @@ const explodingHead = (n: number) =>
     </ol>
   </div>
 </Layout>
+
+<script>
+  // A post you opened keeps focus, so coming back its row still has the hover
+  // tint. Once the mouse moves onto another row, let go of that focus so only
+  // one row is ever tinted. Keyboard focus stays put.
+  {
+    const list = document.querySelector(".liked-post ol")
+    list?.addEventListener("pointerover", (e) => {
+      const opened = document.activeElement
+      if (!(opened instanceof HTMLElement) || !opened.matches(".liked-post-item-link:not(:focus-visible)")) return
+      if (!opened.parentElement!.contains(e.target as Node)) opened.blur()
+    })
+  }
+</script>

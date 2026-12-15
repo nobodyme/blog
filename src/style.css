@@ -1479,7 +1479,8 @@ footer span {
 }
 
 /* A clicked row keeps focus (Chrome), so on coming back from the tab it
-   opened it keeps the hover tint, marking where you left off */
+   opened it keeps the hover tint, marking where you left off. The page's
+   script drops that focus once the mouse moves onto another row. */
 .liked-post-item:has(.liked-post-item-link:focus) {
   background-color: var(--color-background-secondary);
 }
