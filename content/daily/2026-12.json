@@ -2729,6 +2729,189 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Addy Osmani published a ten-step method for building whole apps with Claude Code, using a Christmas snowboarding game as the worked example.",
+              "hook": "The core idea: build the app so Claude can play it, with seeded randomness, a steppable clock and an autopilot, so it ran 36 test runs in 10 seconds.",
+              "body": "Other tips: ask for the whole build in one paragraph that describes the feeling you want; let a coordinator project hand work to parallel threads; codify how to boot the app in a verify skill; set a /goal that a second model checks, and never let Claude edit the test; make taste decisions in live artifacts; give review subagents almost no context and ask them to break the app; use TLA+ for ordering bugs (it found a pause-and-restart bug that wiped a finished score); keep the reasons behind decisions in CLAUDE.md so they survive compaction. Companion explainer on evals and hill climbing posted the same day. 3.8k likes, 8.0k bookmarks.",
+              "links": [
+                {
+                  "label": "Addy Osmani's post",
+                  "url": "https://x.com/addyosmani/status/2132737146096353512"
+                },
+                {
+                  "label": "Evals explainer",
+                  "url": "https://x.com/addyosmani/status/2132929517748642068"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Anthropic reported that about 43,000 of its internal agents now run at any one time, against roughly 5,300 employees.",
+              "hook": "Work that would take a person a week or more rose from 4% to about 70% of agent output, and larger agent teams mainly finish tasks faster, not better.",
+              "body": "From the Anthropic Institute. Agent work hours are up about 500-fold since late 2025; the median researcher works with up to 10 agents at once; 99% of public internal messages are written to or by an agent. In an antibody-design test, a team of 100 agents matched a team of 10 in about half the time. 4.1k likes, 2.7k bookmarks.",
+              "links": [
+                {
+                  "label": "Anthropic's post",
+                  "url": "https://x.com/AnthropicAI/status/2132907661876142081"
+                },
+                {
+                  "label": "The report",
+                  "url": "https://www.anthropic.com/institute/scaling-agents"
+                }
+              ]
+            },
+            {
+              "headline": "Nicolas Bustamante had OpenAI's Skydive drive Claude Code to clone Apple Notes in 50 minutes with no human supervision.",
+              "hook": "Skydive explored the app, wrote a detailed spec, had Claude Code build it, then tested and iterated until the copy was hard to tell apart (self-reported).",
+              "body": "Skydive is OpenAI's computer-use agent for macOS. Related: Walid Boulanouar's Freefall, an open-source voice-and-screen agent that works with any model (11.5k likes, 14.0k bookmarks, posted on 15 December). Nicolas's post: 6.5k likes, 3.4k bookmarks.",
+              "links": [
+                {
+                  "label": "Nicolas Bustamante's post",
+                  "url": "https://x.com/nicbstme/status/2132679570008760400"
+                },
+                {
+                  "label": "Freefall on GitHub",
+                  "url": "https://github.com/walidboulanouar/freefall"
+                }
+              ]
+            },
+            {
+              "headline": "Kun Chen open-sourced REAV, an agent skill that reverse-engineers a video and writes a recipe for making a similar one.",
+              "hook": "From one prompt it broke down Apple's iPhone 18 Pro launch film, then made a similar video using Blender plus image and voice models.",
+              "body": "Built live in a coding session; he says GPT-6.3 Astra struggled and he switched to Fable to finish it. Inspired by the earlier REA project. 1.1k likes, 1.6k bookmarks.",
+              "links": [
+                {
+                  "label": "Kun Chen's post",
+                  "url": "https://x.com/kunchenguid/status/2132881795163336759"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/kunchenguid/reav"
+                }
+              ]
+            },
+            {
+              "headline": "The Go project now expects contributors to fully understand and self-review any AI-assisted change before asking maintainers to review it.",
+              "hook": "Changes to Go doubled in three months and casual ones now land just 30% of the time, so AI can't be a co-author and summaries should ideally be hand-written.",
+              "body": "Contributors must be able to explain every changed line, match Go's style, and say why a bug matters; maintainers may close non-compliant changes without review. A useful template for any team's AI contribution policy. 1.8k likes, 567 bookmarks.",
+              "links": [
+                {
+                  "label": "The Go team's post",
+                  "url": "https://x.com/golang/status/2132850840289382586"
+                },
+                {
+                  "label": "The policy",
+                  "url": "https://go.dev/blog/llm-era"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Google released Gemini Decision 2, its model for fast yes-or-no, choice and scoring calls, which can now score video, audio and PDFs directly.",
+              "hook": "It cuts end-to-end latency by about 120–170 ms and costs $0.10 per million input tokens, with no charge for output.",
+              "body": "Live in Google AI Studio, the Gemini API and Google Cloud. Scores 79 on the AA Decision Index, 13 points above Decision 1. 417 likes, 149 bookmarks.",
+              "links": [
+                {
+                  "label": "Philipp Schmid's post",
+                  "url": "https://x.com/_philschmid/status/2132956254595322110"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Claude Code now lets you talk through changes in a spoken conversation, in beta on desktop and web.",
+              "hook": "Press the sound-wave button and describe what to build; Claude answers out loud and passes the request to your session. Pro, Max, Ultra and Team plans.",
+              "body": "9.0k likes, 1.8k bookmarks.",
+              "links": [
+                {
+                  "label": "Claude Devs' post",
+                  "url": "https://x.com/ClaudeDevs/status/2132951643415367772"
+                }
+              ]
+            },
+            {
+              "headline": "Sakana AI open-sourced Sakana Code, its in-house coding agent, alongside Fugu Max v2, a model that routes work across other models.",
+              "hook": "Engine and CLI are Apache 2.0. Fugu Max v2 costs $1/$4.50 per million input/output tokens and tops Terminal-Bench 4.0 at 72.2% (self-reported).",
+              "body": "macOS app plus a CLI for macOS and Linux; the default mode limits writes to the project and sandboxes commands. Low engagement on X so far: 153 likes, 30 bookmarks.",
+              "links": [
+                {
+                  "label": "Sakana AI's post",
+                  "url": "https://x.com/SakanaAILabs/status/2132852932701991311"
+                },
+                {
+                  "label": "Launch post",
+                  "url": "https://sakana.ai/sakana-code-release/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "ChartMogul data shared by Pieter Levels shows growth collapsing at small SaaS companies while the largest keep accelerating.",
+              "hook": "Median yearly ARR growth under $300k fell from 21.6% to 2.0% since December 2023; only companies above $15M ARR now grow faster than before.",
+              "body": "Every band under $8M ARR lost over 40% of its growth. Levels blames AI labs eating the bottom of the market; that is his reading, not something the data shows on its own. 304 likes, 208 bookmarks.",
+              "links": [
+                {
+                  "label": "Pieter Levels' post",
+                  "url": "https://x.com/levelsio/status/2132911055483621612"
+                }
+              ]
+            },
+            {
+              "headline": "Mar de Haym argues companies should build one governed enterprise AI brain instead of letting staff run personal Obsidian vaults.",
+              "hook": "The blueprint: read-only links to systems of record, policy-as-code in your VPC, one model gateway with spend caps, sandboxed runs and regression-tested prompts.",
+              "body": "Names LiteLLM or in-account Bedrock as the gateway and Langfuse plus ClickHouse for traces; every fixed edge case becomes a permanent test. 262 likes, 562 bookmarks.",
+              "links": [
+                {
+                  "label": "Mar de Haym's post",
+                  "url": "https://x.com/mardehaym/status/2132751274638704923"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Poteto",
+              "likes": 1290,
+              "prompt": "list the 10 most common ways people design [X] and ignore all of them. Build 5 rough throwaway prototypes as far from those defaults and from each other as possible, behind one switcher, so I can mine the weird ones and refine what works.",
+              "setup": "Replace [X] with what you are designing, such as an architecture, a character or a UI layout.",
+              "why": "It pushes agents away from default designs and gives you deliberately odd prototypes to mine for ideas, like a speedpainter's random strokes.",
+              "links": [
+                {
+                  "label": "Poteto's post",
+                  "url": "https://x.com/poteto/status/2132991639727849748"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
