@@ -10,7 +10,7 @@ description: How to brainstorm or compare designs for the blog in an artifact. U
 - When we brainstorm a design, make an artifact that shows the before and after, then build it based on my suggestions.
 - Use an artifact, never artboards (the artifacts server's Design canvas), even if its guide suggests them.
 - Mockups look like the real site. Don't leave change markers (dashed outlines, highlights, strike-throughs) on all the time; put them behind a "Highlight changes" toggle that is off by default.
-- Before sending the artifact, open it in the built-in browser at phone width and full width, and check every before/after frame renders.
+- Before sending the artifact, check that every before/after frame renders. Run `node .agents/skills/design-artifact/check-artifact.mjs file://<page>/index.html <out-dir>` from the repo root. It loads the page in headless Chrome at full width (1440) and pane width (720) and prints one line per size: sideways overflow, script errors. Look at its full-screen screenshot, and at the others only if their line isn't "ok". It never opens the built-in browser. Open the browser pane only to try hover or other live states, and close every tab you opened before sending; never leave a localhost or `file://` tab open.
 
 ## Variations: compare anything with anything
 
