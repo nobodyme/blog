@@ -2912,6 +2912,195 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Gergely Orosz argues that teams with fast, reliable end-to-end test suites are pulling ahead now that agents write much of the code.",
+              "hook": "Ramp runs 3,500 end-to-end tests in at most five minutes with about 0.1% flakiness, while unit tests are weaker because agents write them to pass.",
+              "body": "Gergely also reads a Shopify chart shared by Jean-Michel Lemieux (PR velocity against incidents per 10k PRs) as about 7x more PRs with incidents halved; that figure is his reading of the chart. Ramp figures are from The Pragmatic Engineer. 1.8k likes on the main post; 1.1k likes and 970 bookmarks on the Ramp post; 7.4k likes on the Shopify chart.",
+              "links": [
+                {
+                  "label": "Gergely Orosz's post",
+                  "url": "https://x.com/GergelyOrosz/status/2133166460100911285"
+                },
+                {
+                  "label": "The Ramp example",
+                  "url": "https://x.com/GergelyOrosz/status/2133178984410013991"
+                },
+                {
+                  "label": "Shopify's chart",
+                  "url": "https://x.com/jmwind/status/2133007274528379291"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Jane Street open-sourced Socratic Tutor, an agent skill that teaches a topic by questioning you instead of lecturing.",
+              "hook": "It runs a short diagnostic, tracks each subskill on a 0–5 map, asks one question at a time and finishes with a final assessment.",
+              "body": "When you answer wrongly it asks a narrower question rather than giving the answer. Deedy Das says he uses it four hours a week. 3.3k likes, 5.7k bookmarks.",
+              "links": [
+                {
+                  "label": "Deedy Das's post",
+                  "url": "https://x.com/deedydas/status/2133234052027342865"
+                },
+                {
+                  "label": "The skill",
+                  "url": "https://github.com/janestreet/agent_skills/blob/master/socratic-tutor/SKILL.md"
+                }
+              ]
+            },
+            {
+              "headline": "Cloudy Research released Caramel-2, a free, open-source text-to-speech model that sounds strikingly human and runs offline.",
+              "hook": "It has 1.1 billion parameters and two English voices, runs on Apple-silicon Macs, and comes with a setup prompt a coding agent can follow.",
+              "body": "The author says it also works on other systems. Voice profiles for both speakers fit in one 1.8 MB file. 8.6k likes, 8.1k bookmarks.",
+              "links": [
+                {
+                  "label": "The launch post",
+                  "url": "https://x.com/naklecha/status/2133038098212684116"
+                },
+                {
+                  "label": "Caramel-2 page",
+                  "url": "https://cloudy.so/caramel"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/naklecha/caramel-2"
+                }
+              ]
+            },
+            {
+              "headline": "AnyWater is a free, open-source ocean-water setup matched across Unreal Engine 5, Blender and Three.js.",
+              "hook": "Surface and underwater detail are matched as closely as possible in all three renderers, with a downloadable orca scene to open and study.",
+              "body": "Small account. 568 likes, 743 bookmarks.",
+              "links": [
+                {
+                  "label": "The release post",
+                  "url": "https://x.com/apekshik/status/2133280457735467406"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/apekshik/anywater"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Google released Gemini Live Duplex 1, a full-duplex voice model that can see, listen and talk at the same time, alongside Gemini Live 1.",
+              "hook": "Both are available to build with today in Google AI Studio and the Live API, and Gemini Live 1 scores 88% on Tau-Bench 3.0 Voice for production voice agents.",
+              "body": "Duplex 1 is served over WebRTC and WebSocket with async tool calling and Search grounding; the models rank first and third on the Artificial Analysis speech-to-speech index. LiveKit, Pipecat, Vercel and others integrate the Live API. 2.6k likes. Google also announced Gemini Titanium, a cybersecurity model for approved partners only (21.2k likes).",
+              "links": [
+                {
+                  "label": "Sundar Pichai's post",
+                  "url": "https://x.com/sundarpichai/status/2133291624889458987"
+                },
+                {
+                  "label": "Google's announcement",
+                  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Claude for Outlook is now generally available on all paid plans, alongside upgrades to Claude in Word and PowerPoint.",
+              "hook": "Word now lists every tracked change in one place for contract redlining, and PowerPoint follows company templates and builds several slides at once.",
+              "body": "In Outlook, Claude can save feedback on your writing style for future drafts and supports recurring meetings. 7.9k likes.",
+              "links": [
+                {
+                  "label": "Claude's post",
+                  "url": "https://x.com/claudeai/status/2133249367868092649"
+                },
+                {
+                  "label": "Anthropic's write-up",
+                  "url": "https://claude.com/resources/articles/claude-for-microsoft-365-enterprise"
+                }
+              ]
+            },
+            {
+              "headline": "Anthropic released its Rust SDK in public beta and made OpenTelemetry tracing generally available on the Claude Platform.",
+              "hook": "Install with `cargo add anthropic`, and send traces from the Messages API, Managed Agents and Claude Code to the monitoring tools you already use.",
+              "body": "In a related talk, Anthropic engineers who barely knew Rust describe migrating the Messages API from Python to Rust by giving Claude a goal, logs and telemetry to check its work. 4.2k likes on the SDK post, 1.4k on tracing, 2.0k on the talk.",
+              "links": [
+                {
+                  "label": "Claude Devs' post",
+                  "url": "https://x.com/ClaudeDevs/status/2133275978743087178"
+                },
+                {
+                  "label": "Tracing announcement",
+                  "url": "https://x.com/ClaudeDevs/status/2133260745257234890"
+                },
+                {
+                  "label": "Rust migration talk",
+                  "url": "https://x.com/ClaudeDevs/status/2133294172589232285"
+                }
+              ]
+            },
+            {
+              "headline": "LangChain released raven-1, a model built to evaluate long agent trajectories in production.",
+              "hook": "It gets 90% of Opus 5.5's evaluation accuracy at about 450 times lower cost, so every run can be checked, and points to the evidence behind each verdict.",
+              "body": "Priced at $0.00075 per request plus $0.0025 per million input tokens; available on LangSmith and OpenRouter. 557 likes, 595 bookmarks.",
+              "links": [
+                {
+                  "label": "LangChain's post",
+                  "url": "https://x.com/LangChain/status/2133256911893983259"
+                },
+                {
+                  "label": "The announcement",
+                  "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Mark Ajzenstadt argues that production agents stay reliable because of the plain software around the model, not better models.",
+              "hook": "In his team's PR-review pipeline only one of five steps calls an LLM, and he lists ten layers, from VPC sandboxes to golden regression suites.",
+              "body": "The layers: VPC sandboxes with locked-down outbound traffic, credentials outside the runtime, an LLM gateway with spend caps, unit-tested permission gates, code and knowledge graph context, verification gates, comments that must cite the diff verbatim, Postgres checkpoints, hard ceilings with named approvers, and golden regression suites with full traces. 127 likes, 251 bookmarks.",
+              "links": [
+                {
+                  "label": "Mark Ajzenstadt's post",
+                  "url": "https://x.com/mardehaym/status/2133250302224760898"
+                }
+              ]
+            },
+            {
+              "headline": "Wes Bos open-sourced Freshbos, a self-hosted FreshBooks replacement, after FreshBooks raised prices instead of adding AI features.",
+              "hook": "It imports your FreshBooks history and runs on your own Cloudflare account, where the free tier covers most small businesses (in beta).",
+              "body": "He says he asked FreshBooks a year ago for AI expense categorisation and better bank syncing. Built on Cloudflare Workers, a SQLite-backed Durable Object and R2; the README includes an install prompt for coding agents. 1.2k likes.",
+              "links": [
+                {
+                  "label": "Wes Bos's post",
+                  "url": "https://x.com/wesbos/status/2133297815136682402"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/wesbos/freshbos"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
