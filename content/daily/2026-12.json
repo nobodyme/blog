@@ -1567,6 +1567,21 @@
                   "url": "https://x.com/sundarpichai/status/2130354457565421885"
                 }
               ]
+            },
+            {
+              "headline": "Meta released Muse Ember 1.1, an update to its smallest, most efficient model for agents, coding, and multimodal tasks.",
+              "hook": "Roughly half the cost per task of Muse Ember 1.0, priced at $0.07/$0.35 per 1M input/output tokens on the Meta Model API with no long-prompt premium.",
+              "body": "Available on Muse Code and the Meta Model API as `muse-ember-1.1` (free through Dec 15, then 30% below Muse Ember 1.0). Designed to work as a fast subagent alongside a larger planner like Muse Wonder. 3.3k likes, 515 bookmarks.",
+              "links": [
+                {
+                  "label": "AI at Meta's post",
+                  "url": "https://x.com/AIatMeta/status/2130332900449001661"
+                },
+                {
+                  "label": "Meta research blog",
+                  "url": "https://go.meta.me/ember"
+                }
+              ]
             }
           ]
         },
@@ -3012,6 +3027,36 @@
                   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
                 }
               ]
+            },
+            {
+              "headline": "Meta introduced Muse Video 2 and Muse Image 2, creative media models built to work together across full video and image workflows.",
+              "hook": "Muse Video 2 adds multi-shot generation, video extension, and natural-language video editing with native audio; Muse Image 2 improves editing and identity preservation.",
+              "body": "Rolling out in the Meta Model API, Muse, and across Meta's apps. 2.4k likes, 505 bookmarks.",
+              "links": [
+                {
+                  "label": "AI at Meta's post",
+                  "url": "https://x.com/AIatMeta/status/2133323393197887676"
+                },
+                {
+                  "label": "Meta research blog",
+                  "url": "https://research.meta.ai/blog/muse-video2-and-image2"
+                }
+              ]
+            },
+            {
+              "headline": "Meta opened Muse Realtime Voice to developers via the Meta Model API.",
+              "hook": "Pairs a speech-to-speech voice model with an agentic text backend that delegates tool calls to a Muse model or your own agent while keeping the call live.",
+              "body": "The speech-to-speech system powering voice in Muse, now available over the Meta Model API. 684 likes, 168 bookmarks.",
+              "links": [
+                {
+                  "label": "AI at Meta's post",
+                  "url": "https://x.com/AIatMeta/status/2133626130967965841"
+                },
+                {
+                  "label": "Meta research blog",
+                  "url": "https://research.meta.ai/blog/muse-realtime-voice"
+                }
+              ]
             }
           ]
         },
@@ -3206,6 +3251,21 @@
                 {
                   "label": "Artificial Analysis breakdown",
                   "url": "https://x.com/ArtificialAnlys/status/2133972228161327373"
+                }
+              ]
+            },
+            {
+              "headline": "Meta released Muse Glimmer 1.5, a 30B Apache 2.0 open-weights model built for local coding and agentic workflows.",
+              "hook": "Fully retrained on the Glimmer 1.0 architecture to run on a supported Mac or PC with a single consumer GPU, shipping alongside the open-source `muse-inference` package.",
+              "body": "Meta says it reasons more efficiently with fewer tool calls and runs faster on local hardware than its predecessor. 12.6k likes, 5.7k bookmarks, ~1M views.",
+              "links": [
+                {
+                  "label": "AI at Meta's post",
+                  "url": "https://x.com/AIatMeta/status/2134035004175028414"
+                },
+                {
+                  "label": "Meta research blog",
+                  "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
                 }
               ]
             }
