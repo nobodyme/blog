@@ -3101,6 +3101,201 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Anthropic open-sourced Rattle, a Rust-like programming language designed to formally verify AI-written code down to x86 bytes.",
+              "hook": "Research preview on GitHub targeting under 100ms incremental edit-to-binary builds and a verified O3 backend competitive with LLVM O3.",
+              "body": "Deedy Das highlighted the release (4.7k likes, 2.8k bookmarks) and creator Sujay Jayakar confirmed it on X (1.5k likes, 631 bookmarks). The repo notes it is an unmaintained, unaudited research preview not for production deployment.",
+              "links": [
+                {
+                  "label": "Deedy Das's post",
+                  "url": "https://x.com/deedydas/status/2133975876870234409"
+                },
+                {
+                  "label": "Sujay Jayakar's post",
+                  "url": "https://x.com/sujayakar314/status/2133978343532011879"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/anthropics/rattle"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Anthropic updated FlashProve, its open-source prototype for cryptographically verifying that a provider ran the promised model.",
+              "hook": "The new release is up to 30x more efficient, can prove safeguards were applied, and keeps model architecture private.",
+              "body": "Built with researchers at EPFL, StarkWare, and MIT. 4.0k likes, 1.7k bookmarks on Anthropic's announcement.",
+              "links": [
+                {
+                  "label": "Anthropic's post",
+                  "url": "https://x.com/AnthropicAI/status/2133985631860846733"
+                },
+                {
+                  "label": "Anthropic write-up",
+                  "url": "https://www.anthropic.com/research/progress-on-flashprove"
+                }
+              ]
+            },
+            {
+              "headline": "OpenAI models wrote a Kimi-K3 MLA kernel from scratch for Etched's custom chip architecture.",
+              "hook": "Without prior exposure to the chip in training data, the models optimised the kernel to 97% of its estimated performance ceiling in 28 hours.",
+              "body": "Early hardware-bringup result showing AI agents accelerating low-level kernel engineering for new silicon. 3.4k likes, 983 bookmarks.",
+              "links": [
+                {
+                  "label": "OpenAI's post",
+                  "url": "https://x.com/OpenAI/status/2134053666172940345"
+                }
+              ]
+            },
+            {
+              "headline": "Chris Tate added WebAssembly support to `zerolang` v0.13.0 so agents can emit raw `.wasm` bytes with no compiler.",
+              "hook": "Includes dual-decoder validation and bounded-loop checks, demonstrated with a 6.3 KB ocean wave simulation running at 60 to 120 fps.",
+              "body": "Merged from Chris Tate's web demo (286 likes, 172 bookmarks) and `zerolang` v0.13.0 release post (136 likes, 50 bookmarks). Runs on a built-in interpreter with fuel, memory, and call-depth limits.",
+              "links": [
+                {
+                  "label": "Chris Tate's demo post",
+                  "url": "https://x.com/ctatedev/status/2133992026064498890"
+                },
+                {
+                  "label": "Release post",
+                  "url": "https://x.com/ctatedev/status/2134071810840776782"
+                },
+                {
+                  "label": "GitHub release",
+                  "url": "https://github.com/vercel-labs/zerolang/releases/tag/v0.13.0"
+                }
+              ]
+            },
+            {
+              "headline": "Cloudflare launched JWT discovery analytics to help teams plan post-quantum signature migrations.",
+              "hook": "Post-quantum TLS does not protect JWT signatures; the tool inventories issuers and algorithms to locate RSA and ECDSA dependencies on all plans.",
+              "body": "Practical security-architecture utility for auditing token signing across apps and third-party services. 245 likes, 102 bookmarks.",
+              "links": [
+                {
+                  "label": "Cloudflare's post",
+                  "url": "https://x.com/Cloudflare/status/2133949206993801477"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Google DeepMind released Gemini Helium, a faster, cheaper model with a 1M-token context window.",
+              "hook": "Priced at $1.50/$7.50 per 1M tokens, it matches Claude Opus 5.5 on Artificial Analysis v5.1 at a third of the cost per task, though hallucinations rose to 18%.",
+              "body": "Live in the Gemini API, Google AI Studio, Antigravity, the Gemini app, and GitHub Copilot GA. Adds a new `minimal` effort level alongside low, medium, high, and xhigh. 12.5k likes, 1.3k bookmarks on DeepMind's post; 3.4k likes, 499 bookmarks on Artificial Analysis.",
+              "links": [
+                {
+                  "label": "Google DeepMind's post",
+                  "url": "https://x.com/GoogleDeepMind/status/2133963958016999919"
+                },
+                {
+                  "label": "Artificial Analysis breakdown",
+                  "url": "https://x.com/ArtificialAnlys/status/2133972228161327373"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "OpenAI launched GPT-Live-1.2, adding live video input and screen sharing to its full-duplex voice model.",
+              "hook": "Available in the API for voice agents that listen, speak, and see simultaneously, and now the default voice model in ChatGPT and Codex.",
+              "body": "Adds 15 new voices in ChatGPT and improved spoken instruction following. 7.5k likes, 2.8k bookmarks on OpenAI Developers; 20.7k likes, 5.7k bookmarks on OpenAI's main post.",
+              "links": [
+                {
+                  "label": "OpenAI Developers' post",
+                  "url": "https://x.com/OpenAIDevs/status/2133961310098583746"
+                },
+                {
+                  "label": "OpenAI's post",
+                  "url": "https://x.com/OpenAI/status/2133960979360985268"
+                }
+              ]
+            },
+            {
+              "headline": "Anthropic introduced self-hosted Claude Managed Agents in private beta for cloud and on-premise deployments.",
+              "hook": "Teams keep session history, credentials, and tool sandboxes inside their own security perimeter while routing model calls to Claude.",
+              "body": "Addresses enterprise adoption blockers for long-running autonomous agents touching internal code and systems. 1.8k likes, 1.4k bookmarks.",
+              "links": [
+                {
+                  "label": "ClaudeDevs' post",
+                  "url": "https://x.com/ClaudeDevs/status/2134007389573517371"
+                },
+                {
+                  "label": "Anthropic article",
+                  "url": "https://claude.com/resources/articles/self-hosted-claude-managed-agents"
+                }
+              ]
+            },
+            {
+              "headline": "Vercel launched a $5/month Token Pass tier offering up to $100 in open-weight model usage.",
+              "hook": "Works with any coding agent over AI Gateway with Zero Data Retention, covering Kimi K3.1 Pro, GLM 5.3 Flash, Ergo 1.0, and DeepSeek V4.1 Flash.",
+              "body": "Available on Hobby and Pro (capped at 20% of allowance per five-hour window), alongside a $20/month Plus tier for up to $200 with no five-hour cap. 504 likes, 412 bookmarks.",
+              "links": [
+                {
+                  "label": "Vercel Developers' post",
+                  "url": "https://x.com/vercel_dev/status/2134060885987471740"
+                },
+                {
+                  "label": "Vercel changelog",
+                  "url": "https://vercel.com/changelog/token-pass-now-starts-at-5-for-up-to-100-in-tokens"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Mehrab broke down the AI-search playbook behind Vercel's reported 900% jump in signups from ChatGPT.",
+              "hook": "Covers mining 8-word-plus Search Console queries, serving plain HTML for non-JS crawlers, Bing IndexNow and Brave indexing, and uncopyable data pages.",
+              "body": "Small account with low likes (57 likes, 142 bookmarks; strong bookmark-to-like ratio). Self-reported breakdown citing Vercel's shift from 1% to 10% of new signups via ChatGPT over six months.",
+              "links": [
+                {
+                  "label": "Mehrab's post",
+                  "url": "https://x.com/mehrab_build/status/2133803336419910037"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Patrick C Toulme",
+              "likes": 522,
+              "setup": "Run in Google Antigravity with Gemini Neon as the main thread orchestrator.",
+              "prompt": "Spawn a large swarm of Gemini Helium to implement and benchmark 5 possible designs for INSERT_PROBLEM here. Then you pick and decide which design and implementation is best and make a PR for me here.",
+              "why": "Pairs a stronger orchestrator with a fast, low-cost worker swarm to build and benchmark five competing implementations before opening a PR.",
+              "links": [
+                {
+                  "label": "Patrick C Toulme's post",
+                  "url": "https://x.com/PatrickToulme/status/2133967572584337560"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
