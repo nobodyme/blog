@@ -1,0 +1,134 @@
+---
+// Daily by email: an email field and Subscribe, on one line. A plain POST to
+// the email provider (see lib/newsletter.ts), so it costs no script; the
+// browser checks the address before sending. `poster` draws it in the colours
+// of the Cards poster it sits on (the section's --c and --ci).
+import { newsletter } from "../lib/newsletter"
+
+interface Props {
+  /** Unique on the page: ties the label to the field */
+  id: string
+  poster?: boolean
+}
+
+const { id, poster = false } = Astro.props
+---
+
+<form class:list={["subscribe", poster && "on-poster"]} action={newsletter.action} method="post" target="_blank">
+  <label class="visually-hidden" for={id}>Email</label>
+  <input
+    id={id}
+    type="email"
+    name={newsletter.field}
+    placeholder="you@example.com"
+    autocomplete="email"
+    autocapitalize="none"
+    spellcheck="false"
+    enterkeyhint="go"
+    required
+  />
+  <button type="submit">Subscribe</button>
+</form>
+
+<style>
+  .subscribe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 30rem;
+    margin: 0;
+  }
+
+  input {
+    flex: 1 1 8rem;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid var(--color-accent);
+    border-radius: 10px;
+    background: var(--color-background);
+    color: var(--color-heading);
+    /* 16px: iPhone Safari zooms the page into any smaller field */
+    font: 400 16px/1.2 var(--font-body);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input::placeholder {
+    color: var(--color-text-lighter);
+    opacity: 1;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: var(--color-link);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-link) 22%, transparent);
+  }
+
+  button {
+    flex: none;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-primary);
+    color: var(--color-background);
+    font: var(--fontWeight-semibold) 0.9375rem/1 var(--font-heading);
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: transform 160ms var(--ease-out);
+  }
+
+  button:active {
+    transform: scale(0.97);
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    button:hover {
+      opacity: 0.88;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      transition: none;
+    }
+
+    button:active {
+      transform: none;
+    }
+  }
+
+  /* On a Cards poster: the poster's ink for the field's edge and the button */
+  .on-poster {
+    max-width: 26rem;
+  }
+
+  .on-poster input {
+    border-color: color-mix(in srgb, var(--ci) 45%, transparent);
+    background: color-mix(in srgb, var(--ci) 10%, transparent);
+    color: var(--ci);
+  }
+
+  .on-poster input::placeholder {
+    color: color-mix(in srgb, var(--ci) 60%, transparent);
+  }
+
+  .on-poster input:focus {
+    border-color: var(--ci);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ci) 25%, transparent);
+  }
+
+  .on-poster button {
+    background: var(--ci);
+    color: var(--c);
+  }
+</style>
