@@ -8,10 +8,10 @@ export const skyslip = {
    *  the latest release in Applications and opens it, without the "Open Anyway"
    *  step macOS asks for when an app Apple hasn't notarized is downloaded in a
    *  browser. */
-  install: "curl -fsSL https://github.com/nobodyme/skyslip/releases/latest/download/install.sh | sh",
+  install: "curl -fsSL https://github.com/thatnaveenguy/skyslip/releases/latest/download/install.sh | sh",
   requires: "macOS 14 or later",
   /** SkySlip is open source: its code, issues and releases live here. */
-  source: "https://github.com/nobodyme/skyslip",
+  source: "https://github.com/thatnaveenguy/skyslip",
   /** The one line on SkySlip's card on the Products page. */
   pitch: "Keeping up with AI shouldn't be a full-time job.",
   /** What search engines and link previews show for SkySlip's own page. */
