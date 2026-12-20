@@ -3322,22 +3322,6 @@
           ]
         },
         {
-          "heading": "Business",
-          "items": [
-            {
-              "headline": "Mehrab broke down the AI-search playbook behind Vercel's reported 900% jump in signups from ChatGPT.",
-              "hook": "Covers mining 8-word-plus Search Console queries, serving plain HTML for non-JS crawlers, Bing IndexNow and Brave indexing, and uncopyable data pages.",
-              "body": "Small account with low likes (57 likes, 142 bookmarks; strong bookmark-to-like ratio). Self-reported breakdown citing Vercel's shift from 1% to 10% of new signups via ChatGPT over six months.",
-              "links": [
-                {
-                  "label": "Mehrab's post",
-                  "url": "https://x.com/mehrab_build/status/2133803336419910037"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "heading": "Prompts of the day",
           "items": [
             {
@@ -3403,21 +3387,6 @@
                 {
                   "label": "Paweł Huryn's post",
                   "url": "https://x.com/PawelHuryn/status/2134204021112012828"
-                }
-              ]
-            },
-            {
-              "headline": "Scenario Labs open-sourced `scenario-labs/skills`, a library of 184 3D studio skills for Claude Code, Codex and Cursor.",
-              "hook": "Organised into six departments from concept art to game-ready export, with local tool bridges for Blender, Maya, ZBrush, Unreal, Unity and Godot.",
-              "body": "Shared by Hervé Nivon. Newly published repository. 259 likes, 430 bookmarks.",
-              "links": [
-                {
-                  "label": "Hervé Nivon's post",
-                  "url": "https://x.com/hervenivon/status/2134291575798718647"
-                },
-                {
-                  "label": "GitHub repo",
-                  "url": "https://github.com/scenario-labs/skills"
                 }
               ]
             },
@@ -3491,21 +3460,6 @@
                 {
                   "label": "Greg Isenberg's post",
                   "url": "https://x.com/gregisenberg/status/2134031580272238781"
-                }
-              ]
-            },
-            {
-              "headline": "Daniel Kornum laid out why enterprise AI rollouts should start with first-level review agents.",
-              "hook": "Because a human sign-off queue already exists, teams get override-rate evaluations from day one and a coaching loop for junior staff.",
-              "body": "Based on Fortune 500 deployments and shared by Vasuman. Small account. 78 likes, 154 bookmarks on Daniel Kornum's post; 72 likes, 105 bookmarks on Vasuman's post.",
-              "links": [
-                {
-                  "label": "Daniel Kornum's post",
-                  "url": "https://x.com/dkfromdk/status/2134392834409341189"
-                },
-                {
-                  "label": "Vasuman's post",
-                  "url": "https://x.com/vasuman/status/2134413200515092776"
                 }
               ]
             }
