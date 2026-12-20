@@ -10,7 +10,7 @@ export const site = {
     "Engineer, architect, and habitual tinkerer building highly performant systems then turning the scars into posts",
   siteUrl: "https://thecuriousengineer.dev/",
   social: {
-    twitter: "_nobodyme_",
+    twitter: "thatnaveenguy",
   },
   gtagId: "G-RTEDBEVJXZ",
 }
