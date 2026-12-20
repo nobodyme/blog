@@ -3356,6 +3356,193 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Nicolas Bustamante used GPT-6.3 Astra to rebuild an obfuscated billing engine in C++ directly from its `.exe` binary (self-reported).",
+              "hook": "Without source code or running the app, the model matched 5,562 output lines across 63 billing scenarios with zero differences in about five minutes.",
+              "body": "After first recovering three injected changes in a modified SQLite binary across 2,856 queries, he tested a custom billing engine with renamed symbols and no context. 90 likes, 48 bookmarks.",
+              "links": [
+                {
+                  "label": "Nicolas Bustamante's post",
+                  "url": "https://x.com/nicbstme/status/2134134926593454377"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Nathan Drezner outlined six reusable architecture patterns for building persistent agents in LangSmith.",
+              "hook": "Covers Slack watch mode, memory-backed goals, scheduled background skills, heartbeats, memory consolidation dreaming, and async agent swarms.",
+              "body": "Published as an X article and shared by LangChain CEO Harrison Chase. 198 likes, 588 bookmarks on Nathan Drezner's post; 117 likes, 156 bookmarks on Harrison Chase's post.",
+              "links": [
+                {
+                  "label": "Nathan Drezner's post",
+                  "url": "https://x.com/ndrezn/status/2134335659980521886"
+                },
+                {
+                  "label": "Harrison Chase's post",
+                  "url": "https://x.com/hwchase17/status/2134369402581864947"
+                }
+              ]
+            },
+            {
+              "headline": "Paweł Huryn benchmarked Mistral 5 Flash on 105 replanted bugs across two real repositories (self-reported).",
+              "hook": "It fixed 44 bugs for $2.01, beating Opus 5.5 max (41.7 for $58.53) and trailing only DeepSeek V4.1 Flash 1214 (49 for $3.25).",
+              "body": "Also jumped from Mistral Large 4's 15 fixes for $11.95 on the same two-repo test suite. 968 likes, 206 bookmarks.",
+              "links": [
+                {
+                  "label": "Paweł Huryn's post",
+                  "url": "https://x.com/PawelHuryn/status/2134204021112012828"
+                }
+              ]
+            },
+            {
+              "headline": "Scenario Labs open-sourced `scenario-labs/skills`, a library of 184 3D studio skills for Claude Code, Codex and Cursor.",
+              "hook": "Organised into six departments from concept art to game-ready export, with local tool bridges for Blender, Maya, ZBrush, Unreal, Unity and Godot.",
+              "body": "Shared by Hervé Nivon. Newly published repository. 259 likes, 430 bookmarks.",
+              "links": [
+                {
+                  "label": "Hervé Nivon's post",
+                  "url": "https://x.com/hervenivon/status/2134291575798718647"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/scenario-labs/skills"
+                }
+              ]
+            },
+            {
+              "headline": "Brittany Ellich wrote a candid account of how product engineers at Bluesky use AI coding tools day to day.",
+              "hook": "A Pragmatic Engineer essay-contest winner covering the real workflow gains alongside the friction and uncertainty of handing code to agents.",
+              "body": "Shared by Gergely Orosz. Traces her shift from GitHub Copilot dogfooding to product engineering at Bluesky. 102 likes, 93 bookmarks.",
+              "links": [
+                {
+                  "label": "Gergely Orosz's post",
+                  "url": "https://x.com/GergelyOrosz/status/2134374515803148681"
+                },
+                {
+                  "label": "The essay",
+                  "url": "https://brittany-ellich.offprint.app/a/3mypjxxufes23-working-with-clay"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "OpenAI brought Skydive to the ChatGPT desktop app for Windows and opened holiday access for Plus and Business Standard users.",
+              "hook": "Eligible Windows and Mac users can try Skydive free for up to an hour a week, usage included, through 2 January.",
+              "body": "Announced by ChatGPT and amplified by Sam Altman. 11.6k likes, 2.2k bookmarks on ChatGPT's post; 3.9k likes, 253 bookmarks on Sam Altman's post.",
+              "links": [
+                {
+                  "label": "ChatGPT's post",
+                  "url": "https://x.com/ChatGPT/status/2134029835479499198"
+                },
+                {
+                  "label": "Sam Altman's post",
+                  "url": "https://x.com/sama/status/2134404866571399541"
+                }
+              ]
+            },
+            {
+              "headline": "Google Antigravity added `/theme` to generate custom, shareable app themes from a prompt, mood board or screenshot.",
+              "hook": "Creates light and dark palettes, syntax highlighting, and animated Home and Chat wallpapers that apply in one click across the app and CLI.",
+              "body": "3.8k likes, 1.2k bookmarks.",
+              "links": [
+                {
+                  "label": "Google Antigravity's post",
+                  "url": "https://x.com/antigravity/status/2134374159211741691"
+                }
+              ]
+            },
+            {
+              "headline": "OpenCode added Kimi K3.1 Pro Fast and GLM-5.3 Fast to the OpenCode API.",
+              "hook": "Gives developers faster inference variants of both models directly through OpenCode's hosted API.",
+              "body": "2.5k likes, 96 bookmarks.",
+              "links": [
+                {
+                  "label": "OpenCode's post",
+                  "url": "https://x.com/opencode/status/2134193080353837127"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Greg Isenberg published a playbook on running a tiny, high-revenue mobile app company with a six-agent fleet.",
+              "hook": "Shows how to mine paid competitors' user reviews into one `complaints.md` file that drives research, building, testing and growth across agents.",
+              "body": "Draws on Kenshi Arasaki's three-person, $80M-a-year app setup and maps it to a single-folder workflow for Claude Code, Codex or Gemini. 3.1k likes, 9.5k bookmarks.",
+              "links": [
+                {
+                  "label": "Greg Isenberg's post",
+                  "url": "https://x.com/gregisenberg/status/2134031580272238781"
+                }
+              ]
+            },
+            {
+              "headline": "Daniel Kornum laid out why enterprise AI rollouts should start with first-level review agents in legal and finance.",
+              "hook": "Because a human sign-off queue already exists, teams get override-rate evaluations from day one and a coaching loop for junior staff.",
+              "body": "Based on Fortune 500 deployments and shared by Vasuman. Small account. 78 likes, 154 bookmarks on Daniel Kornum's post; 72 likes, 105 bookmarks on Vasuman's post.",
+              "links": [
+                {
+                  "label": "Daniel Kornum's post",
+                  "url": "https://x.com/dkfromdk/status/2134392834409341189"
+                },
+                {
+                  "label": "Vasuman's post",
+                  "url": "https://x.com/vasuman/status/2134413200515092776"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Addy Osmani",
+              "likes": 380,
+              "setup": "Paste into Claude Code to wire up a repository Stop hook.",
+              "prompt": "Please add a Stop hook in .claude/settings.json that runs our quick tests, types and lint checks whenever you attempt to complete. Please output errors to stderr and return an exit code of 2 when they fail. The checks should run for under a minute, not be run if no code was changed and not be run more than three times in a row. Then, please intentionally break a test and show me that the hook sends you back to fix it.",
+              "why": "Forces Claude Code to fix failing tests before finishing—unlike `CLAUDE.md` rules that get ignored in long sessions—and verifies the exit-code-2 trigger.",
+              "links": [
+                {
+                  "label": "Addy Osmani's post",
+                  "url": "https://x.com/addyosmani/status/2134453729986560380"
+                }
+              ]
+            },
+            {
+              "author": "NullNeko",
+              "likes": 776,
+              "setup": "Paste into `~/.gemini/GEMINI.md` or `~/.gemini/AGENTS.md`.",
+              "prompt": "Work Efficiently\nEvery turn re-sends the whole conversation, so batch: in each turn, issue in parallel every independent search, read and edit or write you need next. Run all independent search operations at once; read all needed files (data, documents, references, source) in the same turn; read whole files within the max limit of your tool to read files, otherwise substantial ranges per read, plus the top of the file (for headers) if you may edit it; create or edit all files in one turn. In the shell, chain dependent steps with && and independent checks with ; so execution, validation, and status or diff checks happen in a single command across all affected targets; when a command fails, fix all reported errors before re-running. Never one call per turn; never repeat a search or re-read content you already know that hasn't changed. Working efficiently never means skipping checks to save turns; don't re-run passing tests or diffs without new edits.",
+              "why": "Restores the parallel-batching rule dropped in Google Antigravity v2.37 so coding agents stop turning multi-file reads into separate turns that burn quota.",
+              "links": [
+                {
+                  "label": "NullNeko's post",
+                  "url": "https://x.com/NullNekoAI/status/2134244917081956510"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
