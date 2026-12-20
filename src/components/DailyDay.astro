@@ -217,10 +217,11 @@ const dayLink = (dir: "prev" | "next") => {
     }
   </div>
 
-  <!-- Cards, with a mouse or trackpad: what the arrow keys do -->
+  <!-- Cards, with a mouse or trackpad: what the arrow keys do. A key with
+       nowhere to go is dimmed (data-off), as in the SkySlip app. -->
   <p class="daily-keys">
-    <kbd aria-label="Up">↑</kbd><kbd aria-label="Down">↓</kbd> cards
-    <kbd aria-label="Left">←</kbd><kbd aria-label="Right">→</kbd> days
+    <kbd aria-label="Up" data-key="up">↑</kbd><kbd aria-label="Down" data-key="down">↓</kbd> <span data-key="cards">cards</span>
+    <kbd aria-label="Left" data-key="left">←</kbd><kbd aria-label="Right" data-key="right">→</kbd> <span data-key="days">days</span>
   </p>
 
   <SkySlipBar />
@@ -446,6 +447,8 @@ const dayLink = (dir: "prev" | "next") => {
       const start = () => {
         pin()
         feed.scrollTop = target ? target.offsetTop - feed.offsetTop : 0
+        // Already at that poster, the feed sends no scroll event to dim the keys
+        queueHint()
         tint()
         edges()
       }
@@ -560,6 +563,34 @@ const dayLink = (dir: "prev" | "next") => {
       clearTimeout(resting)
       resting = setTimeout(settle, 100)
     }
+    // The key hint dims a key with nowhere to go, as the app does: ↓ on the
+    // first poster, ↑ on the last, ← and → without an older or newer day. So
+    // the first poster says the stack goes up. It follows `current()`, so a
+    // key press dims at once, before the glide ends. Only where the hint shows
+    // (the same query as its CSS): phones and tablets do no work for it.
+    const hintShows = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 42.0625rem)")
+    const hintKey = (key: string) => keysHint.querySelector<HTMLElement>(`[data-key="${key}"]`)!
+    const older = !!nav.querySelector(".daily-daylink[rel=prev]")
+    const newer = !!nav.querySelector(".daily-daylink[rel=next]")
+    hintKey("left").toggleAttribute("data-off", !older)
+    hintKey("right").toggleAttribute("data-off", !newer)
+    hintKey("days").toggleAttribute("data-off", !older && !newer)
+    let hinting = 0
+    const hint = () => {
+      hinting = 0
+      const i = current()
+      const up = i < posters.length - 1
+      const down = i > 0
+      hintKey("up").toggleAttribute("data-off", !up)
+      hintKey("down").toggleAttribute("data-off", !down)
+      hintKey("cards").toggleAttribute("data-off", !up && !down)
+    }
+    // At most once a frame while scrolling
+    const queueHint = () => {
+      if (!hinting && hintShows.matches && root.dataset.view === "cards") hinting = requestAnimationFrame(hint)
+    }
+    feed.addEventListener("scroll", queueHint, { passive: true })
+    hintShows.addEventListener("change", queueHint)
     feed.addEventListener(
       "scroll",
       () => {
@@ -581,6 +612,26 @@ const dayLink = (dir: "prev" | "next") => {
       // With the site header showing, a key brings the cards back, as a swipe does
       if (feed.hasAttribute("data-loose")) return pin()
       glide(current() + dir)
+      queueHint()
+    })
+
+    // Return opens the poster in front in a new tab, as a click on it does, and
+    // as Return does in the SkySlip app. Only when nothing has focus: a focused
+    // link or button (List / Cards, Copy, Show full prompt, a menu) keeps
+    // Return for itself.
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Enter" || e.repeat || e.isComposing) return
+      if (root.dataset.view !== "cards" || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
+      if ((e.target as Element).closest?.("a, button, input, textarea, select, summary, [contenteditable], [role]")) return
+      // With the site header showing, no poster is in front yet
+      if (feed.hasAttribute("data-loose")) return
+      const link = posters[current()]?.querySelector<HTMLAnchorElement>(".daily-item-link")
+      if (!link) return
+      e.preventDefault()
+      // A mouse drag that ended off a link leaves `dragged` set, and the click
+      // guard below would swallow this click as the end of that drag.
+      dragged = false
+      link.click()
     })
 
     // Mouse drag, on computers (touch and trackpads scroll the feed natively).
@@ -2057,6 +2108,11 @@ const dayLink = (dir: "prev" | "next") => {
     font: inherit;
     font-size: 0.6875rem;
     line-height: 1;
+  }
+
+  /* A key with nowhere to go, as macOS dims a menu item it can't use */
+  .daily-keys [data-off] {
+    opacity: 0.3;
   }
 
   /* Space between "cards" and the day keys */
