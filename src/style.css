@@ -93,10 +93,11 @@ h6 {
 }
 
 /* Page titles sit a step above the 27.6px site name, not far above it: 33px
-   extra bold for an h1, then each level about 0.8x the one before, down to body
-   size. Phones step down again (see the 700px media query). */
+   bold for an h1, the same weight as the site name, then each level about 0.8x
+   the one before, down to body size. Phones step down again (see the 700px
+   media query). */
 h1 {
-  font-weight: var(--fontWeight-extrabold);
+  font-weight: var(--fontWeight-bold);
   font-size: var(--fontSize-5);
   color: var(--color-primary);
 }
@@ -440,7 +441,7 @@ a:focus-visible {
   align-self: end;
   margin: 0 0 10px;
   font-size: var(--fontSize-5);
-  font-weight: var(--fontWeight-extrabold);
+  font-weight: var(--fontWeight-bold);
   line-height: var(--lineHeight-tight);
   letter-spacing: -0.02em;
   color: var(--color-heading);
