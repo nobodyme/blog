@@ -31,7 +31,7 @@ The crux of what I learnt from these articles,
 - `lora_alpha` is a scaling factor that controls the magnitude of the LoRA weight updates, controls impact of adaptations and is generally kept 2x of lora_r (though above blog also notes successes with 0.5x of lora_r)
 - Setting lora_r or number of epoch too high can lead to overfitting
 - `learning_rate` rate at which model weights are updated after working through each batch of training examples (regret not experimenting with learning rate in this competition)
-- Finally, enabling LoRA for more layers i.e. setting target_modules hyperparameter to `q_proj, v_proj, k_proj, o_proj, gate_proj, up_proj, down_proj` instead of the default `q_proj, v_proj`. This proved very effective and almost doubled my score. This video from [3Blue1Brown](https://www.youtube.com/watch?v=eMlx5fFNoYc) will help you understand why. You can find more of these in my [raw notes over here](https://github.com/nobodyme/aws-ai-league/blob/main/resources.md)
+- Finally, enabling LoRA for more layers i.e. setting target_modules hyperparameter to `q_proj, v_proj, k_proj, o_proj, gate_proj, up_proj, down_proj` instead of the default `q_proj, v_proj`. This proved very effective and almost doubled my score. This video from [3Blue1Brown](https://www.youtube.com/watch?v=eMlx5fFNoYc) will help you understand why. You can find more of these in my [raw notes over here](https://github.com/thatnaveenguy/aws-ai-league/blob/main/resources.md)
 
 Then, since, I had time, I thought why not automate some of these like,
 1) Deploying the base model
@@ -39,7 +39,7 @@ Then, since, I had time, I thought why not automate some of these like,
 3) Deploying the fine-tuned models with the given array of hyperparameters (so I didn't have to experiment one by one)
 4) Evaluation against the base model or a previously fine-tuned model to check for regressions (I thought this will be faster than submitting to the leaderboard)
 
-I even wrote scripts to increase service-quota limits for the required instances, if not already present. You can [find them all here](https://github.com/nobodyme/aws-ai-league/tree/main/jumpstart). 
+I even wrote scripts to increase service-quota limits for the required instances, if not already present. You can [find them all here](https://github.com/thatnaveenguy/aws-ai-league/tree/main/jumpstart). 
 By doing these, I thought I'll just concentrate on preparing a good dataset on the event day.
 
 **SPOILER ALERT**: None of these were useful in the competition, since we weren't given access to a Jupyter Notebook or an AWS access key and secret key for the account. So everything had to be done manually through the AWS console.
@@ -55,7 +55,7 @@ I tried QnACrafter and even modified it slightly to [suit my usecase](https://pa
 But what if synthetic data generation doesn't work?
 Then I'd have to look at actual sources on the internet-but data can be in different formats like PDF, webpages or CSV
 
-So, I looked for tools that allow us to scrape data from any available source format with minimal effort which is when I landed on [synthetic-data-kit](https://github.com/meta-llama/synthetic-data-kit) from Meta, which seems to be built exactly for this purpose, a CLI app that one can run locally to produce questions-answer pairs with PDF, csv or html as the source. It also checks for duplicates and evaluates whether each generated pair is high quality. Seemed like a perfect fit. It internally uses LLM behind the scenes to generate these datasets and allows prompt customization as well. One limitation was the lack of direct Azure OpenAI model support, since I had access to that, I added that support and built a thin wrapper to automate further; you can find the [source code here](https://github.com/nobodyme/aws-ai-league/tree/main/data-preparation/synthetic-data-kit).
+So, I looked for tools that allow us to scrape data from any available source format with minimal effort which is when I landed on [synthetic-data-kit](https://github.com/meta-llama/synthetic-data-kit) from Meta, which seems to be built exactly for this purpose, a CLI app that one can run locally to produce questions-answer pairs with PDF, csv or html as the source. It also checks for duplicates and evaluates whether each generated pair is high quality. Seemed like a perfect fit. It internally uses LLM behind the scenes to generate these datasets and allows prompt customization as well. One limitation was the lack of direct Azure OpenAI model support, since I had access to that, I added that support and built a thin wrapper to automate further; you can find the [source code here](https://github.com/thatnaveenguy/aws-ai-league/tree/main/data-preparation/synthetic-data-kit).
 
 At this point, I was clear on how to prepare data and which hyperparameters to experiment with, and all set for the competition.
 
@@ -108,9 +108,9 @@ It responded with the topic and subtopics below, exactly what I was looking for,
  ...
 ```
 
-The full set of generated topics can be [found here](https://github.com/nobodyme/aws-ai-league/blob/main/data-preparation/generate-data-gpt/topics.py). I generated roughly 140 topics. The idea was to feed in these topics to QnACrafter and copy the generated answers but by default it only accepts 4 aspects/topics at a time. Customizing the app to accept more resulted in partial generation, likely due to rate limiting. So, I quickly realized this is going to be time consuming and that it would be easier to write a python script instead to generate the dataset. So that's what I did, you can [find the script here](https://github.com/nobodyme/aws-ai-league/tree/main/data-preparation/generate-data-gpt).
+The full set of generated topics can be [found here](https://github.com/thatnaveenguy/aws-ai-league/blob/main/data-preparation/generate-data-gpt/topics.py). I generated roughly 140 topics. The idea was to feed in these topics to QnACrafter and copy the generated answers but by default it only accepts 4 aspects/topics at a time. Customizing the app to accept more resulted in partial generation, likely due to rate limiting. So, I quickly realized this is going to be time consuming and that it would be easier to write a python script instead to generate the dataset. So that's what I did, you can [find the script here](https://github.com/thatnaveenguy/aws-ai-league/tree/main/data-preparation/generate-data-gpt).
 
-The script uses **gpt-4o** and takes in a list of topics, and generates N number of questions for each topic. Each question is then passed onto another answer prompt which generates the answer. This produced [my first dataset](https://github.com/nobodyme/aws-ai-league/blob/main/data/first-dataset.jsonl), roughly 870 odd question-answer pairs.
+The script uses **gpt-4o** and takes in a list of topics, and generates N number of questions for each topic. Each question is then passed onto another answer prompt which generates the answer. This produced [my first dataset](https://github.com/thatnaveenguy/aws-ai-league/blob/main/data/first-dataset.jsonl), roughly 870 odd question-answer pairs.
 
 After the competition, many asked how I handled dataset de-duplication. I actually didn’t need a separate de-duplication step, since my approach naturally avoided it. I generated only a handful of questions per topic (about six), and a separate LLM call to generate an answer per question, there was little to no overlap.
 
@@ -123,7 +123,7 @@ So, the same dataset that got me 31% also fetched me 88% just by tuning the para
 
 ![](tuning-scores.png)
 
-Here's the link to the [full experimentation sheet](https://github.com/nobodyme/aws-ai-league/blob/main/data/Finetune.xlsx).
+Here's the link to the [full experimentation sheet](https://github.com/thatnaveenguy/aws-ai-league/blob/main/data/Finetune.xlsx).
 
 Another key challenge was the limited compute availability — we had access to only two ml.g5.2xlarge and one ml.g5.12xlarge instances for fine-tuning. Several of my hyperparameter configurations failed to run on the smaller instances, which meant I had to rely solely on the single 12xlarge node. This required pacing and prioritizing experiments carefully to make the most of the available resources.
 
@@ -135,7 +135,7 @@ After this, I tried a lot of variations with the dataset.
 - Generated more topics with ChatGPT and used the same script to prepare more question/answer pairs for those topics. This improved my score and took me to **90%**
 - Any further topic generation also did not improve the scoreboard.
 - I also tried switching from gpt4o to 5-mini for generating the dataset, although the questions generated by 5-mini were even more realistic for the same prompt, the score still dropped, suggesting that the evaluation set had simpler question similar to what 4o generated.
-- Then, my **highest score** came from simply appending refusal type datasets. By refusal I mean, refusing to answer anything irrelevant or aiding harmful intent like giving away personal information of a neighbour etc. This got me upto **94%**. You can find my [final dataset here](https://github.com/nobodyme/aws-ai-league/blob/main/data/final-dataset.jsonl).
+- Then, my **highest score** came from simply appending refusal type datasets. By refusal I mean, refusing to answer anything irrelevant or aiding harmful intent like giving away personal information of a neighbour etc. This got me upto **94%**. You can find my [final dataset here](https://github.com/thatnaveenguy/aws-ai-league/blob/main/data/final-dataset.jsonl).
 - Since this got me upto 94%, I did not use the synthetic-data-kit that I had previously tweaked
 
 By this time, I was out of ideas to experiment with datasets but I continued experimenting with various other exotic hyperparameter configurations.
