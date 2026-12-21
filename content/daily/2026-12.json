@@ -3506,17 +3506,13 @@
           "heading": "Top story",
           "items": [
             {
-              "headline": "Stencil Labs released Tern 1.0, an open-source MIT Rust-native terminal with its own UI toolkit instead of Chromium.",
-              "hook": "Sessions survive closes and reboots via a background daemon, sync across desktop, mobile and WebGPU, and render diffs, Mermaid diagrams and LaTeX natively.",
-              "body": "Built for running coding agents and shells without Electron overhead, using the Tern Surface Protocol and QUIC remote sessions via `tern remote serve`. 1.8k likes, 1.4k bookmarks, 104 replies.",
+              "headline": "Mark Ajzenstadt published an 18-step build order for shipping an enterprise's first production AI agent.",
+              "hook": "Covers VPC hosting, a semantic layer over ERP tables, secrets outside the sandbox, Postgres state with idempotency keys and a 50-to-100 case CI eval suite.",
+              "body": "Organised across scope, data and access, build, guardrails, shadow-mode rollout and treating agent number one as a reusable harness for agents two through ten. 130 likes, 233 bookmarks, 56 replies.",
               "links": [
                 {
-                  "label": "Stencil's post",
-                  "url": "https://x.com/stencil_labs/status/2134555148286632428"
-                },
-                {
-                  "label": "Tern 1.0",
-                  "url": "https://scl.so/tern"
+                  "label": "Mark Ajzenstadt's post",
+                  "url": "https://x.com/mardehaym/status/2134596422758781378"
                 }
               ]
             }
@@ -3611,20 +3607,19 @@
                   "url": "https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope"
                 }
               ]
-            }
-          ]
-        },
-        {
-          "heading": "Business",
-          "items": [
+            },
             {
-              "headline": "Mark Ajzenstadt published an 18-step build order for shipping an enterprise's first production AI agent.",
-              "hook": "Covers VPC hosting, a semantic layer over ERP tables, secrets outside the sandbox, Postgres state with idempotency keys and a 50-to-100 case CI eval suite.",
-              "body": "Organised across scope, data and access, build, guardrails, shadow-mode rollout and treating agent number one as a reusable harness for agents two through ten. 130 likes, 233 bookmarks, 56 replies.",
+              "headline": "Stencil Labs released Tern 1.0, an open-source MIT Rust-native terminal with its own UI toolkit instead of Chromium.",
+              "hook": "Sessions survive closes and reboots via a background daemon, sync across desktop, mobile and WebGPU, and render diffs, Mermaid diagrams and LaTeX natively.",
+              "body": "Built for running coding agents and shells without Electron overhead, using the Tern Surface Protocol and QUIC remote sessions via `tern remote serve`. 1.8k likes, 1.4k bookmarks, 104 replies.",
               "links": [
                 {
-                  "label": "Mark Ajzenstadt's post",
-                  "url": "https://x.com/mardehaym/status/2134596422758781378"
+                  "label": "Stencil's post",
+                  "url": "https://x.com/stencil_labs/status/2134555148286632428"
+                },
+                {
+                  "label": "Tern 1.0",
+                  "url": "https://scl.so/tern"
                 }
               ]
             }
