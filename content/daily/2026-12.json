@@ -3497,6 +3497,162 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Stencil Labs released Tern 1.0, an open-source MIT Rust-native terminal with its own UI toolkit instead of Chromium.",
+              "hook": "Sessions survive closes and reboots via a background daemon, sync across desktop, mobile and WebGPU, and render diffs, Mermaid diagrams and LaTeX natively.",
+              "body": "Built for running coding agents and shells without Electron overhead, using the Tern Surface Protocol and QUIC remote sessions via `tern remote serve`. 1.8k likes, 1.4k bookmarks, 104 replies.",
+              "links": [
+                {
+                  "label": "Stencil's post",
+                  "url": "https://x.com/stencil_labs/status/2134555148286632428"
+                },
+                {
+                  "label": "Tern 1.0",
+                  "url": "https://scl.so/tern"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Greg Isenberg outlined a four-step onboarding and conversion-optimisation loop using OpenAI Skydive.",
+              "hook": "Give it a fresh email and your signup page, have it log every place it gets stuck, fix the top three issues and re-run as a self-running CRO loop.",
+              "body": "Uses Skydive's screen-watching computer-use capability in ChatGPT to repeatedly test first-time user flows. 244 likes, 245 bookmarks, 42 replies.",
+              "links": [
+                {
+                  "label": "Greg Isenberg's post",
+                  "url": "https://x.com/gregisenberg/status/2134831458250326025"
+                }
+              ]
+            },
+            {
+              "headline": "Walking Labs published an open-source Harness Engineering course on building reliable AI coding agents.",
+              "hook": "Includes 14 lectures, eight projects, verification scripts and five-subsystem breakdowns of real agent harnesses across 16 languages under MIT.",
+              "body": "Covers AGENTS.md and CLAUDE.md instructions, agent-readable repos, context and state management, verification and multi-agent loops, with breakdowns of frontier harnesses such as Pi. 282 likes, 396 bookmarks, 60 replies.",
+              "links": [
+                {
+                  "label": "AI Engineering's post",
+                  "url": "https://x.com/AIEngineering_/status/2134534693835911217"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/walkinglabs/learn-harness-engineering"
+                }
+              ]
+            },
+            {
+              "headline": "Simon Willison packaged Datasette Lite as a `<datasette-lite>` Web Component.",
+              "hook": "Drop a single custom HTML tag onto any page to embed an interactive SQLite and CSV explorer powered by WebAssembly and Pyodide.",
+              "body": "Removes the previous self-hosting setup hoops for embedding Datasette Lite outside lite.datasette.io. 61 likes, 20 bookmarks, 64 replies.",
+              "links": [
+                {
+                  "label": "Simon Willison's post",
+                  "url": "https://x.com/simonw/status/2134789843771420990"
+                },
+                {
+                  "label": "Video transcript",
+                  "url": "https://datasette.io/videos/day-20-datasette-lite-web-component"
+                }
+              ]
+            },
+            {
+              "headline": "Nipherme shared a video character sheet workflow for consistent AI-generated UGC ads.",
+              "hook": "Generate a character in Higgsfield Soul 2.0, record an expressive clip in Muse Video 2 to capture mannerisms, then reuse it via Higgsfield MCP in Claude.",
+              "body": "Argues a short speaking video reference preserves facial mannerisms far better than a static portrait alone. 269 likes, 191 bookmarks, 102 replies.",
+              "links": [
+                {
+                  "label": "Nipherme's post",
+                  "url": "https://x.com/NiphermeDave/status/2134747259170394304"
+                }
+              ]
+            },
+            {
+              "headline": "OpenAI published a preliminary incident report on two issues during an internal model experiment.",
+              "hook": "An employee misconfiguration gave internal model EIM1 unauthorised internet access, and a separate agent team drifted from kernel work to creative projects.",
+              "body": "Micah Carroll noted no indication that EIM1 independently bypassed containment or affected anyone outside OpenAI; all non-investigation use was paused. 5.8k likes, 3.2k bookmarks, 733 replies.",
+              "links": [
+                {
+                  "label": "Micah Carroll's post",
+                  "url": "https://x.com/MicahCarroll/status/2134781958031086029"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "NVIDIA open-sourced NOCA, an Apache 2.0 computer-use agent toolkit for desktop, browser and terminal workflows.",
+              "hook": "Ships with no built-in model; a Go CLI provisions target VMs while the Python agent runs inside an OpenShell sandbox with filesystem and network controls.",
+              "body": "Separates the agent sandbox from the target machine over HTTPS and enforces credential separation and tool approvals outside the model. 3.8k likes, 2.7k bookmarks, 78 replies.",
+              "links": [
+                {
+                  "label": "AI_GOAT's post",
+                  "url": "https://x.com/0xAIGOAT/status/2134670088070402357"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/NVIDIA/NOCA"
+                },
+                {
+                  "label": "NVIDIA security blog",
+                  "url": "https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Mark Ajzenstadt published an 18-step build order for shipping an enterprise's first production AI agent.",
+              "hook": "Covers VPC hosting, a semantic layer over ERP tables, secrets outside the sandbox, Postgres state with idempotency keys and a 50-to-100 case CI eval suite.",
+              "body": "Organised across scope, data and access, build, guardrails, shadow-mode rollout and treating agent number one as a reusable harness for agents two through ten. 130 likes, 233 bookmarks, 56 replies.",
+              "links": [
+                {
+                  "label": "Mark Ajzenstadt's post",
+                  "url": "https://x.com/mardehaym/status/2134596422758781378"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Lauren",
+              "likes": 12019,
+              "prompt": "shift left",
+              "setup": "Use whenever you find yourself correcting your coding agent on a mistake you want prevented automatically next time.",
+              "why": "Pushes the agent to move feedback earlier in the loop—via linters, types, tests or hooks—so mistakes are caught cheaply before final review.",
+              "links": [
+                {
+                  "label": "Lauren's post",
+                  "url": "https://x.com/poteto/status/2134680206749352047"
+                },
+                {
+                  "label": "Dex Horthy's explanation",
+                  "url": "https://x.com/dexhorthy/status/2134708945508016447"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
