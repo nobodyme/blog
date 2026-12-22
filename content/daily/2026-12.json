@@ -3648,6 +3648,163 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6.",
+              "hook": "Upgrades coding, vision and spatial skills at the same per-token price as 5.5, alongside Claude 3D Builds in beta and 2x holiday usage through Jan 3.",
+              "body": "Major upgrades for coding, analysis, design and spatial work, rolled out with Claude 3D Builds in beta on Pro, Max and Ultra and up to 2x holiday usage through Jan 3. 84.5k likes, 11.8k bookmarks, 3,313 replies.",
+              "links": [
+                {
+                  "label": "Claude's post",
+                  "url": "https://x.com/claudeai/status/2135097185549070631"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Google open-sourced SpannerCG, a shared codebase graph for AI coding agents.",
+              "hook": "Indexes symbols, calls and cross-repo dependencies in Cloud Spanner over MCP; Google's benchmarks report up to 50% fewer input tokens and 65% fewer tool calls.",
+              "body": "Built so teams can index a codebase once and let Claude Code, Codex or Google Antigravity query callers, impact and relevant tests directly instead of repeatedly searching files. 6.0k likes, 7.6k bookmarks, 359 replies.",
+              "links": [
+                {
+                  "label": "Mark Kretschmann's post",
+                  "url": "https://x.com/mark_k/status/2134987138684899572"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/cloudspannerecosystem/spannercg"
+                }
+              ]
+            },
+            {
+              "headline": "Addy Osmani published Anthropic's side-by-side prompting and delegation guide for Opus 5.6.",
+              "hook": "Compares Opus 5.5 and 5.6 on identical tasks, showing when to hand over full problems, feed drawings directly and bound Opus 5.6's heavier self-checking.",
+              "body": "Walks through concrete comparisons on a chess engine, building drawings, PCB mid-run requirement changes and mouse precision, plus API settings and tips on planning iterative follow-ups. 9.5k likes, 11.8k bookmarks, 140 replies.",
+              "links": [
+                {
+                  "label": "ClaudeDevs's post",
+                  "url": "https://x.com/ClaudeDevs/status/2135116570699657491"
+                },
+                {
+                  "label": "Opus 5.6 guide",
+                  "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6"
+                }
+              ]
+            },
+            {
+              "headline": "Cloudflare detailed the tiered, push-based replication architecture behind its new global rate limiting.",
+              "hook": "Explains how Cloudflare synchronises rate-limit counters across its edge network to stop distributed attacks on origin servers without adding latency.",
+              "body": "Distributed-systems write-up covering counter replication across edge locations to protect origin servers from highly distributed traffic. 565 likes, 354 bookmarks, 25 replies.",
+              "links": [
+                {
+                  "label": "Cloudflare's post",
+                  "url": "https://x.com/Cloudflare/status/2135013684472594880"
+                },
+                {
+                  "label": "Cloudflare blog",
+                  "url": "https://blog.cloudflare.com/global-rate-limiting/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "OpenAI launched Voyager, an early-access programme starting with unreleased GPT-Ada (preview).",
+              "hook": "Early-access programme for select companies, researchers and GitHub Copilot preview users tackling long-running coding, silicon design and research.",
+              "body": "Gives select external partners access to pre-release GPT-Ada, with early demos spanning chip design, robotics and complex engineering tasks, plus a limited private preview in GitHub Copilot. 48.5k likes, 15.0k bookmarks, 2,405 replies.",
+              "links": [
+                {
+                  "label": "OpenAI's post",
+                  "url": "https://x.com/OpenAI/status/2135014448427565210"
+                },
+                {
+                  "label": "OpenAI announcement",
+                  "url": "https://openai.com/index/voyager/"
+                }
+              ]
+            },
+            {
+              "headline": "OpenAI introduced GPT-6.2 Cyber, a specialised model for autonomous cybersecurity research.",
+              "hook": "Built to find exploits, write patches and red-team its own fixes even without source code; rolling out to select Daybreak Red customers and Amazon Bedrock.",
+              "body": "Also expands access to GPT-6.3 Astra with fewer refusals for defensive vulnerability work across Daybreak customers. 8.1k likes, 1.3k bookmarks, 481 replies.",
+              "links": [
+                {
+                  "label": "OpenAI's post",
+                  "url": "https://x.com/OpenAI/status/2135114759423078503"
+                },
+                {
+                  "label": "OpenAI announcement",
+                  "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+                }
+              ]
+            },
+            {
+              "headline": "Mistral released the Voxtral 3.1 audio model family in public preview.",
+              "hook": "Four speech-to-text and TTS models starting at $0.0035/min offline and sub-500ms realtime streaming at $0.008/min, deployable in the EU, US or self-hosted.",
+              "body": "Includes Voxtral Mini Transcribe 3.1, Mini Transcribe Realtime 3.1, Small Transcribe 3.1 and Mini TTS 3.1 across the Mistral API and AI Studio. 2.6k likes, 615 bookmarks, 83 replies.",
+              "links": [
+                {
+                  "label": "Mistral's post",
+                  "url": "https://x.com/MistralAI/status/2135110060615356871"
+                },
+                {
+                  "label": "Mistral docs",
+                  "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Google launched the native Antigravity mobile app for Android and iOS.",
+              "hook": "Lets you kick off remote agents with no laptop required or pair with desktop and CLI sessions to monitor live progress and review work from your phone.",
+              "body": "Unifies paired local machines and remote agent environments behind a single mobile switcher for monitoring and guiding runs on the go. 11.8k likes, 2.0k bookmarks, 719 replies.",
+              "links": [
+                {
+                  "label": "Google Antigravity's post",
+                  "url": "https://x.com/antigravity/status/2135071849931559109"
+                },
+                {
+                  "label": "Antigravity blog",
+                  "url": "https://antigravity.google/blog/antigravity-mobile/"
+                }
+              ]
+            },
+            {
+              "headline": "Shopify previewed Shell (`shell.app`), an agentic harness that generates bespoke business software (early preview).",
+              "hook": "Early preview on Shopify's commerce stack where Sidekick agents build bespoke views and apps for digital products, services, memberships and courses.",
+              "body": "Runs on the same Shopify commerce infrastructure as Shopify Admin and can be used alongside or instead of Admin as a malleable interface over the same store data. 3.5k likes, 3.3k bookmarks, 269 replies.",
+              "links": [
+                {
+                  "label": "Tobi Lutke's post",
+                  "url": "https://x.com/tobi/status/2135028385739080110"
+                },
+                {
+                  "label": "Shell preview",
+                  "url": "https://shell.app"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
