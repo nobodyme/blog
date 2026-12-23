@@ -3805,6 +3805,207 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-23",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Cloudflare warned of a 3,000% jump in incident response calls since December 1 as AI-powered attacks target staging, dev and test sites.",
+              "hook": "Agentic offensive frameworks turn routine error messages into attack guides and pivot from SQL injection to business-logic flaws on non-production sites.",
+              "body": "Cloudflare's Cloudforce One and REACT teams detail how attackers target non-production domains lacking edge defences, and outline mitigations including token-scoped rate limits and automated posture auditing. 710 likes, 814 bookmarks, 40 replies.",
+              "links": [
+                {
+                  "label": "Cloudflare's post",
+                  "url": "https://x.com/Cloudflare/status/2135438290358501488"
+                },
+                {
+                  "label": "Cloudflare blog",
+                  "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "Thariq curated a thread of creative AI-enabled art, games and interactive projects.",
+              "hook": "An 11-post collection highlighting builders creating distinct new aesthetics with AI by sweating interaction and visual details.",
+              "body": "Covers recent creative endeavours across art, games and interactive software shared by builders ahead of the holidays. 1,966 likes, 2,064 bookmarks, 100 replies.",
+              "links": [
+                {
+                  "label": "Thariq's post",
+                  "url": "https://x.com/trq212/status/2135416130495775173"
+                }
+              ]
+            },
+            {
+              "headline": "Google DeepMind published an early assessment of its real-time security oversight agent for autonomous AI.",
+              "hook": "Pairs rule-based security checks with selective AI reasoning to inspect agent actions before execution without slowing routine tasks.",
+              "body": "Addresses prompt injection and permission misuse when agents run commands, read untrusted pages or touch files across multi-step workflows. 679 likes, 162 bookmarks, 231 replies.",
+              "links": [
+                {
+                  "label": "Google DeepMind's post",
+                  "url": "https://x.com/GoogleDeepMind/status/2135379373309960493"
+                },
+                {
+                  "label": "DeepMind blog",
+                  "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+                }
+              ]
+            },
+            {
+              "headline": "Chris Tate showed an agent-written HTTP server in `zerolang` compiling to 984 bytes of proved machine code.",
+              "hook": "Answers localhost requests with no runtime, no libc and no compiler overhead in a default release build with no size tuning.",
+              "body": "A concrete demonstration of coding agents generating minimal, formally proved systems code. 205 likes, 78 bookmarks, 14 replies.",
+              "links": [
+                {
+                  "label": "Chris Tate's post",
+                  "url": "https://x.com/ctatedev/status/2135449167329714222"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Moonshot AI released Kimi K3.2 Flash, its first speed- and cost-optimised Flash model.",
+              "hook": "Ships with 1M context and native image and video inputs at $0.30/M input, $1.20/M output and $0.006/M cached input; API and open weights follow in coming weeks.",
+              "body": "Rolling out across Kimi Work, Kimi Code, Kimi.ai, the Kimi app and OpenCode Go, and designed to pair with K3.1 Pro as a parallel coding subagent for exploration, testing and verification. 11.9k likes, 1.7k bookmarks, 497 replies.",
+              "links": [
+                {
+                  "label": "Kimi's post",
+                  "url": "https://x.com/Kimi_Moonshot/status/2135195945151471724"
+                },
+                {
+                  "label": "Tech blog",
+                  "url": "https://kimi.ai/blog/kimi-k3-2-flash"
+                }
+              ]
+            },
+            {
+              "headline": "Zyphra open-sourced ZONOS3-Small, a 61B-parameter MoE unified audio model under Apache 2.0.",
+              "hook": "Runs 3.9B active parameters for TTS with freeform tags, expressive ASR and audio understanding across 195 languages, with 0.6 to 0.85s first-audio latency.",
+              "body": "Quantised weights fit on a single 80GB GPU, with Day-0 serving support in SGLang-Omni and vLLM-Omni. 608 likes, 589 bookmarks, 29 replies.",
+              "links": [
+                {
+                  "label": "Zyphra's post",
+                  "url": "https://x.com/ZyphraAI/status/2135482871704134108"
+                },
+                {
+                  "label": "Zyphra blog",
+                  "url": "https://zyphra.com/our-work/zonos3-small"
+                },
+                {
+                  "label": "Hugging Face",
+                  "url": "https://huggingface.co/Zyphra/ZONOS3-Small"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/zyphra/zonos3-small"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "Anthropic added Resumable Messages in public beta on the Messages API.",
+              "hook": "Lets one assistant turn span multiple requests via a resumption token when hitting output or time limits, handled automatically by the latest SDKs.",
+              "body": "Useful for long research or analysis turns that stop at max_tokens, server timeouts or pause_turn; each resume bills prompt plus earlier output as input. 1,095 likes, 169 bookmarks, 75 replies.",
+              "links": [
+                {
+                  "label": "ClaudeDevs's post",
+                  "url": "https://x.com/ClaudeDevs/status/2135465622318596371"
+                },
+                {
+                  "label": "API docs",
+                  "url": "https://platform.claude.com/docs/en/build-with-claude/resumption"
+                }
+              ]
+            },
+            {
+              "headline": "Vercel launched Batch Processing in beta on AI Gateway.",
+              "hook": "Streams async jobs to OpenAI and Anthropic batch APIs with zero payload storage on Vercel, drop-in `baseURL` support and up to 50% lower token costs at 0% markup.",
+              "body": "Targets evaluations, classification and bulk extraction finishing within 24 hours, with completion webhooks via the AI SDK. 59 likes, 19 bookmarks, 4 replies.",
+              "links": [
+                {
+                  "label": "Vercel Developers's post",
+                  "url": "https://x.com/vercel_dev/status/2135499179690430715"
+                },
+                {
+                  "label": "Vercel changelog",
+                  "url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway"
+                }
+              ]
+            },
+            {
+              "headline": "Anthropic rolled out Saved Logins for Claude in beta on Mac and iOS.",
+              "hook": "Lets Claude and Claude Duet sign in to saved sites mid-task with per-sign-in approval by default; available on Pro, Max and Ultra plans in the US.",
+              "body": "Removes login bottlenecks during autonomous multi-step browser workflows while keeping user confirmation on by default. 11.0k likes, 2.6k bookmarks, 551 replies.",
+              "links": [
+                {
+                  "label": "Claude's post",
+                  "url": "https://x.com/claudeai/status/2135407515081064800"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Addy Osmani argued that internal agent-built team apps are a better product roadmap than traditional backlogs.",
+              "hook": "One- or two-person teams can profitably serve small markets if they solve the full workflow problem behind a teammate's workaround rather than copying a tiny app.",
+              "body": "Highlights how coding agents shift software's bottleneck from writing code to articulating product problems, system design and assumption verification. 657 likes, 460 bookmarks, 66 replies.",
+              "links": [
+                {
+                  "label": "Addy Osmani's post",
+                  "url": "https://x.com/addyosmani/status/2135477690685902962"
+                }
+              ]
+            },
+            {
+              "headline": "Mark Ajzenstadt broke down how AI is repricing consulting, offshoring, BPO and dev agencies.",
+              "hook": "Points to steep drawdowns across Accenture, Cognizant, TCS, Infosys, Wipro, Endava and EPAM, while warning buyers against hourly-billed AI rebrands.",
+              "body": "Argues AI broke both headcount billing and political cover for traditional IT services, while weekend AI agencies fail against legacy ERPs. 60 likes, 45 bookmarks, 17 replies.",
+              "links": [
+                {
+                  "label": "Mark Ajzenstadt's post",
+                  "url": "https://x.com/mardehaym/status/2135418091874173048"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "David K",
+              "likes": 162,
+              "prompt": "Did you do anything hacky to make the tests pass?",
+              "why": "A fast post-implementation check that catches coding agents papering over bugs with brittle mocks, weakened assertions or hardcoded edge cases.",
+              "links": [
+                {
+                  "label": "David K's post",
+                  "url": "https://x.com/DavidKPiano/status/2135414594336403780"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
