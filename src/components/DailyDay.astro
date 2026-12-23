@@ -615,19 +615,21 @@ const dayLink = (dir: "prev" | "next") => {
       queueHint()
     })
 
-    // Return opens the poster in front in a new tab, as a click on it does, and
-    // as Return does in the SkySlip app. Only when nothing has focus: a focused
+    // Space opens the poster in front in a new tab, as a click on it does, and
+    // as Space does in the SkySlip app. Only when nothing has focus: a focused
     // link or button (List / Cards, Copy, Show full prompt, a menu) keeps
-    // Return for itself.
+    // Space for itself.
     document.addEventListener("keydown", e => {
-      if (e.key !== "Enter" || e.repeat || e.isComposing) return
+      if (e.key !== " " || e.isComposing) return
       if (root.dataset.view !== "cards" || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
       if ((e.target as Element).closest?.("a, button, input, textarea, select, summary, [contenteditable], [role]")) return
       // With the site header showing, no poster is in front yet
       if (feed.hasAttribute("data-loose")) return
       const link = posters[current()]?.querySelector<HTMLAnchorElement>(".daily-item-link")
       if (!link) return
+      // Held down, Space opens it once, and its repeats don't scroll the page
       e.preventDefault()
+      if (e.repeat) return
       // A mouse drag that ended off a link leaves `dragged` set, and the click
       // guard below would swallow this click as the end of that drag.
       dragged = false
