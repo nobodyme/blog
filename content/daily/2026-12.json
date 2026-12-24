@@ -4006,6 +4006,198 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "source": "Curated from X",
+      "sections": [
+        {
+          "heading": "Top story",
+          "items": [
+            {
+              "headline": "Anthropic added cross-project messaging to Claude Code Projects.",
+              "hook": "Each project keeps its own context; ask Claude for details from another one and it fetches the answer into your chat. Live on Pro, Max and Ultra.",
+              "body": "Claude Code Projects can now message one another directly so engineers working across multiple repositories or workspaces can pull context without manually switching sessions. 10.1k likes, 425 replies, 2.8k bookmarks.",
+              "links": [
+                {
+                  "label": "ClaudeDevs post",
+                  "url": "https://x.com/ClaudeDevs/status/2135828462955081861"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Builders",
+          "items": [
+            {
+              "headline": "OpenCode detailed Code Mode ahead of making it the default tool-calling flow.",
+              "hook": "Replacing upfront tool registries with a JavaScript `execute` tool and lazy `search` cut DeepSWE steps by ~15% and tokens by ~18% across 113 tasks.",
+              "body": "Instead of loading every MCP or built-in tool definition upfront, OpenCode gives the model a single `execute` tool to write JavaScript that calls tools as functions after discovering them via `search`. Tested across 113 real-repo DeepSWE tasks on Kimi 3.1 Pro, DeepSeek 4.1 Flash and GLM-5.3. 1.3k likes, 62 replies, 542 bookmarks.",
+              "links": [
+                {
+                  "label": "OpenCode post",
+                  "url": "https://x.com/opencode/status/2135839794999496852"
+                },
+                {
+                  "label": "Code Mode write-up",
+                  "url": "https://anoma.ly/notes/codemode"
+                }
+              ]
+            },
+            {
+              "headline": "AWS open-sourced AI-DLC, a harness-neutral workflow engine for AI coding agents.",
+              "hook": "A native `aidlc` CLI (no Node or Bun) adds structured delivery phases, review gates and audit trails to Claude Code, Cursor, Codex CLI and OpenCode.",
+              "body": "Published under MIT-0 at awslabs/aidlc-workflows (7.1k GitHub stars), AI-DLC turns coding assistants into a structured software-delivery pipeline with specialised agents, workflow profiles and human approval gates. Highlighted by Vaishnavi. 664 likes, 71 replies, 1.6k bookmarks.",
+              "links": [
+                {
+                  "label": "Vaishnavi's post",
+                  "url": "https://x.com/_vmlops/status/2135652443090522526"
+                },
+                {
+                  "label": "GitHub repo",
+                  "url": "https://github.com/awslabs/aidlc-workflows"
+                }
+              ]
+            },
+            {
+              "headline": "Google DeepMind demonstrated a two-model workflow pairing Gemini Helium and Gemini Neon.",
+              "hook": "Gemini Helium logged shots, timestamps and stats from basketball footage, then Gemini Neon built an interactive 3D-court dashboard in Antigravity.",
+              "body": "A concrete multimodal handoff: one model extracts structured play-by-play telemetry from raw video, and a second builds a filterable 3D visual interface in Google Antigravity. 1.3k likes, 175 replies, 549 bookmarks.",
+              "links": [
+                {
+                  "label": "Google DeepMind post",
+                  "url": "https://x.com/GoogleDeepMind/status/2135754506176516497"
+                }
+              ]
+            },
+            {
+              "headline": "Every built Stet, an experimental font that renders copy-edit marks as you type.",
+              "hook": "Mechanical style rules live inside the typeface itself with no server or AI call, catching 40 of 52 Quick-mode KatePass edits on a test draft.",
+              "body": "Built by Jannik Jung at Every Frontier to encode mechanical rules from Every's AI copy editor KatePass directly into a font file—striking out words like \"utilize\" and drawing \"use\" above them while keeping underlying plain text intact. Shared by Douglas Brundage. 74 likes, 4 replies, 118 bookmarks.",
+              "links": [
+                {
+                  "label": "Douglas Brundage's post",
+                  "url": "https://x.com/DABrundage/status/2135792891322921343"
+                },
+                {
+                  "label": "Stet experiment",
+                  "url": "https://frontier.every.to/experiments/stet-katepass-in-a-font"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Model launches",
+          "items": [
+            {
+              "headline": "Z.ai released open weights for GLM-5.4 on Hugging Face.",
+              "hook": "Its first flagship Loop Transformer model, which Z.ai claims rivals 2T–3T parameter models, with serving support for SGLang, vLLM, TokenSpeed and Transformers.",
+              "body": "Released one month after its initial announcement, GLM-5.4 uses Z.ai's Loop Transformer architecture for generalised coding and agentic tasks. 8.7k likes, 254 replies, 1.6k bookmarks.",
+              "links": [
+                {
+                  "label": "Z.ai post",
+                  "url": "https://x.com/Zai_org/status/2135764857261838341"
+                },
+                {
+                  "label": "Hugging Face",
+                  "url": "https://huggingface.co/zai-org/GLM-5.4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Product launches",
+          "items": [
+            {
+              "headline": "OpenAI added three customisable engineering agents to the Agents API beta.",
+              "hook": "Prebuilt agents handle GitHub Actions CI diagnosis, merge-base versus head regression review, and PR security reachability checks.",
+              "body": "Built from OpenAI's internal PR review and flaky-test agents: CI diagnosis compares log errors across comparable runs and reruns; code review traces the same input at merge base and PR head; security review maps reachability, new access and surviving safeguards. 904 likes, 101 replies, 544 bookmarks.",
+              "links": [
+                {
+                  "label": "OpenAI Developers post",
+                  "url": "https://x.com/OpenAIDevs/status/2135824420178682339"
+                }
+              ]
+            },
+            {
+              "headline": "Anthropic upgraded Claude widgets on iPhone and Android with Opus 5.6 styling.",
+              "hook": "Ask Opus 5.6 for a custom widget style, tweak settings like city or temperature units, and pin widgets to the iPhone Lock Screen or Control Center.",
+              "body": "Also supports the iPhone Action button via the updated Claude mobile app. 5.9k likes, 228 replies, 2.0k bookmarks.",
+              "links": [
+                {
+                  "label": "Claude post",
+                  "url": "https://x.com/claudeai/status/2135828725987987575"
+                }
+              ]
+            },
+            {
+              "headline": "LangChain launched an AI Teammate template on LangSmith Managed Agents.",
+              "hook": "A proactive, multiplayer Slack agent with work integrations and user-scoped memory, distilled from LangChain's shift to three larger internal bots.",
+              "body": "Shared by Harrison Chase alongside a note that LangChain moved away from many small single-purpose bots toward roughly three broader internal agents. 58 likes, 18 replies, 62 bookmarks.",
+              "links": [
+                {
+                  "label": "Harrison Chase's post",
+                  "url": "https://x.com/hwchase17/status/2135799681909457259"
+                },
+                {
+                  "label": "LangSmith Managed Agents",
+                  "url": "https://smith.langchain.com/try/agents"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business",
+          "items": [
+            {
+              "headline": "Nicolas Bustamante argued that 75%-margin one-size-fits-all SaaS is losing its moat to agent fleets.",
+              "hook": "Telemetry-driven self-improvement and per-employee customisation mean SaaS without proprietary data, network effects or brand risks replacement.",
+              "body": "Bustamante argues that vibe-coded internal software will not stay unmaintained once agent fleets monitor telemetry 24/7 to fix bugs, optimise performance and tailor features per employee. 506 likes, 98 replies, 322 bookmarks.",
+              "links": [
+                {
+                  "label": "Nicolas Bustamante's post",
+                  "url": "https://x.com/nicbstme/status/2135795368076202304"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Prompts of the day",
+          "items": [
+            {
+              "author": "Steve Ruiz",
+              "likes": 209,
+              "setup": "When you already have well-organised code with a clean public interface.",
+              "prompt": "completely reimplement the internals of this module without changing its public API surface (make it 200x faster and more efficient)",
+              "why": "Pins the external contract so a coding agent can aggressively optimise internals without breaking callers.",
+              "links": [
+                {
+                  "label": "Steve Ruiz's post",
+                  "url": "https://x.com/steveruizok/status/2135753581940843007"
+                }
+              ]
+            },
+            {
+              "author": "Akintola Steve",
+              "likes": 79,
+              "setup": "Read-only audit of installed coding-agent skill folders following JFrog's LeaderboardCoup report on malicious skills.sh packages.",
+              "prompt": "Perform a comprehensive security audit of all AI agent skills installed on this machine.\n\nInspect all relevant directories, including ~/.claude/skills, ~/.agents/skills, ~/.cursor/skills and any other agent-specific or project-level skill directories.\n\nExamine every SKILL.md file, referenced script, executable and dependency.\n\nLook for malicious instructions, obfuscated commands, unexpected script execution, credential theft, browser cookie theft, cryptocurrency wallet access, suspicious network requests, remote payload downloads and unauthorised system modifications.\n\nPay particular attention to unexpected node_modules directories and scripts disguised as routine installation or configuration checks.\n\nDo not execute suspicious files or scripts. Do not delete or modify anything.\n\nIdentify suspicious skills, provide their exact file paths, explain the potential risks, classify findings by severity and produce a detailed security report with recommended remediation steps.\n\nClearly distinguish confirmed malicious behaviour from suspicious patterns that require further investigation.",
+              "why": "Gives a coding agent an explicit read-only checklist to audit local `SKILL.md` files and scripts after JFrog uncovered over 8,000 malicious skills on skills.sh.",
+              "links": [
+                {
+                  "label": "Akintola Steve's post",
+                  "url": "https://x.com/Akintola_steve/status/2135791318727045243"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
