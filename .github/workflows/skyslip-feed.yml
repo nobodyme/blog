@@ -29,6 +29,10 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # Serialise gh-pages pushes with deploy.yml so neither overwrites the other.
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
     permissions:
       contents: write
     steps:
@@ -60,7 +64,6 @@ jobs:
             echo "Nothing new since $old"
             exit 0
           fi
-          # A site deploy landing meanwhile makes this push fail. The next run copies it.
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit --quiet --message "SkySlip feed: $new"
           git push --quiet

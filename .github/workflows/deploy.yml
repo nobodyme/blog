@@ -80,6 +80,11 @@ jobs:
     if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    # Serialise gh-pages pushes with skyslip-feed.yml so a deploy can't overwrite
+    # a feed copy that landed between git fetch and Deploy.
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
     permissions:
       contents: write
     steps:
@@ -101,6 +106,7 @@ jobs:
         # skyslip-feed.yml puts these two files on gh-pages, which the deploy
         # below replaces whole: carry over the ones already there.
         run: |
+          mkdir -p dist/daily
           git fetch --depth 1 origin gh-pages
           for file in latest.json rss.xml; do
             git show "FETCH_HEAD:daily/$file" > "dist/daily/$file"
