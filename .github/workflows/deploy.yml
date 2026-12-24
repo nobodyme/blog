@@ -14,6 +14,7 @@ on:
       - '.gitignore'
       - '.prettierrc'
       - '.prettierignore'
+      - '.github/workflows/skyslip-feed.yml'
       - 'giscus.json' # read by giscus.app from the repo, not by the build
   # No pull_request trigger: nothing runs when a PR is opened or updated.
   workflow_dispatch:
@@ -96,6 +97,16 @@ jobs:
           test -f dist/.nojekyll || { echo "dist/.nojekyll is missing"; exit 1; }
           grep -qx 'thecuriousengineer.dev' dist/CNAME || { echo "dist/CNAME is missing or wrong"; exit 1; }
 
+      - name: Keep SkySlip's feed
+        # skyslip-feed.yml puts these two files on gh-pages, which the deploy
+        # below replaces whole: carry over the ones already there.
+        run: |
+          git fetch --depth 1 origin gh-pages
+          for file in latest.json rss.xml; do
+            git show "FETCH_HEAD:daily/$file" > "dist/daily/$file"
+            test -s "dist/daily/$file"
+          done
+
       - name: Deploy
         # Pinned to a commit because this third-party action runs with write access.
         uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
@@ -140,7 +151,7 @@ jobs:
             sleep 10
           done
           failed=0
-          for path in "${assets[@]}" /rss.xml /daily/rss.xml; do
+          for path in "${assets[@]}" /rss.xml /daily/latest.json /daily/rss.xml; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "${origin}${path}")
             echo "${code} ${path}"
             [ "$code" = 200 ] || failed=1

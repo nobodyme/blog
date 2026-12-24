@@ -1,0 +1,66 @@
+name: SkySlip feed
+
+# Copies SkySlip's news feed to where it used to be built, straight onto gh-pages
+# without building the site. SkySlip up to 1.0.9 only knows
+# https://thecuriousengineer.dev/daily/latest.json, and some feed readers still
+# have /daily/rss.xml. The feed is built in github.com/thatnaveenguy/skyslip.
+on:
+  schedule:
+    # A new day lands around 03:15 UTC (8:45 AM IST), so look often until 05:00,
+    # then every 3 hours for corrections. Nothing is pushed when nothing changed.
+    - cron: '7,17,27,37,47,57 3-4 * * *'
+    - cron: '7 */3 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/skyslip-feed.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skyslip-feed
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout gh-pages
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+
+      - name: Copy the feed if it changed
+        env:
+          FROM: https://skyslip.thecuriousengineer.dev
+        run: |
+          mkdir -p daily
+          for file in latest.json rss.xml; do
+            curl -fsS --proto '=https' --max-time 30 --retry 3 --retry-all-errors "$FROM/$file" -o "$RUNNER_TEMP/$file"
+          done
+          # Never swap a good feed for a broken or older one.
+          newest() { jq -er 'select(.version == 1) | .days[0] | select(.sections | length > 0) | .date' "$1"; }
+          new="$(newest "$RUNNER_TEMP/latest.json")"
+          old="$(newest daily/latest.json || true)"
+          if [[ "$new" < "$old" ]]; then
+            echo "::error::The feed's newest day is $new, older than the $old here"
+            exit 1
+          fi
+          xmllint --version > /dev/null 2>&1 && xmllint --noout "$RUNNER_TEMP/rss.xml"
+          cp "$RUNNER_TEMP/latest.json" "$RUNNER_TEMP/rss.xml" daily/
+          git add daily/latest.json daily/rss.xml
+          if git diff --cached --quiet; then
+            echo "Nothing new since $old"
+            exit 0
+          fi
+          # A site deploy landing meanwhile makes this push fail. The next run copies it.
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --quiet --message "SkySlip feed: $new"
+          git push --quiet

@@ -12,7 +12,12 @@ import { site, url } from "../site.js"
 import type { ComponentProps } from "astro/types"
 
 /** Page name (the site name is appended by <Seo>; omit on the home page) and share metadata. */
-type Props = ComponentProps<typeof Seo>
+type Props = ComponentProps<typeof Seo> & {
+  /** The page's own RSS feed, in place of the Blog posts feed. */
+  feed?: { title: string; href: string }
+}
+
+const { feed = { title: `${site.title} · Blog`, href: url("rss.xml") }, ...seo } = Astro.props
 
 const isRootPath = Astro.url.pathname === url()
 const path = Astro.url.pathname
@@ -20,11 +25,9 @@ const section = path.startsWith(url("liked-posts"))
   ? "liked"
   : path.startsWith(url("about"))
     ? "about"
-    : path.startsWith(url("daily"))
-      ? "daily"
-      : path.startsWith(url("products"))
-        ? "products"
-        : "blog"
+    : path.startsWith(url("products"))
+      ? "products"
+      : "blog"
 const iconSizes = [48, 72, 96, 144, 192, 256, 384, 512]
 ---
 
@@ -51,7 +54,7 @@ const iconSizes = [48, 72, 96, 144, 192, 256, 384, 512]
       } catch (e) {}
     </script>
     <link rel="preload" as="font" type="font/woff2" href={interLatinWoff2} crossorigin />
-    <Seo {...Astro.props} />
+    <Seo {...seo} />
     {
       import.meta.env.PROD && (
         // Analytics count readers of the live site only. It is skipped on any
@@ -81,15 +84,8 @@ const iconSizes = [48, 72, 96, 144, 192, 256, 384, 512]
         </script>
       )
     }
-    {
-      // How feed readers find a section's feed from its URL: Daily pages offer
-      // the Daily feed, and the rest of the site offers the Blog posts feed.
-      section === "daily" ? (
-        <link rel="alternate" type="application/rss+xml" title={`${site.title} · Daily`} href={url("daily/rss.xml")} />
-      ) : (
-        <link rel="alternate" type="application/rss+xml" title={`${site.title} · Blog`} href={url("rss.xml")} />
-      )
-    }
+    {/* How feed readers find the feed from a page's URL */}
+    <link rel="alternate" type="application/rss+xml" title={feed.title} href={feed.href} />
     <link rel="icon" href={url("favicon-32x32.png")} type="image/png" />
     <link rel="manifest" href={url("manifest.webmanifest")} crossorigin="anonymous" />
     {

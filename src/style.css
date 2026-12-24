@@ -25,7 +25,7 @@ body {
 }
 
 /* Faint dot grid behind the header, ending at the header's bottom edge, so it's
-   gone before the Daily bar and the page content. Sized to the header itself, so
+   gone before the page content. Sized to the header itself, so
    it ends there at every screen width. The fade's ellipse is taller than the
    header (140%), so the bottom rows of dots still show instead of fading out
    two rows early; no row falls on the cut, so there's no hard edge. One CSS
@@ -530,7 +530,7 @@ a:focus-visible {
   fill: currentColor;
 }
 
-/* Visible to screen readers only (the home page's heading, Daily's "Copied") */
+/* Visible to screen readers only (the home page's heading) */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -688,76 +688,18 @@ a:focus-visible {
 .post-list {
   list-style: none;
   margin-top: 0;
-  /* Starts on the content column's edge, with the logo, the Daily bar and
-     "6 posts" (the generic `ol` rule would indent it 20px) */
+  /* Starts on the content column's edge, with the logo and "6 posts" (the generic `ol` rule would indent it 20px) */
   padding-left: 0;
 }
 
-/* The one-line link to the newest Daily, above the posts on the home page */
-.daily-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spacing-1) var(--spacing-3);
-  /* Starts on the content column's edge, like the post titles, and ends at the
-     page margin like the header. */
-  margin: 0 0 var(--spacing-8);
-  padding: var(--spacing-3);
-  border-radius: 10px;
-  background: var(--color-background-secondary);
-  color: var(--color-text-muted);
-  font-size: var(--fontSize-0);
-  text-decoration: none;
-  transition: transform 160ms var(--ease-out);
-}
-
-.daily-bar:hover,
-.daily-bar:focus {
-  text-decoration: none;
-}
-
-.daily-bar:active {
-  transform: scale(0.98);
-}
-
-.daily-bar-dot {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--bino-blush);
-}
-
-.daily-bar-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.daily-bar b {
-  color: var(--color-heading);
-  font-weight: var(--fontWeight-semibold);
-}
-
-.daily-bar-go {
-  color: var(--color-link);
-  font-weight: var(--fontWeight-semibold);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .daily-bar:active {
-    transform: none;
-  }
-}
-
 /* "6 posts" and the RSS link, above the post list. Lines up with the post titles,
-   24px below the Daily bar (its 32px margin, less 8px) and 32px above the first
-   post, so the count reads as the list's label rather than part of a post. */
+   32px above the first post, so the count reads as the list's label rather than part of a post. */
 .post-list-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: var(--spacing-3);
-  margin: calc(-1 * var(--spacing-2)) 0 var(--spacing-8);
+  margin: 0 0 var(--spacing-8);
   color: var(--color-text-lighter);
   font-size: var(--fontSize-0);
 }
