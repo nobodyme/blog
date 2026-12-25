@@ -22,3 +22,4 @@
 - Things could be done in parallel: use a worktree unless I say otherwise.
 - Offer to raise a PR for typos you find, even when we are working on some other task.
 - When a task ends, stop the dev/preview servers you started.
+- Preview with `npm run preview -- --port <n>`, not `npx astro preview`: it stops if an old server still has the port, which otherwise hangs every request to `localhost`. Before serving any other way (`python3 -m http.server`), check the port is free with `lsof -nP -iTCP:<n> -sTCP:LISTEN`. Give `curl` a limit (`--max-time 10`).
