@@ -157,7 +157,7 @@ const search = {
   /* Cards, fanned out */
   .fan {
     position: relative;
-    width: 200px;
+    width: min(200px, 68%);
     height: 180px;
     margin: auto auto -20px;
   }
@@ -170,15 +170,15 @@ const search = {
   }
 
   .fan i:nth-child(1) {
-    transform: rotate(12deg) translate(44px, 14px);
+    transform: rotate(9deg) translate(22px, 34px);
   }
 
   .fan i:nth-child(2) {
-    transform: rotate(6deg) translate(24px, 5px);
+    transform: rotate(5deg) translate(12px, 20px);
   }
 
   .fan i:nth-child(3) {
-    transform: rotate(-7deg) translate(-26px, 6px);
+    transform: rotate(-8deg) translate(-20px, 28px);
   }
 
   .fan b {
@@ -282,10 +282,20 @@ const search = {
   }
 
   .search {
+    position: relative;
     padding: 14px 14px 0;
     background: #000000;
     color: #f0f6fc;
     font: 600 12.5px/1.45 var(--font-body);
+  }
+
+  /* The results fade out, so no line is cut through its letters */
+  .search::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 44px;
+    background: linear-gradient(rgb(0 0 0 / 0), #000000 85%);
   }
 
   .search span {
