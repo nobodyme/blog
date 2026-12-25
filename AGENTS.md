@@ -21,4 +21,4 @@
 - Local main could be out of date: always pull the latest main and branch your work from it.
 - Things could be done in parallel: use a worktree unless I say otherwise.
 - Offer to raise a PR for typos you find, even when we are working on some other task.
-- When a task ends, stop the dev/preview servers you started.
+- When a task ends, stop the dev/preview servers you started, and shut down the iOS Simulator if you booted it (`xcrun simctl shutdown <udid>`; closing its window isn't enough). Left booted, it keeps over 3 GB of memory.

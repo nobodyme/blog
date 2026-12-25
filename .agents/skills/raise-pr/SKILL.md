@@ -19,4 +19,4 @@ description: Checklist for opening, updating and finishing a blog pull request, 
 
 - GitHub Pages caches pages and CSS for ~10 min. After the deploy, check prod with `?v=<sha>` before deciding it's broken. A fix isn't done until it works on the live site.
 - PRs are squash-merged, so `git branch --merged` gets it wrong. Check `gh pr view` before deleting a branch or worktree.
-- Stop the dev/preview servers you started, and remove the worktree once `gh pr view` says merged.
+- Stop the dev/preview servers you started, shut down the simulator if you booted it, and remove the worktree once `gh pr view` says merged.
