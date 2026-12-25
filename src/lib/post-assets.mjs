@@ -2,6 +2,7 @@
 // are published at /<path relative to content/blog>. Shared by the build
 // hook and the dev-server middleware in astro.config.mjs, and by the
 // rehype-images plugin that links to them, so all three agree on the rules.
+import crypto from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 import sharp from "sharp"
@@ -69,37 +70,64 @@ export function listPostAssets(postsDir, dir = postsDir) {
 export const MAX_PHOTO_SIDE = 2000
 
 /**
- * Write the published copy of a post asset. As gatsby-remark-images did,
- * full-size JPEG/PNG copies are re-encoded (JPEG q50 progressive, PNG palette)
- * and rotated upright according to their EXIF orientation; other files are copied.
- * JPEGs (photos) are also capped at MAX_PHOTO_SIDE. PNGs are left at full size:
- * they are screenshots and diagrams whose text must stay readable when zoomed.
+ * How photos and screenshots are re-encoded, as gatsby-remark-images did: JPEG
+ * q50 progressive, PNG palette, both rotated upright according to their EXIF
+ * orientation. JPEGs (photos) are also capped at MAX_PHOTO_SIDE. PNGs are left at
+ * full size: they are screenshots and diagrams whose text must stay readable
+ * when zoomed.
+ */
+const JPEG = {
+  resize: {
+    width: MAX_PHOTO_SIDE,
+    height: MAX_PHOTO_SIDE,
+    fit: /** @type {const} */ ("inside"),
+    withoutEnlargement: true,
+  },
+  output: { quality: 50, progressive: true },
+}
+const PNG = { output: { palette: true, quality: 50, compressionLevel: 9 } }
+
+/**
+ * Write the published copy of a post asset: JPEGs and PNGs are re-encoded (see
+ * above), other files are copied.
+ *
+ * Re-encoding was most of the build's time, so its results are kept in cacheDir,
+ * named after everything that decides them: the source's bytes, the settings and
+ * the sharp version. Changing any of those makes a new entry, so an entry never
+ * goes stale.
  * @param {string} src absolute source path
  * @param {string} dest absolute destination path
+ * @param {string} cacheDir absolute path of the cache folder
  */
-export async function publishPostAsset(src, dest) {
+export async function publishPostAsset(src, dest, cacheDir) {
   fs.mkdirSync(path.dirname(dest), { recursive: true })
   const ext = path.extname(src).toLowerCase()
+  const isJpeg = ext === ".jpg" || ext === ".jpeg"
   try {
-    if (ext === ".jpg" || ext === ".jpeg") {
-      await sharp(src)
-        .rotate()
-        .resize({
-          width: MAX_PHOTO_SIDE,
-          height: MAX_PHOTO_SIDE,
-          fit: "inside",
-          withoutEnlargement: true,
-        })
-        .jpeg({ quality: 50, progressive: true })
-        .toFile(dest)
-    } else if (ext === ".png") {
-      await sharp(src)
-        .rotate()
-        .png({ palette: true, quality: 50, compressionLevel: 9 })
-        .toFile(dest)
-    } else {
+    if (!isJpeg && ext !== ".png") {
       fs.copyFileSync(src, dest)
+      return
     }
+    const source = fs.readFileSync(src)
+    const key = crypto
+      .createHash("sha256")
+      .update(JSON.stringify([isJpeg ? JPEG : PNG, sharp.versions]))
+      .update(source)
+      .digest("hex")
+    const cached = path.join(cacheDir, key + (isJpeg ? ".jpg" : ".png"))
+    if (!fs.existsSync(cached)) {
+      const image = sharp(source).rotate()
+      const encoded = isJpeg
+        ? image.resize(JPEG.resize).jpeg(JPEG.output)
+        : image.png(PNG.output)
+      fs.mkdirSync(cacheDir, { recursive: true })
+      // Written under another name first, so a build that's stopped halfway
+      // can't leave half an image for the next one to publish.
+      const partial = `${cached}.${process.pid}.tmp`
+      await encoded.toFile(partial)
+      fs.renameSync(partial, cached)
+    }
+    fs.copyFileSync(cached, dest)
   } catch (error) {
     throw new Error(`Could not publish post asset ${src}: ${error.message}`, {
       cause: error,
