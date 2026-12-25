@@ -1,14 +1,10 @@
 ---
 // Products: a card per app, and one for what's next.
-import ButtonLink from "../../components/ButtonLink.astro"
 import NotchDemo from "../../components/NotchDemo.astro"
 import SkySlipIcon from "../../components/SkySlipIcon.astro"
 import Layout from "../../layouts/Layout.astro"
-import { getDays } from "../../lib/daily"
 import { skyslip } from "../../lib/products"
-import { url } from "../../site.js"
 
-const [latestDay] = await getDays()
 // TODO: a subtitle for Products, still to be written. Put it here, then uncomment
 // the <p> under the heading and pass it to Layout as `description` (without one,
 // the page uses the site's description).
@@ -23,13 +19,9 @@ const [latestDay] = await getDays()
 
   <div class="products">
     <article class="product">
-      {
-        latestDay && (
-          <a class="product-shot" href={skyslip.href} tabindex="-1" aria-hidden="true">
-            <NotchDemo day={latestDay} height={230} />
-          </a>
-        )
-      }
+      <div class="product-shot" aria-hidden="true">
+        <NotchDemo height={230} />
+      </div>
       <div class="product-info">
         <div class="product-name">
           <SkySlipIcon size={44} />
@@ -37,10 +29,6 @@ const [latestDay] = await getDays()
           <span class="product-tag">macOS</span>
         </div>
         <p>{skyslip.pitch}</p>
-        <div class="product-actions">
-          <ButtonLink href={skyslip.href}>Learn more</ButtonLink>
-          <ButtonLink href={url("daily/")} variant="secondary">Read today's Daily</ButtonLink>
-        </div>
       </div>
     </article>
 
@@ -77,6 +65,7 @@ const [latestDay] = await getDays()
   }
 
   .product {
+    position: relative;
     display: grid;
     gap: var(--spacing-5);
     padding: var(--spacing-4);
@@ -84,30 +73,46 @@ const [latestDay] = await getDays()
     border-radius: 18px;
   }
 
-  .product-shot {
-    display: block;
-    border-radius: 14px;
+  /* The whole card opens the app's page: the name's link is stretched over it.
+     It dips under a finger, so a tap shows it landed. */
+  .product:has(h2 a) {
+    transition:
+      transform 160ms var(--ease-out),
+      border-color 160ms var(--ease-out);
   }
 
-  /* The screenshot and the name are links too: they dip under a finger like
-     the buttons below them, so a tap shows it landed. */
-  .product-shot,
-  .product h2 a {
-    transition: transform 160ms var(--ease-out);
+  .product h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
   }
 
-  .product h2 a {
-    display: inline-block;
+  .product h2 a:focus-visible {
+    outline: none;
   }
 
-  .product-shot:active,
-  .product h2 a:active {
-    transform: scale(0.98);
+  .product h2 a:focus-visible::after {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .product:has(h2 a:hover) {
+      border-color: var(--color-text-lighter);
+    }
+
+    .product h2 a:hover {
+      text-decoration: none;
+    }
+  }
+
+  .product:has(h2 a:active) {
+    transform: scale(0.99);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .product-shot:active,
-    .product h2 a:active {
+    .product:has(h2 a:active) {
       transform: none;
     }
   }
@@ -153,13 +158,6 @@ const [latestDay] = await getDays()
     font-weight: var(--fontWeight-semibold);
     letter-spacing: 0.04em;
     text-transform: uppercase;
-  }
-
-  .product-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-2) var(--spacing-3);
-    margin-top: var(--spacing-1);
   }
 
   .product-soon {

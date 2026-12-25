@@ -14,6 +14,7 @@ on:
       - '.gitignore'
       - '.prettierrc'
       - '.prettierignore'
+      - '.github/workflows/skyslip-feed.yml'
       - 'giscus.json' # read by giscus.app from the repo, not by the build
   # No pull_request trigger: nothing runs when a PR is opened or updated.
   workflow_dispatch:
@@ -79,6 +80,11 @@ jobs:
     if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    # Serialise gh-pages pushes with skyslip-feed.yml so a deploy can't overwrite
+    # a feed copy that landed between git fetch and Deploy.
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
     permissions:
       contents: write
     steps:
@@ -95,6 +101,15 @@ jobs:
         run: |
           test -f dist/.nojekyll || { echo "dist/.nojekyll is missing"; exit 1; }
           grep -qx 'thecuriousengineer.dev' dist/CNAME || { echo "dist/CNAME is missing or wrong"; exit 1; }
+
+      - name: Keep SkySlip's feed
+        # Temporary bridge while SkySlip ≤ 1.0.9 updates: skyslip-feed.yml puts
+        # latest.json on gh-pages, which the deploy below replaces whole.
+        run: |
+          mkdir -p dist/daily
+          git fetch --depth 1 origin gh-pages
+          git show "FETCH_HEAD:daily/latest.json" > "dist/daily/latest.json"
+          test -s "dist/daily/latest.json"
 
       - name: Deploy
         # Pinned to a commit because this third-party action runs with write access.
@@ -140,7 +155,7 @@ jobs:
             sleep 10
           done
           failed=0
-          for path in "${assets[@]}" /rss.xml /daily/rss.xml; do
+          for path in "${assets[@]}" /rss.xml /daily/latest.json; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "${origin}${path}")
             echo "${code} ${path}"
             [ "$code" = 200 ] || failed=1

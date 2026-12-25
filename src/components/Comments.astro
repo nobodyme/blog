@@ -1,25 +1,14 @@
 ---
 // Giscus comments, kept in GitHub Discussions. A post's thread is found by the
-// page's pathname, so each post has its own. Pass `term` to tie a page to one
-// fixed thread instead, whatever its URL: every Daily page shares "Feedback on
-// Daily". Strict matching finds that thread by a hash of the term, so a
-// discussion whose title only contains the term can't be picked by mistake.
-interface Props {
-  heading?: string
-  term?: string
-}
-
-const { heading = "Comments", term } = Astro.props
+// page's pathname, so each post has its own.
 ---
 
-<div class="comment-container" data-term={term}>
-  <h4>{heading}</h4>
+<div class="comment-container">
+  <h4>Comments</h4>
   <p>
-    <slot>
-      Want to share feedback, or discuss further ideas? Feel free to leave a comment here! This comment thread directly
-      maps to a <a href="https://github.com/thatnaveenguy/blog/discussions/categories/post-comments">discussion on GitHub</a>,
-      so you can also comment there if you prefer.
-    </slot>
+    Want to share feedback, or discuss further ideas? Feel free to leave a comment here! This comment thread directly
+    maps to a <a href="https://github.com/thatnaveenguy/blog/discussions/categories/post-comments">discussion on GitHub</a>,
+    so you can also comment there if you prefer.
   </p>
   <div class="giscus"></div>
 </div>
@@ -30,7 +19,6 @@ const { heading = "Comments", term } = Astro.props
   ;(function () {
     var box = document.currentScript.previousElementSibling
     var here = document.currentScript
-    var term = box.dataset.term
 
     function load() {
       var picked = document.documentElement.dataset.theme
@@ -41,7 +29,7 @@ const { heading = "Comments", term } = Astro.props
         "data-repo": "thatnaveenguy/blog",
         "data-repo-id": "MDEwOlJlcG9zaXRvcnkzNjU3NTQxMTI=",
         "data-category-id": "DIC_kwDOFcz3AM4CA8kh",
-        "data-mapping": term ? "specific" : "pathname",
+        "data-mapping": "pathname",
         "data-theme": picked === "light" || picked === "dark" ? picked : "preferred_color_scheme",
         "data-reactions-enabled": "1",
         "data-emit-metadata": "0",
@@ -51,18 +39,13 @@ const { heading = "Comments", term } = Astro.props
         "data-loading": "lazy",
         crossorigin: "anonymous",
       }
-      if (term) {
-        attrs["data-term"] = term
-        attrs["data-strict"] = "1"
-      }
       for (var k in attrs) s.setAttribute(k, attrs[k])
       s.async = true
       here.after(s)
     }
 
     // Giscus's own script waits too, until the reader is a screen or so away, so a
-    // visit that never scrolls down never fetches it. A box that's hidden (Daily's
-    // Cards view) never comes near, so it loads only once it's shown.
+    // visit that never scrolls down never fetches it.
     if (!("IntersectionObserver" in window)) load()
     else {
       var seen = new IntersectionObserver(

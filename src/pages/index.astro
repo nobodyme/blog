@@ -2,12 +2,10 @@
 import { getCollection } from "astro:content"
 import FeedLink from "../components/FeedLink.astro"
 import Layout from "../layouts/Layout.astro"
-import { getDays, shortDate, stories } from "../lib/daily"
 import { excerpt, shortPostDate } from "../lib/text.js"
 import { site, url } from "../site.js"
 
 const posts = (await getCollection("blog")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-const [latestDay] = await getDays()
 
 // A wide card, so LinkedIn and WhatsApp show the whole binoculars uncropped.
 const shareImage = {
@@ -40,15 +38,6 @@ const jsonLd = {
     ) : (
       <>
       <h1 class="visually-hidden">Blog</h1>
-      {latestDay && (
-        <a class="daily-bar" href={url("daily/")}>
-          <span class="daily-bar-dot" aria-hidden="true"></span>
-          <span class="daily-bar-text">
-            <b>Daily · {shortDate(latestDay.date)}</b> · {stories(latestDay).length} stories in AI
-          </span>
-          <span class="daily-bar-go">Read →</span>
-        </a>
-      )}
       <div class="post-list-head">
         <span>{posts.length} posts</span>
         <FeedLink>Blog RSS</FeedLink>

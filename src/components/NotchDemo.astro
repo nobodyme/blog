@@ -1,7 +1,6 @@
 ---
-// A MacBook screen showing what SkySlip does with a day of Daily, drawn in HTML
-// and CSS from that day's real items, so it's never out of date and costs no
-// image. It copies the app's own notch states (see the SkySlip repo's
+// A MacBook screen showing what SkySlip does with a day's news, drawn in HTML
+// and CSS from a real day saved in products.ts, so it costs no image. It copies the app's own notch states (see the SkySlip repo's
 // NotchViews.swift): the notch grows small wings with the day's section colours
 // and a count, then once a day drops down with the top story.
 // `animate` loops notch → wings → top story → wings → notch. For people who turn
@@ -9,47 +8,43 @@
 // moving or changing size, and the story stays down. Without `animate` the top
 // story is down from the start. The dropped-down story is as tall as the
 // story, up to 4 lines, as in the app.
-import { PROMPTS_SECTION } from "../content.config"
-import { entries, sectionStyle, weekdayShort, type Day } from "../lib/daily"
+import { skyslip } from "../lib/products"
 
 interface Props {
-  day: Day
   animate?: boolean
   /** The screen's height in px. */
   height?: number
 }
 
-const { day, animate = false, height = 260 } = Astro.props
-const items = entries(day)
-const top = items.find(item => item.kind === "story")!
-const sections = day.sections.filter(s => s.heading !== PROMPTS_SECTION).map(s => s.heading)
-// Daily text may have `code`; the notch shows it as plain text.
-const plain = (text: string) => text.replaceAll("`", "")
+const { animate = false, height = 260 } = Astro.props
+const { weekday, count, story } = skyslip.demo
+// The wings show the day's sections, but not its prompts, as in the app.
+const wings = skyslip.sections.filter(s => s.label !== "Prompts")
 ---
 
 <div
   class:list={["notch-demo", { "is-animated": animate }]}
   style={`--screen-h:${height}px`}
   role="img"
-  aria-label={`A MacBook's notch dropping down with ${weekdayShort(day.date)}'s top AI story: ${plain(top.title)}`}
+  aria-label={`A MacBook's notch dropping down with ${weekday}'s top AI story: ${story.title}`}
 >
   <div class="nd-menubar" aria-hidden="true">
     <span>File&ensp;Edit&ensp;View</span>
-    <span>{weekdayShort(day.date)} 9:41</span>
+    <span>{weekday} 9:41</span>
   </div>
   <div class="nd-notch" aria-hidden="true">
     <div class="nd-pill">
-      <span class="nd-wings">{sections.map(heading => <i style={sectionStyle(heading)}></i>)}</span>
-      <span class="nd-count"><i></i>{items.length} new</span>
+      <span class="nd-wings">{wings.map(s => <i style={`--ca:${s.colour}`}></i>)}</span>
+      <span class="nd-count"><i></i>{count} new</span>
     </div>
     <div class="nd-peek">
-      <div class="nd-peek-head"><span>Daily · Top story</span><span>+{items.length - 1} more</span></div>
-      <p class="nd-story" style={sectionStyle(top.heading)}>
-        <b>{plain(top.title)}</b>
-        {top.gist && ` ${plain(top.gist)}`}
-        <span>@{top.handle}{top.extras.map(extra => ` · ${extra.label} ↗`).join("")}</span>
+      <div class="nd-peek-head"><span>Daily · Top story</span><span>+{count - 1} more</span></div>
+      <p class="nd-story" style={`--ca:${wings[0].colour}`}>
+        <b>{story.title}</b>
+        {` ${story.gist}`}
+        <span>@{story.handle}{story.extras.map(label => ` · ${label} ↗`).join("")}</span>
       </p>
-      <div class="nd-buttons"><span>Hide for today</span><span>See all {items.length}</span></div>
+      <div class="nd-buttons"><span>Hide for today</span><span>See all {count}</span></div>
     </div>
   </div>
 </div>
