@@ -5,12 +5,12 @@ name: SkySlip feed
 # (which polls https://thecuriousengineer.dev/daily/latest.json) keeps getting
 # new days until Sparkle updates it. The feed is built in
 # github.com/thatnaveenguy/skyslip.
+#
+# There's no schedule: the news bot starts this once the new feed is live, with
+#   gh workflow run skyslip-feed.yml --repo thatnaveenguy/blog --ref main
+# A day it doesn't start this won't reach those older apps until the next copy.
+# Nothing is pushed when nothing changed, so it's safe to run again.
 on:
-  schedule:
-    # A new day lands around 03:15 UTC (8:45 AM IST), so look often until 05:00,
-    # then every 3 hours for corrections. Nothing is pushed when nothing changed.
-    - cron: '7,17,27,37,47,57 3-4 * * *'
-    - cron: '7 */3 * * *'
   push:
     branches:
       - main
