@@ -21,7 +21,7 @@
     "dev": "astro dev --force",
     "start": "astro dev --force",
     "build": "astro build --force",
-    "preview": "astro preview",
+    "preview": "node scripts/preview.mjs",
     "format": "prettier --write \"**/*.{js,mjs,ts,json,css}\"",
     "clean": "rm -rf dist .astro node_modules/.astro"
   },
