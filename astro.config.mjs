@@ -31,9 +31,13 @@ const POSTS_DIR = fs.realpathSync(
  * @returns {import("astro").AstroIntegration}
  */
 function copyPostAssets() {
+  let cacheDir = ""
   return {
     name: "copy-post-assets",
     hooks: {
+      "astro:config:done": ({ config }) => {
+        cacheDir = fileURLToPath(new URL("./post-assets/", config.cacheDir))
+      },
       "astro:server:setup": ({ server }) => {
         server.middlewares.use((req, res, next) => {
           let url
@@ -59,6 +63,7 @@ function copyPostAssets() {
           await publishPostAsset(
             path.join(POSTS_DIR, rel),
             path.join(outDir, rel),
+            cacheDir,
           )
         }
       },
