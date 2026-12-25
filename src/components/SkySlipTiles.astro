@@ -1,0 +1,457 @@
+---
+// What SkySlip does, as five tiles under the three plain lines on its page. The
+// pictures are HTML and CSS drawn from the app, so they cost no images. Their
+// stories are real ones from the week of the demo day in products.ts.
+import { skyslip } from "../lib/products"
+
+const colour = (label: string) => skyslip.sections.find(s => s.label === label)!.colour
+
+const prompt = {
+  text: "find all of the implicit state machines in my app",
+  handle: "steveruizok",
+  url: "https://x.com/steveruizok/status/2116552016218710389",
+}
+
+const search = {
+  query: "Grok Bot",
+  results: [
+    { day: "Tue 15 Dec", title: "Grok Bot can now build and deploy apps, with hosting, a database and user sign-in built in." },
+    { day: "Sat 12 Dec", title: "Grok Bot can now be pointed at anything on your screen, such as a Slack thread." },
+  ],
+  handle: "bot",
+}
+---
+
+<section class="tiles" aria-label="What SkySlip does">
+  <div class="tile wide">
+    <h3>List or Cards</h3>
+    <p>Scan the whole day, or flick through one story at a time.</p>
+    <div class="fan" aria-hidden="true">
+      {["Business", "Product launches", "Model launches"].map(label => <i style={`background:${colour(label)}`} />)}
+      <b style={`background:${colour("Builders")}`}>Kun Chen open-sourced REAV, an agent skill that reverse-engineers a video.<span>04</span></b>
+    </div>
+  </div>
+
+  <div class="tile wide prompt">
+    <h3>Prompts, ready to use</h3>
+    <p>See what others are asking, then copy it in one click.</p>
+    <blockquote><span data-prompt-text>{prompt.text}</span><cite><a href={prompt.url}>@{prompt.handle}</a></cite></blockquote>
+    <button type="button" data-prompt-copy>Copy prompt</button>
+    <span class="visually-hidden" role="status" data-prompt-status />
+  </div>
+
+  <div class="tile">
+    <h3>Search the week</h3>
+    <p>⌘F looks through the last seven days.</p>
+    <div class="search" aria-hidden="true">
+      <div class="field">
+        <svg viewBox="0 0 16 16" width="13" height="13"><circle cx="6.8" cy="6.8" r="4.6" /><path d="m10.4 10.4 3.6 3.6" /></svg>
+        <span class="query">{search.query}</span><span>All sections</span><span class="esc">esc</span>
+      </div>
+      {search.results.map(r => (
+        <div class="result" style={`--dot:${colour("Product launches")}`}><small>{r.day}</small>{r.title} <span>@{search.handle}</span></div>
+      ))}
+    </div>
+  </div>
+
+  <div class="tile">
+    <h3>Take it with you</h3>
+    <p>Drag a story into Slack, Notes or Mail, or press ⌘C.</p>
+    <div class="drag" aria-hidden="true">
+      <span># ai-news</span>
+      <div class="chip" style={`--dot:${colour("Product launches")}`}>
+        Claude Code now lets you talk through changes in a spoken conversation
+        <svg viewBox="0 0 16 20" width="15" height="19"><path d="M1 1v14l3.6-3.2L7 18l2.6-1.1-2.4-6H12z" /></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="tile">
+    <h3>Knows when to stay out</h3>
+    <p>Never over a full-screen app, and it never takes your keyboard.</p>
+    <div class="editor" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+  </div>
+</section>
+
+<script>
+  // Copies the prompt inside the tap, as iOS Safari requires. If the browser
+  // refuses, it selects the prompt instead.
+  {
+    const button = document.querySelector<HTMLButtonElement>("[data-prompt-copy]")
+    const text = document.querySelector<HTMLElement>("[data-prompt-text]")
+    const status = document.querySelector<HTMLElement>("[data-prompt-status]")
+    let timer = 0
+
+    const show = (copied: boolean) => {
+      if (button) button.textContent = copied ? "Copied" : "Copy prompt"
+      if (status) status.textContent = copied ? "Copied" : ""
+    }
+
+    button?.addEventListener("click", () => {
+      const done = () => {
+        clearTimeout(timer)
+        show(true)
+        timer = window.setTimeout(() => show(false), 2000)
+      }
+      const select = () => text && getSelection()?.selectAllChildren(text)
+      try {
+        navigator.clipboard.writeText(text?.textContent ?? "").then(done, select)
+      } catch {
+        select()
+      }
+    })
+  }
+</script>
+
+<style>
+  /* Wider than the text column on a desktop, one column on phones. */
+  .tiles {
+    --tile: #f4f6f8;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+    width: min(880px, 100vw - 2.5rem);
+    margin: var(--spacing-12) 0 0 50%;
+    transform: translateX(-50%);
+  }
+
+  :global(:root[data-theme="dark"]) .tiles {
+    --tile: #161b22;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .tiles {
+      --tile: #161b22;
+    }
+  }
+
+  .tile {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--tile);
+  }
+
+  .wide {
+    grid-column: span 3;
+  }
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 1.125rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  .tile > p {
+    margin: 0 0 18px;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  /* Cards, fanned out */
+  .fan {
+    position: relative;
+    width: 200px;
+    height: 180px;
+    margin: auto auto -20px;
+  }
+
+  .fan > * {
+    position: absolute;
+    inset: 8px 0 -40px;
+    border-radius: 12px;
+    transform-origin: 50% 100%;
+  }
+
+  .fan i:nth-child(1) {
+    transform: rotate(12deg) translate(44px, 14px);
+  }
+
+  .fan i:nth-child(2) {
+    transform: rotate(6deg) translate(24px, 5px);
+  }
+
+  .fan i:nth-child(3) {
+    transform: rotate(-7deg) translate(-26px, 6px);
+  }
+
+  .fan b {
+    padding: 20px 16px;
+    color: #1e0d03;
+    font: 700 15px/1.3 var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+
+  .fan span {
+    position: absolute;
+    right: 12px;
+    bottom: 34px;
+    font-size: 52px;
+    line-height: 1;
+    opacity: 0.14;
+  }
+
+  /* The app's prompt card: night teal, with its mint Copy button */
+  .prompt {
+    background: #102625;
+  }
+
+  .prompt h3 {
+    color: #ffffff;
+  }
+
+  .prompt > p {
+    color: #a9c4c1;
+  }
+
+  .prompt blockquote {
+    margin: auto 0 20px;
+    padding: 0;
+    border: 0;
+    color: #ffffff;
+    font: 500 1.3125rem/1.35 var(--font-body);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .prompt cite {
+    display: block;
+    margin-top: 8px;
+    color: #a9c4c1;
+    font-size: 0.8125rem;
+    font-style: normal;
+    letter-spacing: normal;
+  }
+
+  .prompt cite a {
+    color: inherit;
+  }
+
+  .prompt cite a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .prompt cite a:hover {
+      color: #ffffff;
+    }
+  }
+
+  .prompt button {
+    min-height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: #6fdccf;
+    color: #06201d;
+    font: 600 0.9375rem var(--font-heading);
+    cursor: pointer;
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .prompt button:active {
+    transform: scale(0.98);
+  }
+
+  .prompt button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .prompt button:hover {
+      opacity: 0.88;
+    }
+  }
+
+  /* The three pictures along the bottom run off their tile's edge */
+  .search,
+  .drag,
+  .editor {
+    height: 208px;
+    margin: auto -4px -20px;
+    overflow: hidden;
+    border-radius: 14px 14px 0 0;
+    text-align: left;
+  }
+
+  .search {
+    padding: 14px 14px 0;
+    background: #000000;
+    color: #f0f6fc;
+    font: 600 12.5px/1.45 var(--font-body);
+  }
+
+  .search span {
+    color: #8b949e;
+    font-size: 11.5px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    margin-bottom: 12px;
+    padding: 0 8px 0 12px;
+    border-radius: 10px;
+    background: #0d1117;
+    box-shadow: inset 0 0 0 1px #30363d;
+  }
+
+  .field svg {
+    flex: none;
+    fill: none;
+    stroke: #8b949e;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .field .query {
+    flex: 1;
+    color: #f0f6fc;
+    font-size: 13px;
+  }
+
+  .field .esc {
+    padding: 0 5px;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px #30363d;
+    font-size: 11px;
+  }
+
+  .result {
+    position: relative;
+    margin-bottom: 10px;
+    padding-left: 14px;
+  }
+
+  .result small {
+    display: block;
+    color: #8b949e;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .result::before,
+  .chip::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 22px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+
+  .drag {
+    position: relative;
+    padding: 14px;
+    background: var(--color-background);
+    box-shadow: 0 0 0 1px var(--color-accent);
+  }
+
+  .drag > span {
+    color: var(--color-text-lighter);
+    font: 600 13px var(--font-heading);
+  }
+
+  .chip {
+    position: absolute;
+    top: 68px;
+    left: 18px;
+    max-width: 86%;
+    padding: 9px 12px 9px 25px;
+    border-radius: 10px;
+    background: #000000;
+    box-shadow:
+      0 0 0 1px #30363d,
+      0 10px 24px rgb(0 0 0 / 0.25);
+    color: #f0f6fc;
+    font: 600 12.5px/1.4 var(--font-body);
+    transform: rotate(-3deg);
+  }
+
+  .chip::before {
+    top: 15px;
+    left: 12px;
+  }
+
+  .chip svg {
+    position: absolute;
+    right: 14px;
+    bottom: -12px;
+    fill: #000000;
+    stroke: #ffffff;
+    stroke-width: 1.3;
+    stroke-linejoin: round;
+  }
+
+  .editor {
+    display: grid;
+    align-content: start;
+    gap: 13px;
+    padding: 28px 20px;
+    background: #0d1117;
+  }
+
+  .editor i {
+    width: 46%;
+    height: 7px;
+    border-radius: 4px;
+    background: #3fb950;
+  }
+
+  .editor i:nth-child(2) {
+    width: 78%;
+    background: #57606a;
+  }
+
+  .editor i:nth-child(3) {
+    width: 62%;
+    background: #58a6ff;
+  }
+
+  .editor i:nth-child(4) {
+    width: 34%;
+    background: #57606a;
+  }
+
+  /* The cursor, still where you were typing */
+  .editor i:nth-child(5) {
+    width: 2px;
+    height: 16px;
+    border-radius: 0;
+    background: #ffffff;
+  }
+
+  @media (max-width: 56rem) {
+    .tile {
+      grid-column: 1 / -1;
+    }
+
+    .drag,
+    .editor {
+      height: 150px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prompt button {
+      transition: none;
+    }
+
+    .prompt button:active {
+      transform: none;
+    }
+  }
+</style>
