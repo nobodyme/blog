@@ -103,15 +103,13 @@ jobs:
           grep -qx 'thecuriousengineer.dev' dist/CNAME || { echo "dist/CNAME is missing or wrong"; exit 1; }
 
       - name: Keep SkySlip's feed
-        # skyslip-feed.yml puts these two files on gh-pages, which the deploy
-        # below replaces whole: carry over the ones already there.
+        # Temporary bridge while SkySlip ≤ 1.0.9 updates: skyslip-feed.yml puts
+        # latest.json on gh-pages, which the deploy below replaces whole.
         run: |
           mkdir -p dist/daily
           git fetch --depth 1 origin gh-pages
-          for file in latest.json rss.xml; do
-            git show "FETCH_HEAD:daily/$file" > "dist/daily/$file"
-            test -s "dist/daily/$file"
-          done
+          git show "FETCH_HEAD:daily/latest.json" > "dist/daily/latest.json"
+          test -s "dist/daily/latest.json"
 
       - name: Deploy
         # Pinned to a commit because this third-party action runs with write access.
@@ -157,7 +155,7 @@ jobs:
             sleep 10
           done
           failed=0
-          for path in "${assets[@]}" /rss.xml /daily/latest.json /daily/rss.xml; do
+          for path in "${assets[@]}" /rss.xml /daily/latest.json; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "${origin}${path}")
             echo "${code} ${path}"
             [ "$code" = 200 ] || failed=1

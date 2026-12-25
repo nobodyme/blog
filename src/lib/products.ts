@@ -12,8 +12,6 @@ export const skyslip = {
   requires: "macOS 14 or later",
   /** SkySlip is open source: its code, issues and releases live here. */
   source: "https://github.com/thatnaveenguy/skyslip",
-  /** The same news for feed readers, built by the app's repo. */
-  rss: "https://skyslip.thecuriousengineer.dev/rss.xml",
   /** The one line on SkySlip's card on the Products page. */
   pitch: "Keeping up with AI shouldn't be a full-time job.",
   /** What search engines and link previews show for SkySlip's own page. */

@@ -1,9 +1,10 @@
 name: SkySlip feed
 
-# Copies SkySlip's news feed to where it used to be built, straight onto gh-pages
-# without building the site. SkySlip up to 1.0.9 only knows
-# https://thecuriousengineer.dev/daily/latest.json, and some feed readers still
-# have /daily/rss.xml. The feed is built in github.com/thatnaveenguy/skyslip.
+# Temporary bridge: copies SkySlip's latest.json to where it used to be built,
+# straight onto gh-pages without building the site, so SkySlip up to 1.0.9
+# (which polls https://thecuriousengineer.dev/daily/latest.json) keeps getting
+# new days until Sparkle updates it. The feed is built in
+# github.com/thatnaveenguy/skyslip.
 on:
   schedule:
     # A new day lands around 03:15 UTC (8:45 AM IST), so look often until 05:00,
@@ -46,9 +47,7 @@ jobs:
           FROM: https://skyslip.thecuriousengineer.dev
         run: |
           mkdir -p daily
-          for file in latest.json rss.xml; do
-            curl -fsS --proto '=https' --max-time 30 --retry 3 --retry-all-errors "$FROM/$file" -o "$RUNNER_TEMP/$file"
-          done
+          curl -fsS --proto '=https' --max-time 30 --retry 3 --retry-all-errors "$FROM/latest.json" -o "$RUNNER_TEMP/latest.json"
           # Never swap a good feed for a broken or older one.
           newest() { jq -er 'select(.version == 1) | .days[0] | select(.sections | length > 0) | .date' "$1"; }
           new="$(newest "$RUNNER_TEMP/latest.json")"
@@ -57,9 +56,8 @@ jobs:
             echo "::error::The feed's newest day is $new, older than the $old here"
             exit 1
           fi
-          xmllint --version > /dev/null 2>&1 && xmllint --noout "$RUNNER_TEMP/rss.xml"
-          cp "$RUNNER_TEMP/latest.json" "$RUNNER_TEMP/rss.xml" daily/
-          git add daily/latest.json daily/rss.xml
+          cp "$RUNNER_TEMP/latest.json" daily/latest.json
+          git add daily/latest.json
           if git diff --cached --quiet; then
             echo "Nothing new since $old"
             exit 0

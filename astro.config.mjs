@@ -70,9 +70,6 @@ export default defineConfig({
   site: "https://thecuriousengineer.dev",
   base: BASE,
   trailingSlash: "ignore",
-  // SkySlip up to 1.0.9 links here from its About window. The news itself is in
-  // the app's repo now (see .github/workflows/skyslip-feed.yml).
-  redirects: { "/daily/": "/products/skyslip/" },
   // public/.nojekyll is what keeps GitHub Pages from running Jekyll, which drops
   // anything starting with "_". The plain folder name (instead of "_astro") is
   // just tidier; Astro can still emit "_"-prefixed bundle names (e.g. _slug_.css).
